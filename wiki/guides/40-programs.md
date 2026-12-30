@@ -161,7 +161,7 @@ VS Code, in `.vscode/mcp.json`:
 { "servers": { "trunkline": { "type": "http", "url": "MCP_URL" } } }
 ```
 
-ChatGPT on the web (not every plan): **Plugins**, **+**, **Add custom MCP server**, paste the address, choose no
+ChatGPT on the web: **Plugins**, **+**, **Add custom MCP server**, paste the address, choose no
 authentication.
 <!-- /mcp -->
 

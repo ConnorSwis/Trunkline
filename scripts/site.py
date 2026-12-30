@@ -216,7 +216,7 @@ def check(root: Path, out: Path, wiki: str) -> list[str]:
             elif link.startswith("#"):
                 if link[1:] not in ids:
                     errors.append(f"{name}: no such heading: {link}")
-            elif re.match(r"(https?://|cursor://|vscode:)", link):
+            elif re.match(r"(https?://|mailto:|cursor://|vscode:)", link):
                 continue
             elif not link or not (out / (link.lstrip("/") or "index.html")).is_file():
                 errors.append(f"{name}: dead link: {link!r}")

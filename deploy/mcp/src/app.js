@@ -125,7 +125,7 @@ stores and logs nothing.</p>
 <p>Address:</p><pre>${url}</pre>
 <h2>ChatGPT (web)</h2>
 <p>Open Plugins, press the plus button, choose <em>Add custom MCP server</em>, give it a name and the address above,
-pick no authentication, confirm and create it, then install it. Which plans offer this is decided by OpenAI.</p>
+pick no authentication, confirm and create it, then install it.</p>
 <h2>Claude Code</h2><pre>claude mcp add --transport http trunkline ${url}</pre>
 <h2>Cursor (.cursor/mcp.json)</h2><pre>{ "mcpServers": { "trunkline": { "url": "${url}" } } }</pre>
 <h2>VS Code (.vscode/mcp.json)</h2><pre>{ "servers": { "trunkline": { "type": "http", "url": "${url}" } } }</pre>
