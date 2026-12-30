@@ -79,6 +79,8 @@ Open an issue in this repository with your loader, the versions, the log and the
 `scripts/build.sh` builds both jars (needs JDK 21 and JDK 25). See [Building](docs/BUILDING.md) and
 [CONTRIBUTING.md](CONTRIBUTING.md).
 
+Trunkline was designed and directed by ConnorSwis, with AI used heavily to write the code, docs and website.
+
 ## Licence
 
 [MIT](LICENSE). Third-party notices: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Trunkline is not affiliated with

@@ -37,3 +37,5 @@ Minecraft 1.21.1, Java 21, on the server and on every player's game, with the sa
 
 - [Wiki: guides and every block and item](https://wiki.trunklinemc.us)
 - [Report a bug or suggest something](https://github.com/ConnorSwis/Trunkline/issues)
+
+Trunkline was designed and directed by ConnorSwis, with AI used heavily to write the code, docs and website.
