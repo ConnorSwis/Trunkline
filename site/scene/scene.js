@@ -2,22 +2,26 @@
 // comes near. Draws only when asked to.
 import {
   AdditiveBlending, BoxGeometry, BufferGeometry, Color, Float32BufferAttribute, Fog, Group, Mesh, MeshBasicMaterial,
-  NearestFilter, PerspectiveCamera, QuadraticBezierCurve3, Scene, Sprite, SpriteMaterial, SRGBColorSpace, Texture,
+  Box3, NearestFilter, PerspectiveCamera, QuadraticBezierCurve3, Ray, Scene, Sprite, SpriteMaterial, SRGBColorSpace, Texture,
   Vector3, WebGLRenderer,
 } from "three";
 import data from "./models.js";
+import { cableQuads } from "./cables.js";
 import { createTown, glowTexture } from "./town.js";
 
 const V = (x, y, z) => new Vector3(x, y, z);
 const COPPER = 0xe0884c, TEAL = 0x5fd6c6;
-const PLINTH = 1.1;
+// a cable pixel: a sixteenth of the blocks it joins
+const PLINTH = 1.1, PX = 1.15 / 16;
+// the access point is low: it stands on a shelf, so that its port is level with everyone else's
+const SHELF = 8 * PX - 3 * 1.25 / 16;
 // Where each step stands: model, place, size, quarter turns (a block's front is north; turned to face us).
 const NODES = {
   cell: { model: "cell", at: V(-8, 0, 0.3), size: 2, turn: 0, top: 1.95 },
-  ap: { model: "ap", at: V(-4.8, 0, 0), size: 1.25, turn: 2, top: 1.45 },
+  ap: { model: "ap", at: V(-4.8, SHELF, 0), size: 1.25, turn: 2, top: SHELF + 1.45 },
   home: { model: "router", at: V(-1.6, 0, 0), size: 1.15, turn: 2, top: 1.45 },
   provider: { model: "router", at: V(2.2, 0, 0), size: 1.15, turn: 2, top: 1.45 },
-  registry: { model: "registry", at: V(2.4, PLINTH, -4.4), size: 1.3, turn: 2, top: PLINTH + 1.55 },
+  registry: { model: "registry", at: V(2.4, PLINTH, -4.4), size: 1.3, turn: 2, top: PLINTH + 1.6 },
   server: { model: "server", at: V(6, 0, 0), size: 1.15, turn: 2, top: 1.45 },
 };
 const ROUTE = ["cell", "ap", "home", "provider", "registry", "provider", "server", "provider", "home", "ap", "cell"];
@@ -62,16 +66,33 @@ export function createScene(canvas, image, { fog }) {
       [at.x + (x - 0.5) * size * sign, at.y + (y - drop) * size, at.z + (z - 0.5) * size * sign]);
   }
 
+  // Each connection from port to port: the ports are in the middle of a block's sides, and the cables run level
+  // from one to the next, as between two machines in the game.
+  const mid = 8 * PX, step = 4.5 * PX, half = 8 * PX, apFace = 6 * NODES.ap.size / 16;
+  const { at: ap } = NODES.ap, { at: home } = NODES.home, { at: provider } = NODES.provider;
+  const { at: hall } = NODES.registry, { at: server } = NODES.server;
+  const up = hall.x + NODES.registry.size / 2, climb = up + step, port = PLINTH + NODES.registry.size / 2;
+  const behind = provider.z - half, run = -2;
+  const routes = {
+    "ap-home": [[ap.x + apFace, mid, 0], [home.x - half, mid, 0]],
+    "home-provider": [[home.x + half, mid, 0], [provider.x - half, mid, 0]],
+    "provider-server": [[provider.x + half, mid, 0], [server.x - half, mid, 0]],
+    "provider-registry": [[provider.x, mid, behind], [provider.x, mid, run], [climb, mid, run], [climb, mid, hall.z],
+      [climb, port, hall.z], [up, port, hall.z]],
+  };
+
   const glow = glowTexture();
-  const town = createTown(glow, { plinth: PLINTH, registry: NODES.registry.at });
+  const town = createTown(glow, { plinth: PLINTH, face: climb - 3 * PX, registry: NODES.registry.at,
+    clear: Object.values(routes).flatMap((points) => points.slice(1).map((p, i) => [points[i], p])) });
   scene.add(...town.meshes, camera);
   camera.add(town.stars);
 
   const slabs = [];
   for (const node of Object.values(NODES)) {
     block(node.model, node.at, node.size, node.turn);
-    if (node !== NODES.registry) slabs.push(node);
+    if (node !== NODES.registry && node !== NODES.ap) slabs.push(node);
   }
+  box(1.25, SHELF, 1.25, flat(0x343e60), NODES.ap.at.x, SHELF / 2 - 0.002, NODES.ap.at.z);
   // the radio tower, far behind the town
   for (let i = 0; i < 4; i++) block("mast", V(-3.2, i * 1.3, -12), 1.3, 2);
   block("tower", V(-3.2, 5.2, -12), 1.3, 2);
@@ -80,41 +101,14 @@ export function createScene(canvas, image, { fog }) {
     box(wide, 0.1, phone ? 0.8 : wide, flat(0x343e60), node.at.x, -0.055, node.at.z);
   }
 
-  // cables: square runs a quarter block thick, the texture repeated every block, as in the game
-  function cable(a, b, kind) {
-    const slot = data.cables[kind], cell = data.cell, px = cell / 16;
-    const u0 = (slot % data.columns) * cell + 6 * px, u1 = u0 + 4 * px, top = Math.floor(slot / data.columns) * cell;
-    const along = b.clone().sub(a), length = along.length();
-    along.normalize();
-    const side = V(-along.z, 0, along.x).multiplyScalar(0.11);
-    const quads = [];
-    for (let s = 0; s < length; s += 1) {
-      const t = Math.min(1, length - s), p = a.clone().addScaledVector(along, s), q = p.clone().addScaledVector(along, t);
-      const v1 = top + t * cell;
-      const at = (c, k, y) => [c.x + side.x * k, c.y + y, c.z + side.z * k];
-      const face = (c1, c2, c3, c4, shade) => quads.push([...c1, u0, top, ...c2, u1, top, ...c3, u1, v1, ...c4, u0, v1, shade]);
-      face(at(p, -1, 0.14), at(p, 1, 0.14), at(q, 1, 0.14), at(q, -1, 0.14), 1);
-      face(at(p, 1, 0.14), at(p, 1, -0.08), at(q, 1, -0.08), at(q, 1, 0.14), 0.7);
-      face(at(p, -1, -0.08), at(p, -1, 0.14), at(q, -1, 0.14), at(q, -1, -0.08), 0.7);
-    }
-    add(quads);
+  // cables, as the game builds them (cables.js)
+  const place = (slot) => (u, v) => [(slot % data.columns) * data.cell + u * data.cell / 16,
+    Math.floor(slot / data.columns) * data.cell + v * data.cell / 16];
+  for (const [name, points] of Object.entries(routes)) {
+    const fibre = name === "provider-server" || name === "provider-registry";
+    const [straight, joint, collar] = data.cables[fibre ? 1 : 0].map(place);
+    add(cableQuads(points, { px: PX, ground: 0, fibre, skin: { run: straight, joint, collar } }));
   }
-  // up the front of the plinth
-  function riser(x, z, height, kind) {
-    const slot = data.cables[kind], cell = data.cell, u0 = (slot % data.columns) * cell + 6 * cell / 16;
-    const u1 = u0 + cell / 4, top = Math.floor(slot / data.columns) * cell, a = x - 0.11, b = x + 0.11;
-    add([[a, height, z, u0, top, b, height, z, u1, top, b, 0.05, z, u1, top + cell, a, 0.05, z, u0, top + cell, 0.85]]);
-  }
-  cable(NODES.ap.at, NODES.home.at, 0);
-  cable(NODES.home.at, NODES.provider.at, 0);
-  const { at: hall } = NODES.registry, face = hall.z + 1.16;
-  const corner = V(NODES.provider.at.x, 0, face + 0.7), foot = V(hall.x, 0, face + 0.7);
-  cable(NODES.provider.at, corner, 1);
-  cable(corner.clone().setX(corner.x - 0.11), foot, 1);
-  cable(foot, V(hall.x, 0, face), 1);
-  riser(hall.x, face + 0.02, PLINTH, 1);
-  cable(V(hall.x, PLINTH, face), V(hall.x, PLINTH, hall.z), 1);
-  cable(NODES.provider.at, NODES.server.at, 1);
   const geometry = new BufferGeometry();
   geometry.setAttribute("position", new Float32BufferAttribute(position, 3));
   geometry.setAttribute("uv", new Float32BufferAttribute(uv, 2));
@@ -144,14 +138,12 @@ export function createScene(canvas, image, { fog }) {
       const points = arc.getSpacedPoints(24);
       return name === "cell" ? points.reverse() : points;
     }
-    if (name === "registry" || ROUTE[i] === "registry") {
-      const up = [over(NODES.provider), V(corner.x, 0.34, -1), V(corner.x, 0.34, corner.z), V(hall.x, 0.34, corner.z),
-        V(hall.x, 0.34, face + 0.15), V(hall.x, PLINTH + 0.34, face + 0.15), over(NODES.registry)];
-      return name === "registry" ? up : up.reverse();
-    }
-    const towards = b.at.clone().sub(a.at).normalize();
-    const low = (node, sign) => node.at.clone().addScaledVector(towards, sign * node.size * 0.85).setY(0.34);
-    return [over(a), low(a, 1), low(b, -1), over(b)];
+    // along the cable's own middle, rising over each block just outside its port
+    const route = (routes[`${ROUTE[i]}-${name}`] ?? [...routes[`${name}-${ROUTE[i]}`]].reverse()).map((p) => V(...p));
+    const outside = (end, next) => end.clone().addScaledVector(next.clone().sub(end).normalize(), 0.3);
+    const points = [outside(route[0], route[1]), ...route.slice(1, -1), outside(route.at(-1), route.at(-2))];
+    const lift = (p, node) => p.clone().setY(node.top);
+    return [over(a), lift(points[0], a), ...points, lift(points.at(-1), b), over(b)];
   });
   const where = (hop) => {
     const i = Math.min(paths.length - 1, Math.max(0, Math.floor(hop)));
@@ -167,7 +159,8 @@ export function createScene(canvas, image, { fog }) {
   // the packet with its glow and short tail, the padlock it comes home with, and the flash where it arrives
   const shine = (size, opacity) => {
     const sprite = new Sprite(new SpriteMaterial({ map: glow, color: TEAL, opacity, transparent: true,
-      depthWrite: false, blending: AdditiveBlending }));
+      depthWrite: false, depthTest: false, blending: AdditiveBlending }));
+    sprite.renderOrder = 2;
     sprite.scale.setScalar(size);
     scene.add(sprite);
     return sprite;
@@ -175,16 +168,31 @@ export function createScene(canvas, image, { fog }) {
   const tail = [1, 2, 3, 4, 5].map((n) => shine(0.62 - n * 0.08, 0));
   const flash = shine(1, 0);
   const packet = new Group();
-  const core = box(0.2, 0.2, 0.2, flat(0xffffff), 0, 0, 0, packet);
+  const front = { depthTest: false, transparent: true };
+  const core = box(0.2, 0.2, 0.2, flat(0xffffff, front), 0, 0, 0, packet);
   const halo = shine(1.3, 0.85);
-  const lock = new Group(), gold = flat(0xffc247), steel = flat(0xdfe3ee);
+  const lock = new Group(), gold = flat(0xffc247, front), steel = flat(0xdfe3ee, front);
   box(0.46, 0.36, 0.2, gold, 0, 0, 0, lock);
-  box(0.07, 0.14, 0.04, flat(0x3a2a10), 0, -0.01, 0.11, lock);
+  box(0.07, 0.14, 0.04, flat(0x3a2a10, front), 0, -0.01, 0.11, lock);
   box(0.07, 0.24, 0.09, steel, -0.13, 0.28, 0, lock);
   box(0.07, 0.24, 0.09, steel, 0.13, 0.28, 0, lock);
   box(0.33, 0.07, 0.09, steel, 0, 0.41, 0, lock);
   packet.add(lock);
+  packet.traverse((part) => { part.renderOrder = 3; });
+  // drawn last, in the order built: the keyhole over the body
+  lock.children[1].renderOrder = 4;
   scene.add(packet);
+
+  const blocks = Object.values(NODES).filter((node) => node.model !== "cell" && node.model !== "ap").map((node) =>
+    new Box3(V(node.at.x, node.at.y, node.at.z), V(node.at.x, node.at.y + node.size, node.at.z))
+      .expandByVector(V(node.size / 2 - 0.04, -0.04, node.size / 2 - 0.04)));
+  const sight = new Ray(), hit = V(0, 0, 0);
+  const covered = (point) => {
+    sight.origin.copy(camera.position);
+    sight.direction.copy(point).sub(camera.position).normalize();
+    const reach = camera.position.distanceTo(point);
+    return blocks.some((block) => sight.intersectBox(block, hit) && hit.distanceTo(camera.position) < reach);
+  };
 
   // how the camera sees each step: what it looks at, how near a wide screen and a narrow one may come, and the
   // half width which must fit
@@ -221,7 +229,7 @@ export function createScene(canvas, image, { fog }) {
       const reached = NODES[ROUTE[at]];
       flash.position.copy(reached.at).y += reached.size * 0.55;
       flash.material.color.set(colour);
-      flash.material.opacity = pulse * 0.6;
+      flash.material.opacity = pulse * 0.5;
       flash.scale.setScalar(1.4 + (1 - pulse) * 2.4);
       // follow the step we are at; at the end draw back to see the whole way, if the picture is wide enough
       const from = views[ROUTE[i]], to = views[ROUTE[i + 1]];
@@ -232,6 +240,10 @@ export function createScene(canvas, image, { fog }) {
       far += (Math.max(far, 10.6 / (Math.tan(camera.fov * Math.PI / 360) * aspect)) - far) * back;
       camera.position.set(look.x + far * (0.24 + px * 0.035), look.y + far * (0.34 - py * 0.02), look.z + far * 0.91);
       camera.lookAt(look);
+      const dim = covered(packet.position) ? 0.2 : 1;
+      halo.material.opacity = 0.85 * dim;
+      packet.traverse((part) => { if (part.material) part.material.opacity = dim; });
+      tail.forEach((spark) => { spark.material.opacity *= covered(spark.position) ? 0.2 : 1; });
       scene.fog.near = far + 4;
       scene.fog.far = far + 27;
       renderer.render(scene, camera);

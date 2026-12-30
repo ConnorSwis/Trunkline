@@ -49,25 +49,27 @@ function bucket() {
   };
 }
 
-export function createTown(glow, { plinth, registry }) {
+export function createTown(glow, { plinth, face, registry, clear }) {
   const solid = bucket(), lit = bucket(), pools = bucket();
   const pool = (x, z, r, hex, y = 0.02) =>
     pools.quad([[x - r, y, z - r], [x + r, y, z - r], [x + r, y, z + r], [x - r, y, z + r]], hex);
 
   // ground: grass in two tones, then the road in front of the cable with its dashes and kerbs
-  solid.box(0, -0.6, -6, 90, 0.5, 52, 0x111b22);
+  solid.box(0, -0.6, -6, 90, 0.59, 52, 0x111b22);
+  const inWay = (x, z) => clear.some(([a, b]) => x > Math.min(a[0], b[0]) - 0.6 && x < Math.max(a[0], b[0]) + 0.6
+    && z > Math.min(a[2], b[2]) - 0.6 && z < Math.max(a[2], b[2]) + 0.6);
   for (let i = 0; i < 240; i++) {
     const x = noise(i) * 44 - 23, z = noise(i + 500) * 20 - 14;
-    solid.box(x, -0.1, z, 1, 0.012 + noise(i + 7) * 0.008, 1, noise(i + 9) > 0.5 ? 0x15222a : 0x0f1920);
-    if (z > -12) solid.box(x + 0.2, -0.1, z + 0.1, 0.07, 0.14 + noise(i + 3) * 0.1, 0.07, 0x27463f);
+    solid.box(x, -0.02, z, 1, 0.012 + noise(i + 7) * 0.006, 1, noise(i + 9) > 0.5 ? 0x15222a : 0x0f1920);
+    if (z > -12 && !inWay(x + 0.2, z + 0.1)) solid.box(x + 0.2, -0.02, z + 0.1, 0.07, 0.14 + noise(i + 3) * 0.1, 0.07, 0x27463f);
   }
-  solid.box(0, -0.1, 2.35, 70, 0.035, 1.7, 0x222736);
-  solid.box(0, -0.1, 1.42, 70, 0.09, 0.14, 0x39415a);
-  solid.box(0, -0.1, 3.28, 70, 0.09, 0.14, 0x39415a);
-  for (let x = -24; x < 24; x += 1.4) solid.box(x, -0.07, 2.35, 0.6, 0.012, 0.09, 0x767b8c);
+  solid.box(0, -0.02, 2.35, 70, 0.035, 1.7, 0x222736);
+  solid.box(0, -0.02, 1.42, 70, 0.09, 0.14, 0x39415a);
+  solid.box(0, -0.02, 3.28, 70, 0.09, 0.14, 0x39415a);
+  for (let x = -24; x < 24; x += 1.4) solid.box(x, 0.01, 2.35, 0.6, 0.012, 0.09, 0x767b8c);
   for (let i = 0; i < 46; i++) { // flowers along the far side of the road
     const x = i - 22 + noise(i + 40) * 0.6;
-    solid.box(x, -0.1, 3.75 + noise(i + 41) * 1.6, 0.11, 0.09, 0.11, [0x8a4a63, 0x9a8a4a, 0x4f6a96][i % 3]);
+    solid.box(x, -0.02, 3.75 + noise(i + 41) * 1.6, 0.11, 0.09, 0.11, [0x8a4a63, 0x9a8a4a, 0x4f6a96][i % 3]);
   }
 
   function window_(x, y, z, w = 0.5, h = 0.55, on = true) {
@@ -115,9 +117,21 @@ export function createTown(glow, { plinth, registry }) {
 
   // the registry's plinth and the little hall around it
   const { x: rx, z: rz } = registry;
-  solid.box(rx, 0, rz, 2.3, plinth * 0.34, 2.3, 0x39375a);
-  solid.box(rx, plinth * 0.34, rz, 1.95, plinth * 0.33, 1.95, 0x454270);
-  solid.box(rx, plinth * 0.67, rz, 1.65, plinth * 0.33, 1.65, 0x565289);
+  // one plain block, its side where the cable climbs, with a rim of light round the floor behind
+  const wide = (face - rx) * 2;
+  solid.box(rx, 0, rz, wide, plinth, wide, 0x4a4778);
+  solid.box(rx, 0, rz - 1.25, 2.6, 0.12, 0.9, 0x39375a);
+  // slim posts under the level runs
+  for (const [a, b] of clear) {
+    const length = Math.hypot(b[0] - a[0], b[2] - a[2]);
+    if (length < 0.8 || a[1] > 0.7) continue;
+    const posts = Math.max(1, Math.round(length / 1.4));
+    for (let i = 0; i < posts; i++) {
+      const t = (i + 0.5) / posts, x = a[0] + (b[0] - a[0]) * t, z = a[2] + (b[2] - a[2]) * t;
+      solid.box(x, 0, z, 0.13, a[1] - 0.22, 0.13, 0x454d66);
+      solid.box(x, 0, z, 0.3, 0.04, 0.3, 0x39415a);
+    }
+  }
   for (const side of [-1, 1]) {
     for (const back of [0.9, -0.9]) {
       solid.box(rx + side * 1.45, 0, rz - 0.4 + back * 0.7, 0.26, 2.7, 0.26, 0x6b678f);

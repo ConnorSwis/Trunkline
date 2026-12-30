@@ -18,7 +18,9 @@ MODELS = {
     "tower": ["block/radio_tower", "block/lights/radio_tower_idle"],  # far off behind the town
     "mast": ["block/tower_mast"],
 }
+# copper, fibre: the run, its joint box, the collar at a machine
 CABLES = ["block/copper_cable", "block/fiber_cable"]
+PARTS = ["", "_joint", "_collar"]
 CELL, COLUMNS = 32, 8  # every texture's first frame is stretched to one cell
 SHADE = {"up": 1.0, "north": 0.82, "south": 0.82, "east": 0.64, "west": 0.64, "down": 0.5}  # as the game does
 
@@ -93,7 +95,7 @@ def main():
                     lamp = "/lights/" in f"/{file}"
                     quads.append(quad + [1.0 if lamp else SHADE[face]])
         models[name] = quads
-    cables = [slot(c) for c in CABLES]
+    cables = [[slot(c + part) for part in PARTS] for c in CABLES]
     rows = math.ceil(len(textures) / COLUMNS)
     height = 1
     while height < rows * CELL:
