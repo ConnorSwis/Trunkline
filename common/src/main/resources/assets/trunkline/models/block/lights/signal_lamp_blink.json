@@ -1,0 +1,83 @@
+{
+ "textures": {
+  "particle": "trunkline:block/lights/signal_lamp_blink",
+  "lamp": "trunkline:block/lights/signal_lamp_blink"
+ },
+ "elements": [
+  {
+   "from": [
+    4.97,
+    3,
+    4.97
+   ],
+   "to": [
+    11.03,
+    10.02,
+    11.03
+   ],
+   "shade": false,
+   "faces": {
+    "down": {
+     "uv": [
+      0,
+      0,
+      7,
+      7
+     ],
+     "texture": "#lamp",
+     "tintindex": 2
+    },
+    "up": {
+     "uv": [
+      7,
+      0,
+      14,
+      7
+     ],
+     "texture": "#lamp",
+     "tintindex": 2
+    },
+    "north": {
+     "uv": [
+      0,
+      7,
+      7,
+      15
+     ],
+     "texture": "#lamp",
+     "tintindex": 2
+    },
+    "south": {
+     "uv": [
+      7,
+      7,
+      14,
+      15
+     ],
+     "texture": "#lamp",
+     "tintindex": 2
+    },
+    "west": {
+     "uv": [
+      0,
+      7,
+      7,
+      15
+     ],
+     "texture": "#lamp",
+     "tintindex": 2
+    },
+    "east": {
+     "uv": [
+      0,
+      7,
+      7,
+      15
+     ],
+     "texture": "#lamp",
+     "tintindex": 2
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+require("trunkline.secure")
+
+Secure connections, site certificates and signed statements.
+
+secure.connect, wrapServer, newCert, signFor, list

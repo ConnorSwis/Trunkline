@@ -1,0 +1,72 @@
+// Test-only module: several real CC computers in one JVM, running CC's real ROM plus our ROM overlay.
+// Uses dan200.computercraft.core internals, which is why it is never part of the mod.
+def ccCore = "cc.tweaked:cc-tweaked-${rootProject.minecraft_version}-core:${rootProject.cc_version}"
+
+dependencies {
+    testImplementation project(':core')
+    testImplementation project(':luabridge')
+    // Reads docs/api/generated/api.json (ApiReferenceTest); the version Minecraft ships.
+    testImplementation 'com.google.code.gson:gson:2.10.1'
+    testImplementation ccCore
+    testImplementation(ccCore) {
+        capabilities { requireCapability('cc.tweaked:core-test-fixtures') }
+    }
+    testRuntimeOnly "org.slf4j:slf4j-simple:${rootProject.slf4j_version}"
+}
+
+def modRom = rootProject.file('common/src/main/resources/data/computercraft/lua/rom')
+// The bridge ships its own ROM file (it completes the `trunkline` global), as it does inside the mod jar.
+def bridgeRom = rootProject.file('luabridge/src/main/resources/data/computercraft/lua/rom')
+
+// examples/ as a ROM layer for the tests: the shared modules at modules/main/biz, the folders at /rom/examples.
+// The pastes of scripts/pastebin.py, each with its name as its code.
+def pasteBundles = tasks.register('pasteBundles', Exec) {
+    def out = layout.buildDirectory.dir('pastes')
+    inputs.dir(rootProject.file('examples'))
+    inputs.files(rootProject.file('scripts/pastebin.py'), rootProject.fileTree('scripts/pastebin'))
+    outputs.dir(out)
+    commandLine 'python3', rootProject.file('scripts/pastebin.py'), 'build', '--codes', 'names',
+            '--out', out.get().asFile
+}
+
+def exampleRom = tasks.register('exampleRom', Sync) {
+    from(pasteBundles) { into 'paste' }
+    from(rootProject.file('examples')) { into 'examples' }
+    from(rootProject.file('examples/business/biz')) { into 'modules/main/biz' }
+    // The packages which left the mod, as if installed: their modules on the module path, their programs beside
+    // the mod's.
+    ['members/accounts', 'mail/mailer', 'chat/chatd', 'print/printing', 'hosting/hosting', 'desk/ownerdesk',
+     'search/searching', 'exchange/pbx'].each { folder ->
+        from(rootProject.file("examples/$folder")) { into "modules/main/${folder.tokenize('/')[1]}" }
+    }
+    ['members/membersd', 'mail/maild', 'chat/ircd', 'chat/irc', 'print/printd', 'hosting/hostd', 'desk/desk',
+     'exchange/pbxd', 'netadmin/netadmin', 'mail/mailbox'].each { program ->
+        from(rootProject.file("examples/${program}.lua")) { into 'programs' }
+    }
+    ['members': 'membersd', 'hosting': 'hostd', 'print': 'printd', 'desk': 'desk', 'netadmin': 'netadmin'].each { folder, topic ->
+        from(rootProject.file("examples/$folder/help.txt")) { into 'help'; rename { "${topic}.txt" } }
+    }
+    // The members package is the accounts of every test computer which has this layer.
+    from('src/test/roms/examples')
+    into layout.buildDirectory.dir('example-rom')
+}
+
+// The exchange left the mod with its suites; its tests still run them from there.
+tasks.named('processTestResources') {
+    from(rootProject.file('examples/exchange/tests')) { into 'suites' }
+}
+
+tasks.named('test', Test) {
+    dependsOn exampleRom
+    inputs.files(exampleRom).withPropertyName('exampleRom').withPathSensitivity(PathSensitivity.RELATIVE)
+    systemProperty 'trunkline.exampleRom', layout.buildDirectory.dir('example-rom').get().asFile.absolutePath
+    inputs.files(rootProject.fileTree(modRom)).withPropertyName('modRom').withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.files(rootProject.fileTree(bridgeRom)).withPropertyName('bridgeRom').withPathSensitivity(PathSensitivity.RELATIVE)
+    systemProperty 'trunkline.rom', modRom.absolutePath
+    systemProperty 'trunkline.bridgeRom', bridgeRom.absolutePath
+    inputs.files(rootProject.fileTree('docs')).withPropertyName('docs').withPathSensitivity(PathSensitivity.RELATIVE)
+    maxHeapSize = '1g'
+    addTestOutputListener { _, event ->
+        if (event.message.startsWith('lua case: ')) logger.lifecycle(event.message.trim())
+    }
+}

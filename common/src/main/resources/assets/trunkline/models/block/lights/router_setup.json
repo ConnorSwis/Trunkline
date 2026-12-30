@@ -1,0 +1,104 @@
+{
+ "textures": {
+  "particle": "trunkline:block/lights/router_setup",
+  "lamp": "trunkline:block/lights/router_setup"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    5,
+    0.95
+   ],
+   "to": [
+    4,
+    7,
+    0.95
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      2,
+      2
+     ],
+     "texture": "#lamp"
+    }
+   }
+  },
+  {
+   "from": [
+    12,
+    15.05,
+    14
+   ],
+   "to": [
+    14,
+    15.05,
+    15
+   ],
+   "shade": false,
+   "faces": {
+    "up": {
+     "uv": [
+      2,
+      0,
+      4,
+      1
+     ],
+     "texture": "#lamp"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    5,
+    0.95
+   ],
+   "to": [
+    6,
+    7,
+    0.95
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "uv": [
+      4,
+      0,
+      5,
+      2
+     ],
+     "texture": "#lamp"
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    15.05,
+    14
+   ],
+   "to": [
+    4,
+    15.05,
+    15
+   ],
+   "shade": false,
+   "faces": {
+    "up": {
+     "uv": [
+      5,
+      0,
+      7,
+      1
+     ],
+     "texture": "#lamp"
+    }
+   }
+  }
+ ]
+}

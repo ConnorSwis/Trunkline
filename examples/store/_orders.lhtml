@@ -1,0 +1,10 @@
+<?lua layout("_layout.lhtml") ?>
+<h2>Orders</h2>
+<?lua if #sales == 0 then ?><p>None yet.</p><?lua end ?>
+<?lua for _, sale in ipairs(sales) do ?>
+<p><?= sale.item ?> for <?= sale.who ?> (<?= sale.price ?>): <?= sale.sent and "sent" or "to send" ?></p>
+<?lua if not sale.sent then ?>
+<?raw c:button("/sent/" .. sale.id, "Mark sent") ?>
+<?lua end ?>
+<?lua end ?>
+<?raw pages.links ?>

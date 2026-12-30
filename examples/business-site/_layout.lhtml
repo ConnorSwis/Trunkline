@@ -1,0 +1,12 @@
+<title><?= title or "__TITLE__" ?></title>
+<h1>__TITLE__</h1>
+<p><a href="/">Home</a> <a href="/about">About</a> <a href="/contact">Contact</a><?lua if c and c:is("owner") then ?> <a href="/messages">Messages</a><?lua end ?></p>
+<?raw c and c:messages() or "" ?>
+<?raw content ?>
+<?lua if c and c.user then ?>
+<hr><p>Signed in as <?= c.user.display ?></p>
+<?raw c:button("/signout", "Sign out") ?>
+<?lua else ?>
+<hr><p><a href="/signin">Sign in</a></p>
+<?lua end ?>
+<?raw require("trunkline.layout").bottom(request.host) ?>

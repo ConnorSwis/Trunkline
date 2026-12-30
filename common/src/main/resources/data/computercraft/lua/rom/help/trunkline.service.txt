@@ -1,0 +1,5 @@
+require("trunkline.service")
+
+Background programs which a supervisor keeps running.
+
+service.enable, disable, restart, status, tail

@@ -1,0 +1,33 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "trunkline:block/lights/fax_ready",
+  "lamp": "trunkline:block/lights/fax_ready"
+ },
+ "elements": [
+  {
+   "from": [
+    8.5,
+    5.61,
+    6
+   ],
+   "to": [
+    13.5,
+    5.61,
+    7.5
+   ],
+   "shade": false,
+   "faces": {
+    "up": {
+     "texture": "#lamp",
+     "uv": [
+      0,
+      0,
+      5,
+      2
+     ]
+    }
+   }
+  }
+ ]
+}

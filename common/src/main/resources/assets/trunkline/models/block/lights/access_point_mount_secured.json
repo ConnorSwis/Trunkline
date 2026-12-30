@@ -1,0 +1,104 @@
+{
+ "textures": {
+  "particle": "trunkline:block/lights/access_point_mount_secured",
+  "lamp": "trunkline:block/lights/access_point_mount_secured"
+ },
+ "elements": [
+  {
+   "from": [
+    9,
+    3.05,
+    3
+   ],
+   "to": [
+    12,
+    3.05,
+    5
+   ],
+   "shade": false,
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      0,
+      3,
+      2
+     ],
+     "texture": "#lamp"
+    }
+   }
+  },
+  {
+   "from": [
+    9,
+    3.05,
+    5
+   ],
+   "to": [
+    10,
+    3.05,
+    6
+   ],
+   "shade": false,
+   "faces": {
+    "up": {
+     "uv": [
+      3,
+      0,
+      4,
+      1
+     ],
+     "texture": "#lamp"
+    }
+   }
+  },
+  {
+   "from": [
+    11,
+    3.05,
+    5
+   ],
+   "to": [
+    12,
+    3.05,
+    6
+   ],
+   "shade": false,
+   "faces": {
+    "up": {
+     "uv": [
+      4,
+      0,
+      5,
+      1
+     ],
+     "texture": "#lamp"
+    }
+   }
+  },
+  {
+   "from": [
+    9,
+    3.05,
+    6
+   ],
+   "to": [
+    12,
+    3.05,
+    7
+   ],
+   "shade": false,
+   "faces": {
+    "up": {
+     "uv": [
+      5,
+      0,
+      8,
+      1
+     ],
+     "texture": "#lamp"
+    }
+   }
+  }
+ ]
+}

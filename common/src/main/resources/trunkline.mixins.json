@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "package": "dev.trunkline.mod.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["CableBucketMixin", "CableExplosionMixin", "CableFluidMixin", "CableMiningMixin", "CablePistonMixin",
+    "CablePlacingMixin", "CommandSourceStackAccessor", "ResultSlotMixin", "SaveFlushMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

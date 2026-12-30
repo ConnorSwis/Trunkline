@@ -1,0 +1,35 @@
+Getting started: from blocks to a website.
+
+What to place:
+  network interface   next to each computer. It is the computer's network card.
+  copper cable        joins the blocks. Fibre cable is for long runs; do not join the two kinds directly.
+  patch cable         thin copper for floors, walls and ceilings: the last stretch to a phone or access point.
+  router              gives out addresses. A new one is a home router: what is cabled
+                      to it is one network. Other roles (its screen) make each side its own.
+  registry node       keeps domain names such as acme.craft. One per world is enough.
+
+A layout which works (top view):
+
+  [computer][interface]-cable-[router]-cable-[interface][computer]
+                                 |
+                               cable
+                                 |
+                          [registry node]
+
+A network switch joins several cables into one network. An access point or radio tower serves wireless cards.
+
+Order of steps:
+  1. Place the router, then run cable from it to each place.
+  2. Place a registry node on a cable to the router.
+  3. Place a computer and a network interface beside it, on the cable.
+  4. On that computer run: netsetup
+     Give it a name such as acme.craft, then: webd init, webd
+  5. On a second computer with its own interface: browser acme.craft
+
+Check your work:
+  ip                          this computer's address
+  diagnose <name>             what is wrong, step by step
+
+No address: check the cable reaches a router. No name: check the registry node is cabled to the router.
+
+Keep computers running while nobody is near: place a server rack in their chunk.

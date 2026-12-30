@@ -1,0 +1,117 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# A newer push to the same branch or pull request stops the older run.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  # Core, bridge, multi-computer harness and common's own tests and asset checks: no loader, so once.
+  shared:
+    runs-on: ubuntu-latest
+    # The multi-computer tests run in real time: over half an hour on a fast machine.
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      # JDK 25 runs the Gradle daemon (Loom needs it); 21, listed last, is JAVA_HOME and compiles and runs the mod.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: |
+            25
+            21
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Tell Gradle where the JDKs are
+        run: |
+          mkdir -p ~/.gradle
+          echo "org.gradle.java.installations.fromEnv=JAVA_HOME_21_X64,JAVA_HOME_25_X64" >> ~/.gradle/gradle.properties
+      - name: Unit, harness and documentation tests
+        run: ./gradlew --no-daemon clean :core:check :luabridge:check :lua-tests:check :common:check
+      - name: Tests of the scripts
+        run: python3 -m unittest discover -s scripts/tests -p 'test_*.py'
+      - name: Wiki pages, pictures and links
+        run: python3 scripts/wiki.py --check
+      - name: API reference is up to date
+        run: python3 scripts/api_reference.py --check
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shared-reports
+          path: "**/build/test-results/**/*.xml"
+
+  # Every change runs both, so that common code is exercised by both builds.
+  loader:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        loader: [fabric, neoforge]
+    env:
+      # NeoForge's GameTest server accepts the Minecraft EULA by itself. Its GameTests therefore run only if the
+      # repository variable TRUNKLINE_ACCEPT_EULA is "true" (you accept https://aka.ms/MinecraftEULA).
+      TRUNKLINE_ACCEPT_EULA: ${{ vars.TRUNKLINE_ACCEPT_EULA }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: |
+            25
+            21
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Tell Gradle where the JDKs are
+        run: |
+          mkdir -p ~/.gradle
+          echo "org.gradle.java.installations.fromEnv=JAVA_HOME_21_X64,JAVA_HOME_25_X64" >> ~/.gradle/gradle.properties
+      - name: Build the production jar
+        run: ./gradlew --no-daemon :${{ matrix.loader }}:build
+      - name: Jar checks and GameTests
+        if: matrix.loader == 'fabric' || vars.TRUNKLINE_ACCEPT_EULA == 'true'
+        run: scripts/test.sh --loader ${{ matrix.loader }} --no-shared --no-daemon
+      - name: Keep the report of the run with Simple Voice Chat
+        if: always()
+        run: |
+          report=${{ matrix.loader }}/build/test-results/gametest/junit.xml
+          if [ -f "$report" ]; then cp "$report" "${report%.xml}-with-voice.xml"; fi
+      - name: GameTests without Simple Voice Chat
+        if: matrix.loader == 'fabric' || vars.TRUNKLINE_ACCEPT_EULA == 'true'
+        run: scripts/test.sh --loader ${{ matrix.loader }} --no-shared --no-daemon -PwithoutVoicechat
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: trunkline-${{ matrix.loader }}
+          path: |
+            ${{ matrix.loader }}/build/libs/*.jar
+            ${{ matrix.loader }}/build/test-results/**/*.xml
+            ${{ matrix.loader }}/build/manifest/*.txt
+            ${{ matrix.loader }}/run/gametest/logs/*.log
+
+  parity:
+    needs: loader
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      # Each artifact's paths start below its loader's folder.
+      - uses: actions/download-artifact@v4
+        with:
+          name: trunkline-fabric
+          path: fabric
+      - uses: actions/download-artifact@v4
+        with:
+          name: trunkline-neoforge
+          path: neoforge
+      - name: Same shared content in both jars
+        run: python3 scripts/compare_jars.py
+      - name: Same GameTests and manifests on both loaders
+        if: vars.TRUNKLINE_ACCEPT_EULA == 'true'
+        run: python3 scripts/test_reports.py

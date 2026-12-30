@@ -1,0 +1,5 @@
+require("trunkline.packages")
+
+What installed packages add: roles, templates, desk sections and programs.
+
+packages.list, programs, roles, templates

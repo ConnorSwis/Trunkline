@@ -1,0 +1,32 @@
+{
+ "textures": {
+  "particle": "trunkline:block/lights/registry_node_index_still",
+  "lamp": "trunkline:block/lights/registry_node_index_still"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    4,
+    0.95
+   ],
+   "to": [
+    4,
+    5,
+    0.95
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      2,
+      1
+     ],
+     "texture": "#lamp"
+    }
+   }
+  }
+ ]
+}

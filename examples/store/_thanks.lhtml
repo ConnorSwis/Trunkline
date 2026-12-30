@@ -1,0 +1,10 @@
+<?lua layout("_layout.lhtml") ?>
+<?lua if sale then ?>
+<h2>Thank you</h2>
+<p><?= sale.item ?> is paid. The shop will bring it to <?= sale.who ?>.</p>
+<?lua else ?>
+<h2>Not paid</h2>
+<p>The bank has no payment for this order.</p>
+<p><a href="/paid?order=<?= ref ?>">Look again</a></p>
+<?lua end ?>
+<p><a href="/">Shop</a></p>

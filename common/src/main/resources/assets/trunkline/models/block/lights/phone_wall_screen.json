@@ -1,0 +1,33 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "trunkline:block/lights/phone_screen",
+  "lamp": "trunkline:block/lights/phone_screen"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    11.4,
+    11.99
+   ],
+   "to": [
+    9,
+    14.1,
+    11.99
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "texture": "#lamp",
+     "uv": [
+      0,
+      0,
+      14,
+      6
+     ]
+    }
+   }
+  }
+ ]
+}

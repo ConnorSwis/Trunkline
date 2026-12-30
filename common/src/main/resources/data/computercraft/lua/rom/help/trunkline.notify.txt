@@ -1,0 +1,5 @@
+require("trunkline.notify")
+
+Notices from a secure site to the phones which installed it.
+
+notify.new(dir), then send, broadcast, subscribers

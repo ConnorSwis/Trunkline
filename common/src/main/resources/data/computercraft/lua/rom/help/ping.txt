@@ -1,0 +1,6 @@
+ping asks whether a host answers.
+
+  ping <host>
+  -c <count>    how many times, 4
+  -t <ttl>      most routers it may pass
+  -w <seconds>  how long to wait, 5

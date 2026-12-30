@@ -1,0 +1,5 @@
+require("trunkline.print")
+
+Print on another computer's printer (one running printd).
+
+print.status, submit, job, cancel

@@ -1,0 +1,20 @@
+.gradle/
+build/
+run/
+.work/
+*.log
+.DS_Store
+
+# written by unit tests which start the Minecraft logger
+logs/
+__pycache__/
+
+# written by the benchmark, load and release scripts
+reports/
+dist/
+
+# wrangler dev and deploy state
+.wrangler/
+
+# packages of the Workers
+node_modules/

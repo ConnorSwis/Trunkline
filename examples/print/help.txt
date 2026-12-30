@@ -1,0 +1,23 @@
+printd is a print server: other computers print on the CC printers attached to this one.
+
+Put a printer beside this computer, give it paper and ink, and run:
+  printd name Office printer
+  printd                  run it (or 'service enable printd')
+
+Who may print: by default only your own network.
+  printd allow 10.0.1.0/24 10.0.2.0/24
+  printd allow all
+  printd allow accounts   then: printd adduser alice
+
+With a price per page a job waits until you have been paid and let it through:
+  printd price 2
+  printd jobs            what waits, and its id
+  printd release <id>    or: printd cancel <id>
+  printd receipts        what was printed lately
+  printd price off       free again
+How you are paid is yours to decide: a program of yours may call server:release.
+
+  printd list            the settings
+  printd deluser alice
+
+Out of paper or ink it waits and says so. A page which has left the printer is never printed again, even after a restart.

@@ -1,0 +1,5 @@
+require("trunkline.browserdata")
+
+The browser's own bookmarks, history and lasting cookies.
+
+bookmarks, addBookmark, history, visit, clearHistory

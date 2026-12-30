@@ -1,0 +1,429 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "trunkline:block/fax_machine"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "paper": "true"
+      },
+      "apply": {
+        "model": "trunkline:block/fax_machine_paper"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "tray": "true"
+      },
+      "apply": {
+        "model": "trunkline:block/fax_machine_tray"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "tray": "true"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/fax_waiting"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lights": "idle"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/fax_ready"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lights": "busy"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/fax_working"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lights": "off"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/fax_machine_off"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lights": "setup"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/fax_machine_setup"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lights": "idle"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/fax_machine_idle"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lights": "busy"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/fax_machine_busy"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lights": "fault"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/fax_machine_fault"
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "trunkline:block/fax_machine",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "paper": "true"
+      },
+      "apply": {
+        "model": "trunkline:block/fax_machine_paper",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "tray": "true"
+      },
+      "apply": {
+        "model": "trunkline:block/fax_machine_tray",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "tray": "true"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/fax_waiting",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lights": "idle"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/fax_ready",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lights": "busy"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/fax_working",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lights": "off"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/fax_machine_off",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lights": "setup"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/fax_machine_setup",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lights": "idle"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/fax_machine_idle",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lights": "busy"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/fax_machine_busy",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lights": "fault"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/fax_machine_fault",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "trunkline:block/fax_machine",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "paper": "true"
+      },
+      "apply": {
+        "model": "trunkline:block/fax_machine_paper",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "tray": "true"
+      },
+      "apply": {
+        "model": "trunkline:block/fax_machine_tray",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "tray": "true"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/fax_waiting",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lights": "idle"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/fax_ready",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lights": "busy"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/fax_working",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lights": "off"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/fax_machine_off",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lights": "setup"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/fax_machine_setup",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lights": "idle"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/fax_machine_idle",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lights": "busy"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/fax_machine_busy",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lights": "fault"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/fax_machine_fault",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "trunkline:block/fax_machine",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "paper": "true"
+      },
+      "apply": {
+        "model": "trunkline:block/fax_machine_paper",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "tray": "true"
+      },
+      "apply": {
+        "model": "trunkline:block/fax_machine_tray",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "tray": "true"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/fax_waiting",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lights": "idle"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/fax_ready",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lights": "busy"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/fax_working",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lights": "off"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/fax_machine_off",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lights": "setup"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/fax_machine_setup",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lights": "idle"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/fax_machine_idle",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lights": "busy"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/fax_machine_busy",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lights": "fault"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/fax_machine_fault",
+        "y": 270
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+desk: the owner's desk. Mail boxes, phone numbers, members, printing, web sites and router plans on one screen, and on https pages you can use from a computer or a phone.
+
+At the computer:
+  desk              the full-screen desk
+  desk init         set up the https pages (guided)
+  desk on|off       let owners and staff manage from elsewhere (off until you turn it on)
+  desk approvals on dangerous actions from elsewhere also need your linked phone
+  desk journal      who did what, and when
+
+Services on another computer:
+  here:   desk code
+  there:  desk join desk.acme.craft <code>
+          service enable desk desk agent
+
+Your own section: put a file in /etc/desk. See docs/DESK.md.

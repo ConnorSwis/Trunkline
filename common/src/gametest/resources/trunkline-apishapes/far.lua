@@ -1,0 +1,10 @@
+-- Beside the second router R2: the other end of the transit agreement.
+run(function()
+  local router = device("trunkline_router")
+  ok(router.unlock("pw"))
+  local v = stage("accept")
+  ok(router.neighbours())
+  ok(router.setNeighbour(v.r, { accept = true }))
+  ok(router.neighbours())
+  stage("end")
+end)

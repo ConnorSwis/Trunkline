@@ -1,0 +1,5 @@
+require("trunkline.limit")
+
+Request limits for each client.
+
+limit.new(requests, per), then take(key)

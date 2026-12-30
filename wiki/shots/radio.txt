@@ -1,0 +1,125 @@
+# Radio tower and backbone screens. A fixed place, because the Nether terminal needs real coordinates.
+wiki origin 8192 0
+wait 100
+wiki place 20 0 0 trunkline:radio_tower
+wiki place 20 1 0 trunkline:tower_mast
+wiki place 20 2 0 trunkline:tower_mast
+wiki place 21 0 0 trunkline:copper_cable
+wiki place 22 0 0 trunkline:router
+wiki place 50 0 0 trunkline:radio_tower
+wiki camera 20.5 0 -2 20.5 0.5 0.5
+wait 100
+wiki use 20 0 0 north
+wait 40
+click 254 192
+wait 40
+move 10 10
+wiki shot screen radio-tower-channel
+# Two towers with the same channel link without cable.
+click 582 184
+wait 20
+click 424 232
+press end
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+type ridge
+wait 5
+click 540 279
+wait 40
+press escape
+wait 10
+wiki camera 50.5 0 -2 50.5 0.5 0.5
+wait 40
+wiki use 50 0 0 north
+wait 30
+click 254 192
+wait 20
+click 582 184
+wait 20
+click 424 232
+press end
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+type ridge
+wait 5
+click 540 279
+wait 40
+press escape
+wait 10
+wiki camera 20.5 0 -2 20.5 0.5 0.5
+wait 100
+wiki use 20 0 0 north
+wait 40
+move 427 250
+scroll -20
+wait 10
+move 10 10
+wiki shot screen tower-linked
+press escape
+wait 10
+# A backbone terminal in the Overworld and one in the Nether.
+wiki place 0 0 20 trunkline:backbone_terminal
+wiki cmd execute in minecraft:the_nether run forceload add 8192 0
+wiki cmd execute in minecraft:the_nether run tp @p 8193 66 1
+wait 200
+wiki place 0 124 0 trunkline:backbone_terminal
+wiki place 1 124 0 trunkline:copper_cable
+wait 40
+wiki cmd execute in minecraft:overworld run tp @p 8192.5 -60 18
+wait 200
+wiki camera 0.5 0 18.0 0.5 0.5 20.5
+wait 40
+wiki use 0 0 20 north
+wait 40
+move 427 250
+scroll -20
+wait 20
+click 589 342
+wait 160
+move 10 10
+wiki shot screen backbone-overview
+press escape

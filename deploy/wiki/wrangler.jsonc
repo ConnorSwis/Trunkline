@@ -1,0 +1,12 @@
+// The wiki: static files only, built by scripts/wiki.py. Deploy with scripts/deploy_sites.sh wiki.
+// The custom domain is not written here: the script passes it from wiki_url in gradle.properties.
+{
+  "name": "trunkline-wiki",
+  "compatibility_date": "2026-12-01",
+  "preview_urls": false,
+  "assets": {
+    "directory": "../../build/wiki",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

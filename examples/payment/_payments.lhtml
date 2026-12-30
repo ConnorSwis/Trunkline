@@ -1,0 +1,7 @@
+<?lua layout("_layout.lhtml") ?>
+<h2>Payments</h2>
+<?lua if #list == 0 then ?><p>None yet.</p><?lua end ?>
+<?lua for _, paid in ipairs(list) do ?>
+<p><b><?= paid.who ?></b>: <?= paid.what ?>, <?= paid.price ?> coins</p>
+<?lua end ?>
+<?raw pages.links ?>

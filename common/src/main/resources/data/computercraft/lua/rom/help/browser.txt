@@ -1,0 +1,13 @@
+browser [address]
+
+g address bar, tab next link or field, enter follow or submit, b back, f forward, r reload, p padlock page, s send to a printer (a print server: examples/print), a bookmark, m bookmarks, h history, q quit. The mouse works too.
+
+In a text area enter makes a new line; use the button to send.
+
+browser --monitor right acme.craft shows the page on a monitor: touch to follow links, [^] [v] to scroll, type on the computer. --scale 0.5 fits more text.
+
+Pictures: nfp and bimg up to 164x81 cells and 64 KiB. Pages cannot run code.
+
+An https:// address shows a padlock: the site proved it owns its name. Press p (or click the padlock) to see what that means and who vouches for the site. See 'help cert'.
+
+Bookmarks, history and lasting cookies are kept in /.trunkline/browser.

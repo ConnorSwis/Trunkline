@@ -1,0 +1,13 @@
+sim reads, blanks and writes a SIM card in a disk drive beside this computer.
+
+  sim read             shows what is on a card (never passwords)
+  sim erase            blanks it
+  sim write 205 --account 205 --password secret --exchange phone.acme.craft
+
+On the computer which runs a phone company, erase with its own
+program, so that it forgets the number too.
+
+The number and password must be known to a phone company. With the exchange example, run
+/pkg/exchange/sim.lua instead: it asks a few questions and makes the login itself.
+
+Programs use require("trunkline.sim"): write(side, {...}), read(side), erase(side).

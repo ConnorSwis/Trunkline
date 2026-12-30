@@ -1,0 +1,4 @@
+<?lua layout("_layout.lhtml") ?>
+<p>Hello. This is my page.</p>
+<h2>What is new</h2>
+<p>Write it here.</p>

@@ -1,0 +1,5 @@
+require("trunkline.id")
+
+Identifiers which are given out once and never again.
+
+id.new, isUid, global, parse, op

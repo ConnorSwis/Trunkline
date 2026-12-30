@@ -1,0 +1,77 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "trunkline:block/fax_shell",
+  "paper": "trunkline:block/fax_paper",
+  "printed": "trunkline:block/fax_printed"
+ },
+ "elements": [
+  {
+   "from": [
+    4,
+    1.75,
+    0.75
+   ],
+   "to": [
+    12,
+    2.1,
+    3.9
+   ],
+   "faces": {
+    "up": {
+     "texture": "#printed",
+     "uv": [
+      4,
+      0,
+      12,
+      3.15
+     ]
+    },
+    "north": {
+     "texture": "#paper"
+    },
+    "south": {
+     "texture": "#paper"
+    },
+    "west": {
+     "texture": "#paper"
+    },
+    "east": {
+     "texture": "#paper"
+    }
+   }
+  },
+  {
+   "from": [
+    4,
+    2.1,
+    2.75
+   ],
+   "to": [
+    12,
+    2.3,
+    3.9
+   ],
+   "faces": {
+    "up": {
+     "texture": "#printed",
+     "uv": [
+      4,
+      5,
+      12,
+      6.15
+     ]
+    },
+    "north": {
+     "texture": "#paper"
+    },
+    "west": {
+     "texture": "#paper"
+    },
+    "east": {
+     "texture": "#paper"
+    }
+   }
+  }
+ ]
+}

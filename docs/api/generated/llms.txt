@@ -1,0 +1,98 @@
+# Trunkline
+
+> Lua API of Trunkline, an in-game Internet for Minecraft with CC: Tweaked. A call which fails returns nil, code, message.
+
+- [Whole reference as one file](llms-full.txt)
+- [Everything as data](api.json)
+- [Definitions for editors](trunkline-lua-types.zip)
+
+## Modules
+
+- [trunkline.access](api/access.html): Grants: who may use what, for how long or how often.
+- [trunkline.accounts](api/accounts.html): The door through which a program gives this computer the accounts of a domain.
+- [trunkline.app](api/app.html): The skeleton of a web application: routes, sign-in, roles, forms, messages, pages of lists and JSON.
+- [trunkline.auth](api/auth.html): Login by challenge: the server stores a verifier, never the password, and a client proves it knows the password by signing the server's nonce.
+- [trunkline.authority](api/authority.html): Running an authority which vouches for other domains.
+- [trunkline.confirm](api/confirm.html): A person confirms an exact text on their phone.
+- [trunkline.content](api/content.html): The files of a site, their releases and limited access to edit them.
+- [trunkline.db](api/db.html): Small tables on disk.
+- [trunkline.diagnose](api/diagnose.html): Checks the network step by step and says in plain words what is wrong.
+- [trunkline.dns](api/dns.html): Asks name servers: names to addresses, mail, service and text records.
+- [trunkline.dnsserver](api/dnsserver.html): A name server: your own zones, and optionally a caching resolver which follows referrals.
+- [trunkline.events](api/events.html): Things which happened, told to your own programs and to other computers.
+- [trunkline.hooks](api/hooks.html): Tell your other computers that something happened.
+- [trunkline.html](api/html.html): Parses, lays out and draws the small HTML subset the browser knows.
+- [trunkline.http](api/http.html): HTTP and HTTPS client and server over Trunkline, with cookies and URL helpers.
+- [trunkline.id](api/id.html): Ids of accounts and operations.
+- [trunkline.image](api/image.html): Reads `nfp` and `bimg` pictures as data.
+- [trunkline.items](api/items.html): Items and chests, with no idea of money or accounts.
+- [trunkline.json](api/json.html): JSON for messages between computers, with limits on size and depth.
+- [trunkline.layout](api/layout.html): A title, messages and related links, as HTML text for a site's pages.
+- [trunkline.lhtml](api/lhtml.html): Pages with Lua which runs on the server (`*.lhtml`).
+- [trunkline.limit](api/limit.html): Request limits for each key (such as a client's address), kept in memory.
+- [trunkline.line](api/line.html): The customer's side of the access protocol: find the provider of this line and ask it for service.
+- [trunkline.locker](api/locker.html): The codes of a locker, from a computer next to it or over the network.
+- [trunkline.log](api/log.html): Bounded rotating logs: a log takes at most about `maxBytes` times `keep + 1`.
+- [trunkline.mail](api/mail.html): Mail: the client, and the rules it shares with the mail server.
+- [trunkline.net](api/net.html): Connections, datagrams and servers over Trunkline.
+- [trunkline.notify](api/notify.html): Notices from a site to the phones which installed it, and the app manifest.
+- [trunkline.ops](api/ops.html): An operation which happens once, also across restarts.
+- [trunkline.packages](api/packages.html): What installed packages add: manifests of data packs (`/rom/trunkline/packages/<id>.lua`) and what `pkg install` recorded in `/etc/pkg.cfg`.
+- [trunkline.phone](api/phone.html): Telephone helpers: set the phone up, dial, hang up, contacts, history and text messages.
+- [trunkline.pkg](api/pkg.html): Share programs, site templates and themes between computers.
+- [trunkline.print](api/print.html): Printing on the printer of another computer which runs <!-- extras -->`printd`.<!-- /extras --><!-- no-extras -->a print server.<!-- /no-extras --> Text only; it is printed exactly as written, never run.
+- [trunkline.provider](api/provider.html): Register a provider and its public addresses at the registry.
+- [trunkline.registry](api/registry.html): Domain names at the registry: register, set records, delegate and renew.
+- [trunkline.relay](api/relay.html): Redstone through a network relay, from a computer beside it or over the network.
+- [trunkline.secure](api/secure.html): Secure connections, site certificates and signed statements.
+- [trunkline.service](api/service.html): Background services: the list is in `/etc/service.cfg` and a supervisor keeps the enabled ones running, restarting one which stops (after 1 s, doubling to 60 s).
+- [trunkline.sim](api/sim.html): Write, read and blank SIM cards in a disk drive beside the computer.
+- [trunkline.store](api/store.html): Files which survive a crash, and versioned folders with a quota.
+- [trunkline.trust](api/trust.html): Who vouches for a secure site.
+- [trunkline.ui](api/ui.html): A small terminal toolkit for 26x20 and 51x19 screens, with or without colour.
+- [trunkline.verify](api/verify.html): Check an email address or phone number by sending it a 6 digit code from this computer's mail account or phone number.
+- [trunkline.web](api/web.html): Helpers for web applications: sessions, accounts and forms.
+- [trunkline.wire](api/wire.html): The framing of the provider protocols: one JSON object a line, at most 8 KiB, on a stream.
+
+## Globals
+
+- [trunkline](api/trunkline.html): The native network API of a computer.
+- [trunkline.crypto](api/crypto.html): Random bytes, hashes, password hashing and Ed25519 signatures.
+- [trunkline_sim](api/global-trunkline_sim.html): Read, write and blank a SIM card in a CC disk drive beside the computer.
+
+## Peripherals
+
+- [trunkline_access_point](api/peripheral-access_point.html): A wireless access point, named by an SSID.
+- [trunkline_backbone](api/peripheral-backbone.html): A backbone terminal, one end of a long link.
+- [trunkline_fax](api/peripheral-fax.html): A fax machine.
+- [trunkline_lamp](api/peripheral-lamp.html): A signal lamp next to the computer or on its wired modem.
+- [trunkline_locker](api/peripheral-locker.html): A pickup locker next to the computer or on its wired modem: six slots, each opened by a 4 digit code.
+- [trunkline_nic](api/peripheral-nic.html): A network card.
+- [trunkline_phone](api/peripheral-phone.html): A phone block.
+- [trunkline_rack](api/peripheral-rack.html): A server rack, which keeps its chunk running.
+- [trunkline_registry](api/peripheral-registry.html): The registry block, which keeps the domain names.
+- [trunkline_relay](api/peripheral-relay.html): Redstone through a network relay next to the computer or on its wired modem.
+- [trunkline_router](api/peripheral-router.html): A router.
+- [trunkline_switch](api/peripheral-switch.html): A switch.
+- [trunkline_tap](api/peripheral-tap.html): A cable tap next to the computer or on its wired modem.
+- [trunkline_tower](api/peripheral-tower.html): A radio tower, named by a channel.
+
+## Events
+
+- [Events](api/event-list.html): Every event Trunkline puts in a computer's queue, with its arguments in order.
+
+## Shared objects
+
+- [blocks](api/blocks.html): What a program can see of the blocks: peripherals, rights, wrenches and redstone.
+- [exchange-hook](api/exchange-hook.html): The exchange's hook: your code decides about calls, texts and faxes, and is told what was used.
+- [java-api](api/java-api.html): For other mods: the Java package `dev.trunkline.api`, the same on Fabric and NeoForge.
+- [pages](api/pages.html): The tags the browser knows, and `.lhtml`.
+- [peripheral-device](api/peripheral-device.html): What every Trunkline block but the router answers to as a peripheral.
+- [radio](api/radio.html): What access points and radio towers share: clients, access by carriers, leases and counts.
+- [settings](api/settings.html): Settings files in `/etc`.
+- [site-templates](api/site-templates.html): The templates `site new [template] [folder]` copies, and what is in them.
+- [wire-formats](api/wire-formats.html): What a program may speak itself over a datagram or a stream: names, registry, chat.
+
+## Error codes
+
+- [Error codes](api/error-list.html): Every error code.

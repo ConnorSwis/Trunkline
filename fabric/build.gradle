@@ -1,0 +1,154 @@
+// The Fabric build: the shared sources of common/ plus metadata, entry points and bindings in src/.
+plugins {
+    id 'net.fabricmc.fabric-loom-remap'
+}
+
+// Client-only code lives in the client source set, so that nothing shared can reach for a client class.
+loom { splitEnvironmentSourceSets() }
+
+// GameTests live in their own source set (and their own mod) so they never ship in the jar.
+sourceSets {
+    // The documented example of the public API; compiled by check and run by the GameTests.
+    example {
+        compileClasspath += main.compileClasspath + main.output
+    }
+    gametest {
+        compileClasspath += main.compileClasspath + main.output + example.output
+        runtimeClasspath += main.runtimeClasspath + main.output + example.output
+    }
+    // A test-only mod which scripts/server-test installs on its throwaway server; never part of the jar.
+    servertest {
+        compileClasspath += main.compileClasspath + main.output
+    }
+    // A development-only mod which builds a scene in a real client and takes screenshots of it.
+    clientshots {
+        compileClasspath += client.compileClasspath + main.output + client.output
+        runtimeClasspath += client.runtimeClasspath + main.output + client.output
+    }
+}
+
+apply from: rootProject.file('gradle/loader.gradle')
+apply from: rootProject.file('gradle/verify.gradle')
+
+loom {
+    mods {
+        trunkline {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+            // luabridge ships a ROM file: in dev runs it must be part of the mod too.
+            sourceSet 'main', project(':luabridge')
+        }
+        trunkline_test { sourceSet sourceSets.gametest }
+        trunkline_example { sourceSet sourceSets.example }
+        trunkline_shots { sourceSet sourceSets.clientshots }
+    }
+    runs {
+        client { runDir 'run/client' }
+        server { runDir 'run/server' }
+        // Opens a game window. Screenshots go to reports/client; nothing outside run/ is read or written.
+        clientShots {
+            client()
+            name = 'Client screenshots'
+            source sourceSets.clientshots
+            runDir 'run/clientshots'
+            vmArg '-Xmx2G'
+            // The -P switches are read in gradle/loader.gradle.
+            clientShotProperties('reports/client').each { name, value -> vmArg "-D${name}=${value}" }
+        }
+        gametest {
+            server()
+            name = 'Game Test'
+            source sourceSets.gametest
+            runDir 'run/gametest'
+            vmArg '-Xmx2G'
+            vmArg '-Dfabric-api.gametest'
+            // -PgameTests=screengametests,plangametests.a runs only the tests whose names contain one of these.
+            if (project.hasProperty('gameTests')) {
+                vmArg "-Dtrunkline.gametest.only=${project.property('gameTests')}"
+                // The filter runs after Fabric registers the tests; a development run shuffles mods otherwise.
+                vmArg '-Dfabric.debug.disableModShuffle=true'
+            }
+            vmArg "-Dfabric-api.gametest.report-file=${layout.buildDirectory.file('test-results/gametest/junit.xml').get().asFile}"
+            // Read by ManifestGameTests; `compareManifests` compares the two loaders' folders.
+            vmArg "-Dtrunkline.manifest.dir=${layout.buildDirectory.dir('manifest').get().asFile}"
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings loom.layered {
+        officialMojangMappings()
+        parchment "org.parchmentmc.data:parchment-${parchment_mc}:${parchment_version}@zip"
+    }
+    modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+
+    // GUI library. A separate download for players, not nested in our jar, and
+    // client only: its EULA mixin would make a headless development server ask on stdin.
+    modClientImplementation("io.wispforest:owo-lib:${owo_version}") {
+        exclude group: 'net.fabricmc'
+        exclude group: 'net.fabricmc.fabric-api'
+    }
+
+    // CC: Tweaked: compile against the API only, run with the full mod. Its POMs name older Fabric
+    // Loader/API builds, so exclude them and keep the pinned versions.
+    compileOnly "cc.tweaked:cc-tweaked-${minecraft_version}-core-api:${cc_version}"
+    modCompileOnly("cc.tweaked:cc-tweaked-${minecraft_version}-fabric-api:${cc_version}") {
+        exclude group: 'net.fabricmc'
+        exclude group: 'net.fabricmc.fabric-api'
+    }
+    modLocalRuntime("cc.tweaked:cc-tweaked-${minecraft_version}-fabric:${cc_version}") {
+        exclude group: 'net.fabricmc', module: 'fabric-loader'
+        exclude group: 'net.fabricmc.fabric-api'
+    }
+
+    // Mod Menu supplies Fabric's mods list and its Config button: optional, so only compiled against and, in
+    // development runs, tried with. -PwithoutModMenu proves the mod runs without it.
+    modClientCompileOnly "maven.modrinth:modmenu:${modmenu_version}"
+    if (!project.hasProperty('withoutModMenu')) {
+        modLocalRuntime "maven.modrinth:modmenu:${modmenu_version}"
+    }
+
+    // -PwithoutVoicechat proves the mod runs without the optional voice mod.
+    if (!project.hasProperty('withoutVoicechat')) {
+        modLocalRuntime "maven.modrinth:simple-voice-chat:${voicechat_mod_version}"
+    }
+}
+
+// The file players get.
+tasks.named('remapJar') { archiveFileName = "trunkline-fabric-${minecraft_version}-${project.version}.jar" }
+
+tasks.register('serverTestDevJar', Jar) {
+    from sourceSets.servertest.output
+    destinationDirectory = layout.buildDirectory.dir('devlibs')
+    archiveFileName = 'trunkline-servertest-dev.jar'
+}
+
+tasks.register('serverTestJar', net.fabricmc.loom.task.RemapJarTask) {
+    description = 'The helper mod of scripts/server-test, remapped for a production server.'
+    inputFile = tasks.named('serverTestDevJar').flatMap { it.archiveFile }
+    destinationDirectory = layout.buildDirectory.dir('servertest')
+    archiveFileName = 'trunkline-servertest.jar'
+    addNestedDependencies = false
+}
+
+// For scripts/client-test: what runClientShots would execute, so that clients can be started (two at once,
+// without a Gradle daemon each) by the script which drives them.
+tasks.register('clientDriveLaunch') {
+    group = 'verification'
+    description = 'Writes the classpath and arguments of the harness client to build/client-drive/launch.json.'
+    def run = tasks.named('runClientShots')
+    def target = layout.buildDirectory.file('client-drive/launch.json')
+    dependsOn 'clientshotsClasses', 'configureClientLaunch'
+    doLast {
+        def task = run.get()
+        def file = target.get().asFile
+        file.parentFile.mkdirs()
+        file.text = groovy.json.JsonOutput.toJson([
+                classpath: task.classpath.files.collect { it.absolutePath },
+                main: task.mainClass.get(),
+                jvmArgs: task.allJvmArgs.findAll { !it.startsWith('-Dtrunkline.shots') },
+                args: task.args ?: []])
+    }
+}

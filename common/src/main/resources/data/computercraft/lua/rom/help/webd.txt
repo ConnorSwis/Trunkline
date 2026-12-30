@@ -1,0 +1,18 @@
+webd serves /www, or the sites in /etc/webd.cfg. 'webd init' writes a sample.
+
+Config example:
+  {
+    port = 80,
+    sites = { ["acme.craft"] = { root = "/www/acme", log = "/srv/webd/acme.log" } },
+    default = { root = "/www" },
+    rate = { requests = 60, per = 10 },
+  }
+
+Padlock (https): run 'cert acme.craft', then in the site add secure = true, and redirect = true to send plain visitors there:
+  sites = { ["acme.craft"] = { root = "/www", secure = true, redirect = true } }
+See 'help cert'.
+
+Error pages: put 404.html (or 403, 429, 500 ...) in <root>/errors/, or name files with errors = { [404] = "lost.html" }.
+
+Dynamic pages: see 'help trunkline-web'.
+Keep it running: service enable webd

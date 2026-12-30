@@ -1,0 +1,5 @@
+require("trunkline.dnsserver")
+
+Name zones and a caching resolver, as dnsd uses them.
+
+dnsserver.zone, lookup, resolver

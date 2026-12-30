@@ -1,0 +1,13 @@
+netsetup asks a few questions: which network, whether to fix the address and a domain name. It installs no servers. If a package you installed names a step of its own, netsetup offers it last.
+
+Behind a home router your address (192.168.x.x) works at home only. With a name, netsetup shows the DNS record for your public address and the port forward (443 to this computer), and does them only after your yes. That needs the router beside this computer and the 'settings' right there. With no line to the outside, it offers to point the name at this computer, for use at home only.
+
+For a website afterwards: webd init, cert <name>, then secure = true in /etc/webd.cfg and service enable webd.
+
+It registers the name and publishes its address; your other records are kept. It is safe to run again.
+
+A name is leased, by default for 90 days. The computer holding its key renews it when it boots and while its services run, once less than a third is left.
+
+The key file in /.trunkline/keys proves you own a domain. Copy it somewhere safe.
+
+Before running it, place and cable the blocks: see 'help trunkline-start'.

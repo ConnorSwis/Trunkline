@@ -1,0 +1,25 @@
+# Read from the Fabric sources of revision 80ff237 (before the NeoForge port). Entries may be added, never lost.
+toClient trunkline:fax_answer
+toClient trunkline:fax_state
+toClient trunkline:note
+toClient trunkline:phone_desk
+toClient trunkline:phone_note
+toClient trunkline:phone_password_changed
+toClient trunkline:phone_result
+toClient trunkline:phone_ring
+toClient trunkline:phone_setup
+toClient trunkline:phone_state
+toClient trunkline:phone_told
+toClient trunkline:screen_answer
+toClient trunkline:screen_state
+toClient trunkline:service_answer
+toClient trunkline:service_state
+toServer trunkline:fax_act
+toServer trunkline:note_ask
+toServer trunkline:phone_act
+toServer trunkline:phone_desk_act
+toServer trunkline:phone_setup_act
+toServer trunkline:screen_act
+toServer trunkline:service_act
+# Devices keep their state.
+toServer trunkline:device_reset

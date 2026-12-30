@@ -1,0 +1,25 @@
+---@meta _
+--- Kind: types
+--- On: computer, turtle
+---
+--- The templates `site new [template] [folder]` copies, and what is in them.
+---
+--- `blank` (one page), `home` (your homepage), `form` (contact form), `event` (sign-up list). More come from
+--- installed packages of type `template` (in `/pkg/templates`). `site theme <name>` copies a package of type
+--- `theme` from `/pkg/themes`, asking before it replaces a file or copies code.
+---
+--- A template is a folder. Files are copied; existing files are kept and listed; `package.cfg` is not copied. In
+--- every file `__NAME__` becomes the folder's name (letters, digits, `_`, `-`) and `__TITLE__` the site's name.
+---
+--- - `_layout.lhtml`: the frame of every page. Files starting with `_` are not pages.
+--- - `*.lhtml`: pages; `<?lua ... ?>` runs on the server, `<?= value ?>` writes it escaped.
+--- - `app/_site.lua`: routes, made with `trunkline.app`.
+---
+--- `site` also keeps `/etc/site.cfg` and per-site settings in `/srv/sites/<name>/config`. `site owner <name>` sets
+--- who may see the owner's pages of `form` and `event`. `site publish` turns development mode off.
+
+---@alias trunkline.SiteTemplate
+---| "blank"  # One page.
+---| "home"  # A front page and an about page.
+---| "form"  # A contact form; the owner reads what was sent.
+---| "event"  # A sign-up list for an event.

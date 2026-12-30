@@ -1,0 +1,5 @@
+require("trunkline.registry")
+
+The client of the domain registry.
+
+registry.check, info, open, owned, autoRenew

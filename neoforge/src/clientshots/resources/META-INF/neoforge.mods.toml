@@ -1,0 +1,18 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "trunkline_shots"
+version = "${version}"
+displayName = "Trunkline client screenshots"
+
+[[mixins]]
+config = "trunkline_shots.mixins.json"
+
+[[dependencies.trunkline_shots]]
+modId = "trunkline"
+type = "required"
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "CLIENT"

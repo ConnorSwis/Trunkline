@@ -1,0 +1,200 @@
+{
+ "textures": {
+  "particle": "trunkline:block/lights/server_rack_load4",
+  "lamp": "trunkline:block/lights/server_rack_load4"
+ },
+ "elements": [
+  {
+   "from": [
+    4,
+    1,
+    0.95
+   ],
+   "to": [
+    5,
+    2,
+    0.95
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      1,
+      1
+     ],
+     "texture": "#lamp"
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    1,
+    0.95
+   ],
+   "to": [
+    4,
+    2,
+    0.95
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "uv": [
+      1,
+      0,
+      2,
+      1
+     ],
+     "texture": "#lamp"
+    }
+   }
+  },
+  {
+   "from": [
+    4,
+    5,
+    0.95
+   ],
+   "to": [
+    5,
+    6,
+    0.95
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "uv": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "texture": "#lamp"
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    5,
+    0.95
+   ],
+   "to": [
+    4,
+    6,
+    0.95
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "uv": [
+      3,
+      0,
+      4,
+      1
+     ],
+     "texture": "#lamp"
+    }
+   }
+  },
+  {
+   "from": [
+    4,
+    9,
+    0.95
+   ],
+   "to": [
+    5,
+    10,
+    0.95
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "uv": [
+      4,
+      0,
+      5,
+      1
+     ],
+     "texture": "#lamp"
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    9,
+    0.95
+   ],
+   "to": [
+    4,
+    10,
+    0.95
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "uv": [
+      5,
+      0,
+      6,
+      1
+     ],
+     "texture": "#lamp"
+    }
+   }
+  },
+  {
+   "from": [
+    4,
+    13,
+    0.95
+   ],
+   "to": [
+    5,
+    14,
+    0.95
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "uv": [
+      6,
+      0,
+      7,
+      1
+     ],
+     "texture": "#lamp"
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    13,
+    0.95
+   ],
+   "to": [
+    4,
+    14,
+    0.95
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "uv": [
+      7,
+      0,
+      8,
+      1
+     ],
+     "texture": "#lamp"
+    }
+   }
+  }
+ ]
+}

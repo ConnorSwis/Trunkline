@@ -1,0 +1,7 @@
+<?lua layout("_layout.lhtml") ?>
+<h2>People</h2>
+<?lua for _, person in ipairs(people) do ?>
+<p><?= person.name ?>: <?= person.member and "member" or "waiting" ?></p>
+<?raw c:button("/people/" .. person.name, person.member and "Remove" or "Let in") ?>
+<?lua end ?>
+<?raw pages.links ?>

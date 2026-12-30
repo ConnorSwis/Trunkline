@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{headline}}</title>
+<meta name="description" content="{{headline}}. An internet inside the game world, made by its players: websites, domains, routers and phones for CC: Tweaked.">
+<!--if site-->
+<link rel="canonical" href="{{site}}/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{site}}/">
+<meta property="og:title" content="{{headline}}">
+<meta property="og:description" content="{{headline}}. An internet inside the game world, made by its players: websites, domains, routers and phones for CC: Tweaked.">
+<meta property="og:image" content="{{site}}/{{og_image}}">
+<meta name="twitter:card" content="summary_large_image">
+<!--end-->
+<link rel="icon" href="{{favicon}}">
+<link rel="stylesheet" href="{{css}}">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header><div class="wrap">
+  <a class="brand" href="#main">
+    <!--if wordmark--><img class="word" src="{{wordmark}}" alt="Trunkline"><!--end-->
+    <!--if nowordmark--><img src="{{mark}}" alt="" width="32" height="32">Trunkline<!--end-->
+  </a>
+  <nav aria-label="Main">
+    <a href="{{wiki}}index.html">Wiki</a>
+    <!--if repo--><a href="{{repo}}/releases">Download</a>
+    <a href="{{repo}}">GitHub</a><!--end-->
+  </nav>
+</div></header>
+<main id="main">
+
+<div class="hero">
+  <!--if scene--><img class="backdrop" data-pic="hero-scene" alt="In the game: a room with a large monitor which shows an Acme Farm page, next to the server computer."><!--end-->
+  <div class="wrap">
+    <div class="hero-text">
+      <h1>{{headline}}</h1>
+      <!--if released-->{{download}}<!--end-->
+      <p class="lead">Register a domain. Put up a website. Open it from another player's computer or phone, with https.</p>
+      <p class="inside">It is an internet inside the game world, made by its players. It does not connect to the real
+        internet and opens no network ports.</p>
+      <p class="actions">
+        <!--if unreleased--><span class="soon">Not released yet</span><!--end-->
+        <a class="button" href="{{wiki}}index.html">Read the wiki</a>
+        <!--if repo--><a class="button" href="{{repo}}">GitHub</a><!--end-->
+      </p>
+      <!--if unreleased--><p class="version">Version {{version}}, in development: back up your world.</p><!--end-->
+    </div>
+  </div>
+</div>
+
+<div class="blocks">
+  <h2 class="vh">Some of its blocks</h2>
+  <ul>
+    <li><img data-pic="b-router" alt=""><span>Router</span></li>
+    <li><img data-pic="b-switch" alt=""><span>Switch</span></li>
+    <li><img data-pic="b-ap" alt=""><span>Wi-Fi</span></li>
+    <li><img data-pic="b-tower" alt=""><span>Radio tower</span></li>
+    <li><img data-pic="b-registry" alt=""><span>Registry Node</span></li>
+    <li><img data-pic="b-cell" alt=""><span>Cellphone</span></li>
+    <li><img data-pic="b-phone" alt=""><span>Telephone</span></li>
+    <li><img data-pic="b-fax" alt=""><span>Fax</span></li>
+    <li><img data-pic="b-locker" alt=""><span>Locker</span></li>
+    <li><img data-pic="b-rack" alt=""><span>Server rack</span></li>
+  </ul>
+  <div class="cable"></div>
+</div>
+
+<div class="trunk">
+<section class="band" aria-labelledby="web">
+  <div class="wrap split">
+    <div>
+      <h2 id="web">Your website, your name</h2>
+      <p>Name a computer <code>acme.craft</code>, add a padlock, and everybody on your network can visit it.</p>
+<pre><code>-- on the server
+&gt; netsetup
+-- on any other computer
+&gt; browser https://acme.craft</code></pre>
+      <details>
+        <summary>A page that is a program</summary>
+<pre><code>-- /www/app/hello.lua
+return function(request, response)
+  local http = require("trunkline.http")
+  local name = request.form.name or request.query.name or "stranger"
+  response:write("&lt;title&gt;Hello&lt;/title&gt;&lt;h1&gt;Hello ", http.escapeHtml(name), "&lt;/h1&gt;")
+  response:write('&lt;form method="post"&gt;&lt;input name="name"&gt; &lt;input type="submit" value="Greet"&gt;&lt;/form&gt;')
+  response:write('&lt;p&gt;&lt;a href="/"&gt;Home&lt;/a&gt;&lt;/p&gt;')
+end</code></pre>
+      </details>
+      <p><a class="more" href="{{wiki}}guides/websites.html">Make a website</a></p>
+    </div>
+    <figure>
+      <img class="object" data-pic="registry" alt="The Registry Node's Find a name screen: a search field and the endings .craft, .net and .mc.">
+      <figcaption>The Registry Node keeps the names.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="route">
+  <div class="wrap">
+    <h2 id="route">How a page gets to your phone</h2>
+    <p>Every step is a block somebody placed.</p>
+    <ol class="route">
+      <li><i class="wire radio w1" aria-hidden="true"><i></i></i><img data-pic="d-cell" alt="">
+        <div><b>Your cellphone</b><span>You type <code>https://acme.craft</code>.</span></div></li>
+      <li><i class="wire w2" aria-hidden="true"><i></i></i><img data-pic="d-ap" alt="">
+        <div><b>Access point</b><span>Takes it from Wi-Fi onto the cable.</span></div></li>
+      <li><i class="wire w3" aria-hidden="true"><i></i></i><img data-pic="d-home" alt="">
+        <div><b>Your router</b><span>Sends it out of your house.</span></div></li>
+      <li><i class="wire w4" aria-hidden="true"><i></i></i><img data-pic="d-provider" alt="">
+        <div><b>Provider's router</b><span>A player who connects other players.</span></div></li>
+      <li class="registry"><i class="wire w5" aria-hidden="true"><i></i></i>
+        <div><b>Registry Node</b><span>Asked first: where is <code>acme.craft</code>, and whose is it?</span></div>
+        <img data-pic="d-registry" alt=""></li>
+      <li class="server"><img data-pic="d-server" alt="">
+        <div><b>Web server</b><span>Proves it owns the name. The page travels back, locked.</span></div></li>
+    </ol>
+    <p><a class="more" href="{{wiki}}guides/networks.html">Networks</a> &nbsp;
+      <a class="more" href="{{wiki}}guides/domains.html">Domains</a> &nbsp;
+      <a class="more" href="{{wiki}}guides/https.html">https</a></p>
+  </div>
+</section>
+
+<section class="band run" aria-labelledby="run">
+  <div class="wrap">
+    <h2 id="run">Players run it</h2>
+    <p>The mod supplies the tools. There is no ready-made company, shop or bank: one exists when a player builds it and
+      runs it.</p>
+    <img class="object wide" data-pic="customers" alt="The router screen's Customers page, listing two houses, each with a Block button.">
+    <ul class="roles">
+      <li><b>Lay the cable</b>Copper, fibre, switches and radio towers.<a href="{{wiki}}guides/first-network.html">A first network</a></li>
+      <li><b>Be the provider</b>Your router decides who is connected.<a href="{{wiki}}guides/providers.html">Providers</a></li>
+      <li><b>Sell something</b>Money and shops are programs players write.<a href="{{wiki}}guides/money.html">Money</a></li>
+    </ul>
+  </div>
+</section>
+
+<!--if town--><figure class="full"><img data-pic="town" alt="A town street in the game at dusk: lit shops, cables along the road and a radio tower."></figure><!--end-->
+
+<section class="band" aria-labelledby="phones">
+  <div class="wrap">
+    <h2 id="phones">Phones, numbers, calls</h2>
+    <p>Cellphones with SIM cards and desk telephones. A phone company is a program a player runs. To hear each other,
+      add Simple Voice Chat.</p>
+    <p><a class="more" href="{{wiki}}guides/phones.html">Phones</a> &nbsp;
+      <a class="more" href="{{wiki}}guides/phone-company.html">Start a phone company</a></p>
+    <div class="phones">
+      <img data-pic="cell-home" alt="The cellphone home screen with Keypad, Texts, Web, Apps and Settings.">
+      <img data-pic="sim" alt="A cellphone after a SIM card went in: Hello Alex, your number is 1000.">
+      <img class="desk" data-pic="desk-keypad" alt="The screen of a desk telephone with its handset, keypad and Call button.">
+    </div>
+    <!--if telephone--><img class="close telephone" data-pic="telephone" alt="A desk telephone in the game."><!--end-->
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="devices">
+  <div class="wrap bento">
+    <div class="words">
+      <h2 id="devices">Devices your programs drive</h2>
+      <p>Lockers, fax machines, printing and redstone over the network. Your Lua decides what they do.</p>
+      <p><a class="more" href="{{wiki}}guides/devices.html">Devices</a> &nbsp;
+        <a class="more" href="{{wiki}}api/index.html">Every Lua function</a></p>
+    </div>
+    <!--if locker--><img class="close locker" data-pic="locker" alt="A locker block with numbered doors."><!--end-->
+    <img class="object slots" data-pic="slots" alt="The locker owner's screen: six slots, the first with its code.">
+    <img class="object keypad" data-pic="keypad" alt="The locker keypad asking for the 4 digit code.">
+    <!--if fax--><img class="close fax" data-pic="fax" alt="A fax machine block."><!--end-->
+  </div>
+</section>
+
+<!--if street--><figure class="full"><img data-pic="street" alt="Low along a street between shops: a fibre cable and a copper cable running down the road."></figure><!--end-->
+
+<!--if mcp-->
+<section class="band" aria-labelledby="assistants">
+  <div class="wrap">
+    <h2 id="assistants">For coding assistants</h2>
+    <p>Your assistant looks up Trunkline's real functions instead of guessing. The server is read only and needs no
+      sign-in.</p>
+    <div class="address"><code id="mcp-url">{{mcp}}</code>
+      <button type="button" data-copy="mcp-url" hidden>Copy</button></div>
+    <div class="clients">
+      <div>
+        <h3>Claude Code</h3>
+<pre><code id="mcp-claude">claude mcp add --transport http trunkline {{mcp}}</code></pre>
+        <button type="button" data-copy="mcp-claude" hidden>Copy</button>
+      </div>
+      <div>
+        <h3>Cursor</h3>
+        <p><code>.cursor/mcp.json</code> · <a href="{{cursor_install}}">Add to Cursor</a></p>
+<pre><code id="mcp-cursor">{ "mcpServers": {
+  "trunkline": { "url": "{{mcp}}" } } }</code></pre>
+        <button type="button" data-copy="mcp-cursor" hidden>Copy</button>
+      </div>
+      <div>
+        <h3>VS Code</h3>
+        <p><code>.vscode/mcp.json</code> · <a href="{{vscode_install}}">Add to VS Code</a></p>
+<pre><code id="mcp-vscode">{ "servers": {
+  "trunkline": { "type": "http",
+    "url": "{{mcp}}" } } }</code></pre>
+        <button type="button" data-copy="mcp-vscode" hidden>Copy</button>
+      </div>
+      <div>
+        <h3>ChatGPT</h3>
+        <p>On the web, not on every plan: Plugins, +, Add custom MCP server. Paste the address and choose no
+          authentication.</p>
+      </div>
+    </div>
+    <p><a class="more" href="{{wiki}}guides/programs.html#coding-assistants">In the wiki</a></p>
+  </div>
+</section>
+<!--end-->
+
+<section class="band need" aria-labelledby="need">
+  <div class="wrap split">
+    <div>
+      <h2 id="need">What you need</h2>
+      <p>Minecraft {{minecraft}} (Java Edition), Java 21 and one Trunkline jar for your loader, on the server and in
+        every player's game.</p>
+      <p class="actions">
+        <!--if unreleased--><span class="soon">Not released yet</span><!--end-->
+        <a class="button" href="{{wiki}}guides/install.html">How to install</a>
+      </p>
+    </div>
+    <table>
+      <thead><tr><th scope="col"><span class="vh">Part</span></th><th scope="col">Fabric</th><th scope="col">NeoForge</th></tr></thead>
+      <tr><th scope="row">Loader</th><td>Fabric Loader 0.18.4+ and Fabric API 0.116.18+</td><td>NeoForge 21.1.265+</td></tr>
+      <tr><th scope="row">CC: Tweaked</th><td>1.122.0+</td><td>1.122.0+</td></tr>
+      <tr><th scope="row">owo-lib</th><td>0.12.15.4+1.21, players only</td><td>0.12.15.6-beta.1+1.21, players and server</td></tr>
+      <tr><th scope="row">Simple Voice Chat (optional)</th><td>2.6.0+</td><td>2.6.0+</td></tr>
+    </table>
+  </div>
+  <!--if released--><div class="wrap">{{download}}</div><!--end-->
+  <div class="wrap">
+    <p class="last"><!--if unreleased-->Not an alpha yet and tested<!--end--><!--if released-->An alpha, tested<!--end--> by very few people; a voice call between two real players has not been
+      tested. Whoever runs the Minecraft server can read everything in the world, so do not use real passwords.</p>
+  </div>
+</section>
+</div>
+</main>
+<footer><div class="wrap">
+  <p><a href="{{wiki}}index.html">Wiki</a>
+    <!--if repo--><a href="{{repo}}">Source</a>
+    <a href="{{repo}}/issues">Report a bug</a>
+    <a href="{{repo}}/blob/main/LICENSE">MIT licence</a><!--end-->
+    <!--if norepo--><span>MIT licence</span><!--end--></p>
+  <p>Trunkline is not affiliated with Mojang or Microsoft.</p>
+</div></footer>
+<!--if mcp--><script src="{{js}}" defer></script><!--end-->
+</body>
+</html>

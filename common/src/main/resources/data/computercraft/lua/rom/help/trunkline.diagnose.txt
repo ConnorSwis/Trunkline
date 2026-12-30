@@ -1,0 +1,5 @@
+require("trunkline.diagnose")
+
+Step by step network diagnosis in plain words. Read only.
+
+diagnose.run(target, port), explain(code)

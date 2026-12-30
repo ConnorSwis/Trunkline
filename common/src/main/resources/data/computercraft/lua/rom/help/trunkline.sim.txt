@@ -1,0 +1,5 @@
+require("trunkline.sim")
+
+Write, read and erase SIM cards in a disk drive.
+
+sim.write(side, card), read, erase, findDrive

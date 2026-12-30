@@ -1,0 +1,16 @@
+hostd rents out web space as name.<your domain>.
+
+Run a host:
+ hostd init
+ hostd
+ hostd list
+ hostd suspend <name>
+
+Use a host: visit
+https://www.<domain> to sign up and edit. Or send files:
+ hostd put host.craft a.html
+ hostd ls host.craft
+ hostd domain host.craft shop.craft
+ hostd domains host.craft
+
+Pages are plain HTML. Write {{counter}}, {{guestbook}} or {{contact}} in a page for a ready part. Customer programs are never run.

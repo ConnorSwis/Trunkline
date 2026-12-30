@@ -1,0 +1,13 @@
+<?lua layout("_layout.lhtml") ?>
+<meta http-equiv="refresh" content="30">
+<?lua if #services == 0 then ?><p>Nothing is being watched yet.</p><?lua end ?>
+<?lua for _, s in ipairs(services) do ?>
+<p><?= s.name ?>: <font color="<?= s.state == "up" and "green" or "red" ?>"><?= s.state ?></font></p>
+<?lua end ?>
+<?lua if c:is("owner") then ?>
+<h2>Set</h2>
+<?raw c:formHtml(form) ?>
+<?lua end ?>
+<?lua if #events > 0 then ?><h2>Lately</h2><?lua end ?>
+<?lua for _, event in ipairs(events) do ?><p><?= event.text ?></p><?lua end ?>
+<p>This page reloads every 30 seconds.</p>

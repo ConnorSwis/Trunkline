@@ -1,0 +1,5 @@
+require("trunkline.events")
+
+Things which happened, told to your programs and to other computers. An event is a hint; the record is the truth.
+
+events.emit, on, since

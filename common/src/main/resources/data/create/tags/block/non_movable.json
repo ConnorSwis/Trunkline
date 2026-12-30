@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "#trunkline:network_devices",
+    "trunkline:fax_machine",
+    "trunkline:pickup_locker"
+  ]
+}

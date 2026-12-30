@@ -1,0 +1,11 @@
+<?lua layout("_layout.lhtml") ?>
+<h2>Notices</h2>
+<?lua if not c:is("member") then ?>
+<p>The owner has not let you in yet.</p>
+<?lua else ?>
+<?raw c:formHtml(form) ?>
+<?lua for _, note in ipairs(notes) do ?>
+<p><b><?= note.by ?></b>: <?= note.text ?></p>
+<?lua end ?>
+<?raw pages.links ?>
+<?lua end ?>

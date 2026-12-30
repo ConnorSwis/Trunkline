@@ -1,0 +1,468 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "trunkline:block/pickup_locker"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "s1": "true"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/pickup_locker_s1"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "s2": "true"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/pickup_locker_s2"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "s3": "true"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/pickup_locker_s3"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "s4": "true"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/pickup_locker_s4"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "s5": "true"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/pickup_locker_s5"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "s6": "true"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/pickup_locker_s6"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lights": "off"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/pickup_locker_off"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lights": "setup"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/pickup_locker_setup"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lights": "idle"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/pickup_locker_idle"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lights": "busy"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/pickup_locker_busy"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lights": "fault"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/pickup_locker_fault"
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "trunkline:block/pickup_locker",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "s1": "true"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/pickup_locker_s1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "s2": "true"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/pickup_locker_s2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "s3": "true"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/pickup_locker_s3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "s4": "true"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/pickup_locker_s4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "s5": "true"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/pickup_locker_s5",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "s6": "true"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/pickup_locker_s6",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lights": "off"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/pickup_locker_off",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lights": "setup"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/pickup_locker_setup",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lights": "idle"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/pickup_locker_idle",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lights": "busy"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/pickup_locker_busy",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lights": "fault"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/pickup_locker_fault",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "trunkline:block/pickup_locker",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "s1": "true"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/pickup_locker_s1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "s2": "true"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/pickup_locker_s2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "s3": "true"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/pickup_locker_s3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "s4": "true"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/pickup_locker_s4",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "s5": "true"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/pickup_locker_s5",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "s6": "true"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/pickup_locker_s6",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lights": "off"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/pickup_locker_off",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lights": "setup"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/pickup_locker_setup",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lights": "idle"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/pickup_locker_idle",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lights": "busy"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/pickup_locker_busy",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lights": "fault"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/pickup_locker_fault",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "trunkline:block/pickup_locker",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "s1": "true"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/pickup_locker_s1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "s2": "true"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/pickup_locker_s2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "s3": "true"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/pickup_locker_s3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "s4": "true"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/pickup_locker_s4",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "s5": "true"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/pickup_locker_s5",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "s6": "true"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/pickup_locker_s6",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lights": "off"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/pickup_locker_off",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lights": "setup"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/pickup_locker_setup",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lights": "idle"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/pickup_locker_idle",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lights": "busy"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/pickup_locker_busy",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lights": "fault"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/pickup_locker_fault",
+        "y": 270
+      }
+    }
+  ]
+}

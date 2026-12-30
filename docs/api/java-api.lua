@@ -1,0 +1,46 @@
+---@meta _
+--- Kind: types
+---
+--- For other mods: the Java package `dev.trunkline.api`, the same on Fabric and NeoForge.
+---
+--- Only this package is stable. `TrunklineApi.VERSION` (1) rises only when a caller could break. Depend on
+--- `trunkline` in `fabric.mod.json` or `META-INF/neoforge.mods.toml` and compile against your loader's jar. An
+--- example mod is in `common/src/example/`.
+---
+--- `TrunklineApi.get(MinecraftServer server)` returns a `TrunklineNetwork` once the worlds have loaded, else
+--- throws `TrunklineException` with code `unreachable`. Call `TrunklineNetwork` methods on the server thread.
+---
+--- - `ServiceHost TrunklineNetwork.serviceHost(ServerLevel level, BlockPos pos)`: the host of a `SERVICE` block,
+---   started on first use, with an address by DHCP. Throws `invalid` if there is no service block.
+--- - `Optional<DeviceStatus> TrunklineNetwork.status(ServerLevel level, BlockPos pos)`: empty off the network.
+--- - `List<Diagnosis> TrunklineNetwork.diagnose(ServerLevel level, BlockPos pos)`.
+---
+--- `abstract class NetworkNodeBlock(Role role, Properties properties)`: a block of your own on the network. `Role`
+--- is `SERVICE` (one address) or `SWITCH`. `role()` returns it. Register it as usual; call `super` if you override
+--- `onPlace` or `onRemove`.
+---
+--- `ServiceHost` is thread safe and never blocks. Removing the block ends the host; sockets do not survive a
+--- restart. Failures throw `TrunklineException`.
+---
+--- - `Optional<String> address()`; `void configureStatic(String address, String gateway)` (`"10.9.0.5/24"`,
+---   gateway may be null); `void configureDhcp()`.
+--- - `void onEvent(BiConsumer<String, List<Object>> listener)`: the events a computer gets. It may run on any
+---   thread and must not touch the world.
+--- - `int openDatagram(int port)` (0 picks one); `void sendDatagram(int socket, String address, int port,
+---   byte[] data)`; `Optional<Datagram> receiveDatagram(int socket)`.
+--- - `int connect(String address, int port)` (wait for `ESTABLISHED`); `int listen(int port)`;
+---   `Optional<Connection> accept(int listener)`.
+--- - `int send(int socket, byte[] data)` (bytes taken; 0 means try later); `Optional<byte[]> receive(int socket,
+---   int max)` (throws `closed` or `reset` at the end); `SocketState state(int socket)`; `void close(int socket)`.
+--- - `List<Diagnosis> diagnose(String address, int port)`: walks the path; port 0 skips the program check.
+---
+--- Records and enum:
+--- - `Connection(int socket, String address, int port)`
+--- - `Datagram(String address, int port, byte[] data)`
+--- - `Diagnosis(String check, boolean ok, String detail)`
+--- - `DeviceStatus(String kind, String deviceId, boolean linked, long rxPackets, long txPackets, long rxBytes,
+---   long txBytes, long drops)`: `deviceId` is null for cables and masts; counters since the server started.
+--- - `SocketState`: `OPEN LISTENING CONNECTING ESTABLISHED CLOSING CLOSED`.
+--- - `TrunklineException.code()`: a Lua error code.
+---
+--- The API gives no access to calls or audio, texts, sign-up, device names, address reservations or blocked devices.

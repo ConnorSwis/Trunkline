@@ -1,0 +1,6 @@
+<?lua layout("_layout.lhtml") ?>
+<h2><?= post.title ?></h2>
+<?lua for line in post.text:gmatch("[^\r\n]+") do ?><p><?= line ?></p><?lua end ?>
+<?lua if c:is("owner") then ?>
+<?raw c:button("/delete/" .. post.id, "Delete") ?>
+<?lua end ?>

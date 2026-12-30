@@ -1,0 +1,8 @@
+<?lua layout("_layout.lhtml") ?>
+<h2>Who is coming</h2>
+<?lua if #list == 0 then ?><p>Nobody yet.</p><?lua end ?>
+<?lua for _, guest in ipairs(list) do ?>
+<p><?= guest.name ?></p>
+<?raw c:button("/remove/" .. guest.id, "Remove " .. guest.name) ?>
+<?lua end ?>
+<?raw pages.links ?>

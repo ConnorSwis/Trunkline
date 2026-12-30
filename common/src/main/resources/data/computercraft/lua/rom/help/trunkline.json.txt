@@ -1,0 +1,5 @@
+require("trunkline.json")
+
+Bounded JSON for messages.
+
+json.encode, decode, array

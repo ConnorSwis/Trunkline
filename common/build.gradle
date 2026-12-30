@@ -1,0 +1,111 @@
+// The shared code on its own, against vanilla Minecraft: no loader, so that a loader leak does not compile.
+// Nothing is shipped from here; fabric/ and neoforge/ compile these sources themselves (gradle/loader.gradle).
+plugins {
+    id 'net.neoforged.moddev'
+}
+
+repositories {
+    exclusiveContent {
+        forRepository { maven { name = 'FabricMixin'; url = 'https://maven.fabricmc.net/' } }
+        filter { includeModule 'net.fabricmc', 'sponge-mixin' }
+    }
+}
+
+sourceSets {
+    client {
+        compileClasspath += main.output
+        runtimeClasspath += main.output
+    }
+    test {
+        compileClasspath += client.output
+        runtimeClasspath += client.output
+    }
+    example {
+        compileClasspath += main.output
+        runtimeClasspath += main.output
+    }
+    gametest {
+        compileClasspath += main.output + example.output
+        runtimeClasspath += main.output + example.output
+    }
+    servertest {
+        compileClasspath += main.output
+        runtimeClasspath += main.output
+    }
+    clientshots {
+        compileClasspath += main.output + client.output
+        runtimeClasspath += main.output + client.output
+    }
+}
+
+['client', 'example', 'gametest', 'servertest', 'clientshots'].each { name ->
+    configurations["${name}Implementation"].extendsFrom configurations.implementation
+    configurations["${name}CompileOnly"].extendsFrom configurations.compileOnly
+}
+configurations.clientshotsCompileOnly.extendsFrom configurations.clientCompileOnly
+configurations.testCompileOnly.extendsFrom configurations.clientCompileOnly
+// The demonstration town is test-only code, of the GameTests and of the server-test mod; main cannot see it.
+['gametest', 'servertest'].each { name ->
+    sourceSets[name].java.srcDir('src/demo/java')
+    sourceSets[name].resources.srcDir('src/demo/resources')
+}
+// The test-only commands of the gameplay journeys and the frame timer live with the scripts which use them.
+sourceSets.servertest.java.srcDir(rootProject.file('scripts/server-test/helper'))
+sourceSets.clientshots.java.srcDir(rootProject.file('scripts/perf/client'))
+
+neoForge {
+    // Vanilla mode: Mojang names and Parchment, no loader code at all.
+    neoFormVersion = neoform_version
+    parchment {
+        minecraftVersion = parchment_mc
+        mappingsVersion = parchment_version
+    }
+    accessTransformers.from file('accesstransformer.cfg')
+    ['client', 'test', 'example', 'gametest', 'servertest', 'clientshots'].each {
+        addModdingDependenciesTo sourceSets[it]
+    }
+}
+
+dependencies {
+    implementation project(':core')
+    implementation project(':luabridge')
+    compileOnly "cc.tweaked:cc-tweaked-${minecraft_version}-core-api:${cc_version}"
+    compileOnly "cc.tweaked:cc-tweaked-${minecraft_version}-common-api:${cc_version}"
+    compileOnly "de.maxhenkel.voicechat:voicechat-api:${voicechat_api_version}"
+    // The annotations of the one shared mixin; the version NeoForge ships.
+    compileOnly 'net.fabricmc:sponge-mixin:0.16.4+mixin.0.8.7'
+    // owo-lib's NeoForge artifact carries Mojang names. It adds interfaces to vanilla classes (second line), so
+    // javac needs it wherever those classes appear, also in main; verifyArchitecture and verifyBytecode keep
+    // main from naming it.
+    compileOnly "io.wispforest:owo-lib-neoforge:${owo_neoforge_version}"
+    interfaceInjectionData "io.wispforest:owo-lib-neoforge:${owo_neoforge_version}"
+
+    // The injected interfaces are part of the vanilla classes which the tests load.
+    testRuntimeOnly "io.wispforest:owo-lib-neoforge:${owo_neoforge_version}"
+    testImplementation "de.maxhenkel.voicechat:voicechat-api:${voicechat_api_version}"
+    testImplementation "cc.tweaked:cc-tweaked-${minecraft_version}-core-api:${cc_version}"
+    testImplementation "cc.tweaked:cc-tweaked-${minecraft_version}-common-api:${cc_version}"
+}
+
+tasks.named('test', Test) {
+    def doc = rootProject.file('docs/CONFIGURATION.md')
+    inputs.file(doc).withPropertyName('configurationDoc').withPathSensitivity(PathSensitivity.RELATIVE)
+    systemProperty 'trunkline.configurationDoc', doc.absolutePath
+    // Some tests read the loaders' sources and metadata (the order of the calls, the lists of GameTest classes).
+    inputs.files(rootProject.fileTree('fabric/src/main/java'), rootProject.fileTree('neoforge/src/main/java'),
+            rootProject.fileTree('fabric/src/gametest/resources'))
+            .withPropertyName('loaderFiles').withPathSensitivity(PathSensitivity.RELATIVE)
+    // The API reference's data and the sources it is compared with (ApiPeripheralTest).
+    def api = rootProject.file('docs/api/generated/api.json')
+    inputs.file(api).withPropertyName('apiJson').withPathSensitivity(PathSensitivity.RELATIVE)
+    systemProperty 'trunkline.apiJson', api.absolutePath
+    inputs.files(fileTree('src/main/java')).withPropertyName('luaSources').withPathSensitivity(PathSensitivity.RELATIVE)
+    systemProperty 'trunkline.javaSources', file('src/main/java').absolutePath
+}
+
+apply from: rootProject.file('gradle/verify.gradle')
+
+tasks.named('check') {
+    dependsOn 'compileClientJava', 'compileExampleJava', 'compileGametestJava', 'compileServertestJava',
+            'compileClientshotsJava'
+}

@@ -1,0 +1,321 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "trunkline:block/lights/phone_ringing",
+  "lamp": "trunkline:block/lights/phone_ringing"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    11.4,
+    11.99
+   ],
+   "to": [
+    9,
+    14.1,
+    11.99
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "texture": "#lamp",
+     "uv": [
+      0,
+      0,
+      14,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2.25,
+    4.25,
+    11.69
+   ],
+   "to": [
+    4,
+    5.5,
+    11.69
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "texture": "#lamp",
+     "uv": [
+      15,
+      0,
+      16,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    4.5,
+    4.25,
+    11.69
+   ],
+   "to": [
+    6.25,
+    5.5,
+    11.69
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "texture": "#lamp",
+     "uv": [
+      15,
+      0,
+      16,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    6.75,
+    4.25,
+    11.69
+   ],
+   "to": [
+    8.5,
+    5.5,
+    11.69
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "texture": "#lamp",
+     "uv": [
+      15,
+      0,
+      16,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2.25,
+    6,
+    11.69
+   ],
+   "to": [
+    4,
+    7.25,
+    11.69
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "texture": "#lamp",
+     "uv": [
+      15,
+      0,
+      16,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    4.5,
+    6,
+    11.69
+   ],
+   "to": [
+    6.25,
+    7.25,
+    11.69
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "texture": "#lamp",
+     "uv": [
+      15,
+      0,
+      16,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    6.75,
+    6,
+    11.69
+   ],
+   "to": [
+    8.5,
+    7.25,
+    11.69
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "texture": "#lamp",
+     "uv": [
+      15,
+      0,
+      16,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2.25,
+    7.75,
+    11.69
+   ],
+   "to": [
+    4,
+    9,
+    11.69
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "texture": "#lamp",
+     "uv": [
+      15,
+      0,
+      16,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    4.5,
+    7.75,
+    11.69
+   ],
+   "to": [
+    6.25,
+    9,
+    11.69
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "texture": "#lamp",
+     "uv": [
+      15,
+      0,
+      16,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    6.75,
+    7.75,
+    11.69
+   ],
+   "to": [
+    8.5,
+    9,
+    11.69
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "texture": "#lamp",
+     "uv": [
+      15,
+      0,
+      16,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2.25,
+    9.5,
+    11.69
+   ],
+   "to": [
+    4,
+    10.75,
+    11.69
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "texture": "#lamp",
+     "uv": [
+      15,
+      0,
+      16,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    4.5,
+    9.5,
+    11.69
+   ],
+   "to": [
+    6.25,
+    10.75,
+    11.69
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "texture": "#lamp",
+     "uv": [
+      15,
+      0,
+      16,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    6.75,
+    9.5,
+    11.69
+   ],
+   "to": [
+    8.5,
+    10.75,
+    11.69
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "texture": "#lamp",
+     "uv": [
+      15,
+      0,
+      16,
+      1
+     ]
+    }
+   }
+  }
+ ]
+}

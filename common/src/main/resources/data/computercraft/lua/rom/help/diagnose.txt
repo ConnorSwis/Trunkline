@@ -1,0 +1,8 @@
+diagnose says step by step why something does not work.
+
+  diagnose                 this computer's network
+  diagnose acme.craft      and whether that host answers
+  diagnose acme.craft 80   and whether that port is open
+  diagnose https://acme.craft   and its padlock
+
+A FAIL line says what to do next. Programs use require("trunkline.diagnose").

@@ -1,0 +1,3 @@
+<?lua layout("_layout.lhtml") ?>
+<p>A club for people who like things.</p>
+<p><a href="/join">Join</a>, then wait for the owner to let you in.</p>

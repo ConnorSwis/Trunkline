@@ -1,0 +1,20 @@
+site makes and looks after a website.
+ site new      pick a template
+ site edit     change a page
+ site check    find mistakes
+ site publish  make it public
+ site dev      show errors to you
+ site owner    your sign-in
+ site bank     a shop's bank
+ site use      another folder
+ site hooks    tell computers
+Releases and editing from elsewhere:
+ site content  turn releases on
+ site push     send a page
+ site release  make it public
+ site preview, releases, rollback
+ site grant, grants, revoke, handoff
+ site join     use a code you got
+Pages are *.lhtml: HTML with
+<?lua ... ?> and <?= value ?>.
+See docs/WEB_DEVELOPMENT.md.

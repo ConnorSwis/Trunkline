@@ -1,0 +1,60 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "trunkline"
+version = "${version}"
+displayName = "Trunkline"
+# At the root of the jar; pixel art, so not blurred.
+logoFile = "trunkline_icon.png"
+logoBlur = false
+description = "Adds the internet to Minecraft: domains, websites, https, providers and phones, run by players on CC: Tweaked computers. Inside the game world only."
+authors = "Trunkline contributors"
+
+[[mixins]]
+config = "trunkline.mixins.json"
+
+[[dependencies.trunkline]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.265,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.trunkline]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.21.2)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.trunkline]]
+modId = "computercraft"
+type = "required"
+versionRange = "[1.122.0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+# BOTH, unlike Fabric: owo-lib's NeoForge payloads are not optional, so a server without it refuses clients
+# which have it.
+[[dependencies.trunkline]]
+modId = "owo"
+type = "required"
+versionRange = "[0.12.15,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.trunkline]]
+modId = "voicechat"
+type = "optional"
+versionRange = "[1.21.1-2.6.0,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.trunkline]]
+modId = "voicechat_api"
+type = "optional"
+versionRange = "[2.6.0,)"
+ordering = "NONE"
+side = "BOTH"

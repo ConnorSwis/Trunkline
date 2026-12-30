@@ -1,0 +1,9 @@
+require("trunkline.provider")
+
+Registers a provider and its addresses at the registry. The key stays on this computer.
+
+provider.register(name), info(what), load(name)
+provider.requestPrefix(name, length), releasePrefix(name, prefix)
+provider.retire(name)
+
+A registry node must be on the network. Failures are nil, code, message.

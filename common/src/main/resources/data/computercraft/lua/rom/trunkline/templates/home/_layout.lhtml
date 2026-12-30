@@ -1,0 +1,5 @@
+<title><?= title or "__TITLE__" ?></title>
+<h1>__TITLE__</h1>
+<p><a href="/">Home</a> <a href="/about">About</a></p>
+<?raw content ?>
+<?raw require("trunkline.layout").bottom(request.host) ?>

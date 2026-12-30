@@ -1,0 +1,4 @@
+netstat lists the open sockets: what this computer listens on and is connected to.
+
+  netstat                  sockets
+  netstat -i               packets and bytes of each interface

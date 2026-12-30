@@ -1,0 +1,7 @@
+<?lua layout("_layout.lhtml") ?>
+<?lua if #posts == 0 then ?><p>Nothing written yet. The owner signs in and presses Write.</p><?lua end ?>
+<?lua for _, post in ipairs(posts) do ?>
+<h2><a href="/post/<?= post.id ?>"><?= post.title ?></a></h2>
+<p><?= post.text:sub(1, 80) ?></p>
+<?lua end ?>
+<?raw pages.links ?>

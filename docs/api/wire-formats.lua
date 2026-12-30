@@ -1,0 +1,58 @@
+---@meta _
+--- Kind: types wire-formats
+--- On: computer, turtle, pocket
+---
+--- What a program may speak itself over a datagram or a stream: names, registry, chat.
+--- Names: one JSON object per datagram to port 53; the reply echoes `id`, `q` and `t`. At most 8192 bytes. The
+--- registry (10.255.0.53) also answers the type `KEY` with a domain's owner key in `key`.
+---
+--- Registry: stream port 43, one JSON object per line, one reply per line. Operations: `nonce`, `check` and `info`
+--- (with `domain`), and the signed `register`, `set-records`, `set-ns`, `set-delegates`, `transfer`, `renew` and
+--- `release`: ask for a nonce first, then send `op`, `domain`, `nonce`, `body` (JSON text), `pub` and `sig` (hex).
+--- `sig` is Ed25519 over `"trunkline-registry-v1\n" .. op .. "\n" .. domain .. "\n" .. nonce .. "\n" .. body`.
+--- A nonce is used once and holds 60 seconds. The registry closes a connection idle for 30 seconds or with a line
+--- unfinished after 10 seconds; a line is at most 64 KiB.
+---
+--- Chat: stream port 6667, IRC lines ending CR LF, at most 512 bytes. Login: `AUTH <account>`, the server answers
+--- `AUTHCHALLENGE <salt> <iterations> <nonce>`, then `AUTHPROOF <hex>`: HMAC-SHA256 with the PBKDF2 verifier as
+--- key over `"trunkline-auth-v1\nirc\n<server name>\n<account>\n<nonce>"`. `REGISTER <iterations> <salt> <verifier>`
+--- makes an account for your nick. Commands of the server: see the module `chatd.server`.
+
+--- A name question.
+--- Example: { v = 1, id = 8, q = "arcade.craft", t = "A", rd = true }
+---@class trunkline.wire.DnsQuery
+---@field v integer  1.
+---@field id integer  Echoed.
+---@field q string  Name asked.
+---@field t string  A, CNAME, MX, SRV, TXT, NS or KEY.
+---@field rd? boolean  Ask the server to follow referrals. Default false on the server side.
+
+--- The reply. Seen as JSON: `{"v":1,"id":8,"q":"arcade.craft","t":"A","rc":"ok","aa":true,"an":[...],"ns":[],"ar":[]}`
+--- Example: { v = 1, id = 8, q = "arcade.craft", t = "A", rc = "ok", aa = true, an = { { n = "arcade.craft", t = "A", ttl = 300, a = "10.0.1.10" } }, ns = {}, ar = {} }
+---@class trunkline.wire.DnsReply
+---@field v integer  1.
+---@field id integer
+---@field q? string  Missing when the question had none.
+---@field t? string  Missing when the question had none.
+---@field rc "ok"|"nxdomain"|"servfail"|"refused"|"format"
+---@field aa? boolean  Missing on a refusal or failure of a `trunkline.dnsserver`.
+---@field an trunkline.dns.Record[]
+---@field ns trunkline.dns.Record[]
+---@field ar trunkline.dns.Record[]
+
+--- A registry request.
+--- Example: { op = "info", domain = "arcade.craft" }
+---@class trunkline.wire.RegistryRequest
+---@field op string
+---@field domain? string  Missing for `nonce`.
+---@field nonce? string  Signed operations. Missing otherwise.
+---@field body? string  JSON text of the operation. Missing unless signed.
+---@field pub? string  Signer's key, hex. Missing unless signed.
+---@field sig? string  Hex. Missing unless signed.
+
+--- A refusal. A good reply has `ok = true` and the fields of `trunkline.registry.Reply`.
+--- Example: { ok = false, code = "not_found", message = "not registered" }
+---@class trunkline.wire.RegistryError
+---@field ok false
+---@field code string  Such as `not_found`, `denied`, `invalid`, `exists`, `expired`, `limit`, `too_large`.
+---@field message string

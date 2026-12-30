@@ -1,0 +1,371 @@
+// Checks run by `check` (docs/ARCHITECTURE.md). common/ checks the shared assets and the
+// sources of every module (once); each loader checks its own classes and production jar; the root compares the
+// two jars and the two sets of GameTest manifests.
+
+// Names of classes as they stand in a class file (and, with dots, as a string handed to reflection).
+def loaderOnly = [
+        fabric  : ['net/fabricmc/', 'net.fabricmc.', 'dev/trunkline/fabric/', 'dev.trunkline.fabric.',
+                   'dan200/computercraft/api/peripheral/PeripheralLookup',
+                   'dan200/computercraft/api/client/FabricComputerCraftAPIClient'],
+        neoforge: ['net/neoforged/', 'net.neoforged.', 'net/minecraftforge/', 'dev/trunkline/neoforge/',
+                   'dev.trunkline.neoforge.', 'dan200/computercraft/api/peripheral/PeripheralCapability',
+                   'dan200/computercraft/api/ForgeComputerCraftAPI',
+                   'de/maxhenkel/voicechat/api/ForgeVoicechatPlugin']]
+
+// Compiled classes of a source set as (internal name, constant pool and all) pairs.
+def compiled = { sets ->
+    def out = [:]
+    sets.each { set ->
+        set.output.classesDirs.files.findAll { it.isDirectory() }.each { dir ->
+            dir.eachFileRecurse(groovy.io.FileType.FILES) { file ->
+                if (file.name.endsWith('.class')) {
+                    def name = dir.toPath().relativize(file.toPath()).toString().replace(File.separator, '/')
+                    out[name - '.class'] = new String(file.bytes, 'ISO-8859-1')
+                }
+            }
+        }
+    }
+    return out
+}
+
+// What a dedicated server loads (`main`) must not name a client class, and only the adapter the voice API.
+def serverAndVoice = { main, shipped, client, problems ->
+    def clientNames = ['net/minecraft/client/', 'com/mojang/blaze3d/', 'io/wispforest/'] + client.keySet()
+    main.each { name, text ->
+        clientNames.findAll { text.contains(it) }.each { problems << "${name} (server side) names ${it}" }
+    }
+    shipped.each { name, text ->
+        boolean adapter = name.startsWith('dev/trunkline/mod/voice/svc/')
+                || name.startsWith('dev/trunkline/neoforge/NeoForgeVoicePlugin')
+        if (!adapter && text.contains('de/maxhenkel/')) problems << "${name} names the voice API"
+    }
+}
+
+
+// Runs one of the Python checks and fails with what it printed.
+def python = { root, File script, Object... arguments ->
+    def process = new ProcessBuilder(['python3', script.absolutePath] + arguments.collect { it.toString() })
+            .redirectErrorStream(true).start()
+    def said = process.inputStream.getText('UTF-8').trim()
+    if (process.waitFor() != 0) throw new GradleException(said)
+    root.logger.lifecycle(said)
+}
+
+if (project.name == 'common') {
+    // Every translation key used in the code exists, and every model and texture referred to is there.
+    tasks.register('verifyAssets') {
+        group = 'verification'
+        description = 'Checks translation keys and references between block states, models and textures.'
+        def sources = fileTree('src') { include 'main/java/**/*.java', 'client/java/**/*.java' }
+        def assets = file('src/main/resources/assets/trunkline')
+        inputs.files sources
+        inputs.dir assets
+        doLast {
+            def slurper = new groovy.json.JsonSlurper()
+            def lang = slurper.parse(new File(assets, 'lang/en_us.json')) as Map
+            def problems = []
+            def prefixes = 'commands|gui|phone|diag|item|block|upgrade|itemGroup|tooltip'
+            def literal = ~/"((?:${prefixes})\.(?:trunkline\.)?[a-z0-9_.]*trunkline[a-z0-9_.]*|(?:${prefixes})\.trunkline[a-z0-9_.]*)"/
+            sources.each { source ->
+                (source.getText('UTF-8') =~ literal).each { match ->
+                    String key = match[1]
+                    // A key ending in a dot is completed at run time: some translation must start with it.
+                    if (key.endsWith('.') ? !lang.keySet().any { it.startsWith(key) } : !lang.containsKey(key)) {
+                        problems << "${source.name}: no translation for ${key}"
+                    }
+                }
+            }
+            def resource = { String id, String folder, String suffix ->
+                def (namespace, path) = id.contains(':') ? id.split(':', 2) : ['minecraft', id]
+                namespace != 'trunkline' || new File(assets, "${folder}/${path}${suffix}").isFile()
+            }
+            fileTree(new File(assets, 'models')).each { model ->
+                def json = slurper.parse(model) as Map
+                if (json.parent && !resource(json.parent as String, 'models', '.json')) {
+                    problems << "${model.name}: missing parent ${json.parent}"
+                }
+                json.textures?.values()?.findAll { !it.startsWith('#') }?.each { texture ->
+                    if (!resource(texture as String, 'textures', '.png')) problems << "${model.name}: missing texture ${texture}"
+                }
+            }
+            fileTree(new File(assets, 'blockstates')).each { state ->
+                def json = slurper.parse(state) as Map
+                def variants = (json.variants?.values() ?: []).flatten() + (json.multipart ?: []).collect { it.apply }.flatten()
+                variants.each { if (!resource(it.model as String, 'models', '.json')) problems << "${state.name}: missing model ${it.model}" }
+            }
+            // The screen kit's short form: t("x") is gui.trunkline.x.
+            def shortForm = ~/\bt\("([a-z0-9_.]+)"/
+            sources.findAll { it.path.contains('dev/trunkline/client/') }.each { source ->
+                (source.getText('UTF-8') =~ shortForm).each { match ->
+                    String key = 'gui.trunkline.' + match[1]
+                    if (key.endsWith('.') ? !lang.keySet().any { it.startsWith(key) } : !lang.containsKey(key)) {
+                        problems << "${source.name}: no translation for ${key}"
+                    }
+                }
+            }
+            if (problems) throw new GradleException('Assets are incomplete:\n  ' + problems.unique().join('\n  '))
+            logger.lifecycle("verifyAssets: ${lang.size()} translations OK")
+        }
+    }
+    tasks.named('check') { dependsOn 'verifyAssets' }
+
+    tasks.register('verifyArchitecture') {
+        group = 'verification'
+        description = 'Checks the sources: no loader in shared code, no client in server code, no resource twice.'
+        def top = rootProject.projectDir
+        def sources = rootProject.fileTree(top) {
+            ['core', 'luabridge', 'common', 'fabric', 'neoforge'].each { include "${it}/src/**" }
+        }
+        inputs.files(sources).withPathSensitivity(PathSensitivity.RELATIVE)
+        doLast {
+            def problems = []
+            def resources = [:] // "module/set" -> relative paths
+            def javaFiles = 0
+            sources.files.each { file ->
+                if (file.name == '.DS_Store') return
+                def path = top.toPath().relativize(file.toPath()).toString().replace(File.separator, '/')
+                def parts = path.split('/')
+                def (module, set, kind) = [parts[0], parts[2], parts[3]]
+                if (kind == 'resources') {
+                    resources.computeIfAbsent("${module}/${set}".toString()) { [] } << parts.drop(4).join('/')
+                }
+                if (!path.endsWith('.java')) return
+                javaFiles++
+                // Comments may name anything. Unit tests may name what they forbid, so only their imports count.
+                def code = file.getText('UTF-8').readLines()
+                        .findAll { !(it.trim() ==~ /(\/\/|\/\*|\*).*/) }
+                        .findAll { set != 'test' || it.startsWith('import ') }.join('\n')
+                def forbid = { List names, String why ->
+                    names.findAll { code.contains(it) }.each { problems << "${path}: ${why} (${it})" }
+                }
+                def fabricNames = ['net.fabricmc.', 'dev.trunkline.fabric']
+                def neoforgeNames = ['net.neoforged.', 'net.minecraftforge.', 'dev.trunkline.neoforge']
+                if (module in ['core', 'luabridge', 'common']) {
+                    forbid(fabricNames + neoforgeNames, 'shared code names a loader')
+                }
+                if (module == 'fabric') forbid(neoforgeNames, 'Fabric code names NeoForge')
+                if (module == 'neoforge') forbid(fabricNames, 'NeoForge code names Fabric')
+                if (module == 'common' && set == 'main') {
+                    forbid(['net.minecraft.client', 'com.mojang.blaze3d', 'dev.trunkline.client', 'io.wispforest'],
+                            'server code names a client class')
+                }
+                if (module in ['common', 'fabric', 'neoforge'] && set in ['main', 'client']
+                        && !path.contains('dev/trunkline/mod/voice/svc/')
+                        && !path.endsWith('/NeoForgeVoicePlugin.java')) {
+                    forbid(['de.maxhenkel'], 'only the voice adapter names the voice API')
+                }
+            }
+            // One jar holds main and client of common/, luabridge/ and one loader; each other set likewise.
+            def rom = 'data/computercraft/lua/rom/'
+            ['fabric', 'neoforge'].each { loader ->
+                def groups = [production: ['common/main', 'common/client', 'luabridge/main', "${loader}/main",
+                                           "${loader}/client"]]
+                ['gametest', 'example', 'servertest', 'clientshots'].each { groups[it] = ["common/${it}", "${loader}/${it}"] }
+                ['gametest', 'servertest'].each { groups[it] << 'common/demo' }
+                groups.each { group, members ->
+                    members.collectMany { resources[it.toString()] ?: [] }.countBy { it }.findAll { it.value > 1 }
+                            .each { problems << "${loader} ${group}: resource provided twice: ${it.key}" }
+                }
+            }
+            if (!(resources['common/main'] ?: []).any { it.startsWith(rom) }) problems << 'no ROM files in common/'
+            if (javaFiles == 0) problems << 'no sources found'
+            if (problems) throw new GradleException('Architecture rules are broken:\n  ' + problems.join('\n  '))
+            logger.lifecycle("verifyArchitecture: ${javaFiles} sources OK")
+        }
+    }
+
+    tasks.register('verifyBytecode') {
+        group = 'verification'
+        description = 'Checks the shared classes as compiled against vanilla.'
+        def sets = ['main', 'client', 'test', 'example', 'gametest', 'servertest', 'clientshots'].collect { sourceSets[it] }
+        def modules = [project(':core'), project(':luabridge')]
+        inputs.files sets.collect { it.output.classesDirs }
+        modules.each { dependsOn "${it.path}:compileJava" }
+        doLast {
+            def problems = []
+            def plain = compiled(modules.collect { it.sourceSets.main })
+            def all = compiled(sets) + plain
+            all.each { name, text ->
+                loaderOnly.values().flatten().findAll { text.contains(it) }
+                        .each { problems << "${name} names the loader class ${it}" }
+            }
+            def main = compiled([sourceSets.main]) + plain
+            def client = compiled([sourceSets.client])
+            serverAndVoice(main, main + client, client, problems)
+            if (main.isEmpty() || client.isEmpty()) problems << 'no compiled classes found'
+            if (problems) throw new GradleException('Shared classes break the rules:\n  ' + problems.join('\n  '))
+            logger.lifecycle("verifyBytecode (common): ${all.size()} classes OK")
+        }
+    }
+    tasks.named('check') { dependsOn 'verifyArchitecture', 'verifyBytecode' }
+} else {
+    // Checks the contents of the production jar: remapped on Fabric, the plain jar on NeoForge.
+    def fabric = project.name == 'fabric'
+    tasks.register('verifyJar') {
+        group = 'verification'
+        description = 'Checks what is and is not inside the production jar.'
+        def production = tasks.named(fabric ? 'remapJar' : 'jar').flatMap { it.archiveFile }
+        def modules = configurations.bundled
+        def descriptorName = fabric ? 'fabric.mod.json' : 'META-INF/neoforge.mods.toml'
+        def otherDescriptor = fabric ? 'META-INF/neoforge.mods.toml' : 'fabric.mod.json'
+        def otherLoader = fabric ? 'dev/trunkline/neoforge/' : 'dev/trunkline/fabric/'
+        def loaderName = project.name
+        inputs.file production
+        inputs.files modules
+        // Nothing of a test mod, whatever package it is in (some tests share a package with the mod).
+        def testOutputs = ['gametest', 'example', 'servertest', 'clientshots'].collect { sourceSets[it].output }
+        inputs.files testOutputs
+        doLast {
+            def classNames = { File jar ->
+                new java.util.zip.ZipFile(jar).withCloseable { zip ->
+                    zip.entries().findAll { !it.directory }.collect { it.name }
+                }
+            }
+            def entries = classNames(production.get().asFile)
+            def problems = []
+            entries.countBy { it }.findAll { it.value > 1 }.each { problems << "duplicate entry ${it.key}" }
+            modules.files.each { module ->
+                def wanted = classNames(module).findAll { it.endsWith('.class') }
+                if (wanted.isEmpty()) problems << "${module.name} has no classes"
+                wanted.findAll { !entries.contains(it) }.each { problems << "missing ${it}" }
+            }
+            def forbidden = ['dan200/', 'de/maxhenkel/', 'org/junit/', 'dev/trunkline/gametest/', 'dev/trunkline/testing/',
+                    'dev/trunkline/example/', 'dev/trunkline/servertest/', 'dev/trunkline/demo/', 'dev/trunkline/shots/', 'META-INF/jars/',
+                    'META-INF/jarjar/', otherLoader, otherDescriptor]
+            entries.findAll { name -> forbidden.any { name.startsWith(it) } }.each { problems << "forbidden entry ${it}" }
+            entries.findAll { it.endsWith('.class') && !it.startsWith('dev/trunkline/') }
+                    .each { problems << "third-party class ${it}" }
+            def testEntries = [] as Set
+            testOutputs.each { output ->
+                (output.classesDirs.files + [output.resourcesDir]).findAll { it?.isDirectory() }.each { dir ->
+                    dir.eachFileRecurse(groovy.io.FileType.FILES) { file ->
+                        testEntries << dir.toPath().relativize(file.toPath()).toString().replace(File.separator, '/')
+                    }
+                }
+            }
+            if (testEntries.isEmpty()) problems << 'no test classes to compare with'
+            testEntries.removeAll([descriptorName, 'META-INF/MANIFEST.MF'])
+            entries.findAll { testEntries.contains(it) }.each { problems << "test entry ${it}" }
+            [descriptorName, 'LICENSE', 'data/computercraft/lua/rom/apis/trunkline_core.lua']
+                    .findAll { !entries.contains(it) }.each { problems << "missing ${it}" }
+            new java.util.zip.ZipFile(production.get().asFile).withCloseable { zip ->
+                def descriptor = zip.getEntry(descriptorName)
+                if (descriptor != null && zip.getInputStream(descriptor).getText('UTF-8').contains('gametest')) {
+                    problems << "${descriptorName} declares gametests"
+                }
+            }
+            if (problems) throw new GradleException("Production jar (${loaderName}) is wrong:\n  " + problems.join('\n  '))
+            logger.lifecycle("verifyJar (${loaderName}): ${entries.size()} entries OK")
+        }
+    }
+    tasks.register('verifyBytecode') {
+        group = 'verification'
+        description = 'Checks that this loader names no other and keeps client classes out of the server side.'
+        def loaderName = project.name
+        def sets = ['main', 'client', 'gametest', 'example', 'servertest', 'clientshots'].collect { sourceSets[it] }
+        inputs.files sets.collect { it.output.classesDirs }
+        doLast {
+            def problems = []
+            def other = loaderOnly[loaderName == 'fabric' ? 'neoforge' : 'fabric']
+            def all = compiled(sets)
+            all.each { name, text ->
+                other.findAll { text.contains(it) }.each { problems << "${name} names ${it}" }
+            }
+            def main = compiled([sourceSets.main])
+            def client = compiled([sourceSets.client])
+            serverAndVoice(main, main + client, client, problems)
+            if (main.isEmpty() || client.isEmpty()) problems << 'no compiled classes found'
+            if (problems) throw new GradleException("Classes of ${loaderName} break the rules:\n  " + problems.join('\n  '))
+            logger.lifecycle("verifyBytecode (${loaderName}): ${all.size()} classes OK")
+        }
+    }
+    tasks.named('check') { dependsOn 'verifyBytecode' }
+
+    // A GameTest run which finds nothing ends successfully: count what it reported.
+    def report = layout.buildDirectory.file('test-results/gametest/junit.xml')
+    def manifests = layout.buildDirectory.dir('manifest')
+    // The shared tests, and those only this loader has.
+    def gameTestSources = project(':common').fileTree('src/gametest/java') + fileTree('src/gametest/java')
+    tasks.register('verifyGametestReport') {
+        group = 'verification'
+        description = 'Checks that the GameTest run reported every written test.'
+        def loaderName = project.name
+        doLast {
+            def written = gameTestSources.files.sum(0) { (it.getText('UTF-8') =~ /(?m)^\s*@GameTest\b/).count }
+            def file = report.get().asFile
+            def ran = file.isFile() ? (file.getText('UTF-8') =~ /<testcase[\s>]/).count : 0
+            if (ran == 0 || ran != written) {
+                throw new GradleException("GameTests (${loaderName}): ${ran} reported, ${written} written (${file})")
+            }
+            logger.lifecycle("verifyGametestReport (${loaderName}): ${ran} tests")
+        }
+    }
+    def world = file('run/gametest/world')
+    tasks.matching { it.name == 'runGametest' }.configureEach {
+        // Nothing of an earlier run may pass for this one, or fail it: the game keeps its world, and with it the
+        // domains the last run registered, which the tests then find taken.
+        doFirst {
+            report.get().asFile.delete()
+            manifests.get().asFile.deleteDir()
+            world.deleteDir()
+        }
+        finalizedBy 'verifyGametestReport', ':compareManifests'
+        // One game at a time: they share the voice chat port and much memory.
+        if (project.name == 'neoforge') mustRunAfter ':fabric:runGametest'
+    }
+}
+
+// Once for the whole build: what compares the two loaders, and the test counts of the loader-free modules.
+if (!rootProject.ext.has('trunklineComparisons')) {
+    rootProject.ext.trunklineComparisons = true
+
+    rootProject.tasks.register('compareJars') {
+        group = 'verification'
+        description = 'Both production jars hold the same classes and, byte for byte, the same resources.'
+        dependsOn ':fabric:remapJar', ':neoforge:jar'
+        def fabricJar = rootProject.project(':fabric').tasks.named('remapJar').flatMap { it.archiveFile }
+        def neoforgeJar = rootProject.project(':neoforge').tasks.named('jar').flatMap { it.archiveFile }
+        inputs.files fabricJar, neoforgeJar
+        def script = rootProject.file('scripts/compare_jars.py')
+        inputs.file script
+        // The rules are in the script, which CI and the release scripts use too.
+        doLast {
+            python(rootProject, script, fabricJar.get().asFile, neoforgeJar.get().asFile)
+        }
+    }
+
+    rootProject.tasks.register('compareManifests') {
+        group = 'verification'
+        description = 'Registry ids, payload ids, public API and GameTest names are the same on both loaders.'
+        def runs = [':fabric:runGametest', ':neoforge:runGametest']
+        mustRunAfter runs
+        // Only when this build ran both; a build of one loader has nothing to compare.
+        onlyIf { runs.every { gradle.taskGraph.hasTask(it) } }
+        doLast {
+            python(rootProject, rootProject.file('scripts/test_reports.py'), '--manifests')
+        }
+    }
+
+    // `./gradlew check` compares the jars; `:fabric:check` or `:neoforge:check` alone does not build the other.
+    def rootCheck = rootProject.tasks.findByName('check') ? rootProject.tasks.named('check')
+            : rootProject.tasks.register('check') { group = 'verification' }
+    rootCheck.configure { dependsOn 'compareJars' }
+
+    // A test task which finds nothing is a failure, also when Gradle skips it for having no sources.
+    ['core', 'luabridge', 'lua-tests', 'common'].each { name ->
+        def module = rootProject.project(":${name}")
+        def results = module.layout.buildDirectory.dir('test-results/test')
+        module.tasks.register('verifyTestCount') {
+            group = 'verification'
+            description = 'Checks that the test task ran at least one test.'
+            doLast {
+                def folder = results.get().asFile
+                def count = (folder.listFiles() ?: []).findAll { it.name.endsWith('.xml') }
+                        .sum(0) { (it.getText('UTF-8') =~ /<testcase[\s>]/).count }
+                if (count == 0) throw new GradleException("${name}: no tests ran")
+                logger.lifecycle("verifyTestCount (${name}): ${count} tests")
+            }
+        }
+        module.tasks.withType(Test).configureEach { finalizedBy 'verifyTestCount' }
+    }
+}

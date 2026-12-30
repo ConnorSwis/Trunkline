@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "WWW",
+    "GGG",
+    "TWT"
+  ],
+  "key": {
+    "W": {
+      "item": "minecraft:string"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "T": {
+      "item": "minecraft:redstone_torch"
+    }
+  },
+  "result": {
+    "id": "trunkline:fiber_cable",
+    "count": 6
+  }
+}

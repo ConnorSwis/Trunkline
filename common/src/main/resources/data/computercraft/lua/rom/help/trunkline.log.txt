@@ -1,0 +1,5 @@
+require("trunkline.log")
+
+Logs which cannot fill the disk.
+
+log.open(path), then write

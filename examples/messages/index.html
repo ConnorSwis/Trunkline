@@ -1,0 +1,40 @@
+<title>Messages</title>
+
+<section id="threads">
+  <h1>Messages</h1>
+  <p><a href="#new">New text</a></p>
+  <phone-list of="threads">
+    <p><a href="#thread?peer={number}">{name}</a> {mark} {unread}</p>
+    <p>{text} <b>{state}</b></p>
+  </phone-list>
+  <p><a href="#threads?page={next}">Older</a></p>
+</section>
+
+<section id="thread">
+  <p><a href="#threads">Back</a> | <a href="tel:{peer}">Call</a></p>
+  <h2>{peer_name}</h2>
+  <form action="sms:{peer}">
+    <input name="body" placeholder="Reply">
+    <button>Send</button>
+  </form>
+  <phone-list of="messages" peer="{peer}">
+    <p><b>{name}</b> {mark} {time} {state}</p>
+    <p>{text}</p>
+    <p><a href="trunkline:delete?message={id}">Delete</a></p>
+  </phone-list>
+  <p><a href="#thread?peer={peer}&amp;page={next}">Older</a></p>
+  <p><a href="trunkline:delete?thread={peer}">Delete conversation</a></p>
+</section>
+
+<section id="new">
+  <p><a href="#threads">Back</a></p>
+  <h2>New text</h2>
+  <form action="sms:">
+    <input name="to" placeholder="To (a number)">
+    <textarea name="body" placeholder="Text"></textarea>
+    <button>Send</button>
+  </form>
+  <phone-list of="contacts">
+    <p><a href="#thread?peer={number}">{name}</a> {number}</p>
+  </phone-list>
+</section>

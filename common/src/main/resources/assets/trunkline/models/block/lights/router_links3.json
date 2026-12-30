@@ -1,0 +1,80 @@
+{
+ "textures": {
+  "particle": "trunkline:block/lights/router_links3",
+  "lamp": "trunkline:block/lights/router_links3"
+ },
+ "elements": [
+  {
+   "from": [
+    12,
+    11,
+    0.95
+   ],
+   "to": [
+    14,
+    12,
+    0.95
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      2,
+      1
+     ],
+     "texture": "#lamp"
+    }
+   }
+  },
+  {
+   "from": [
+    9,
+    11,
+    0.95
+   ],
+   "to": [
+    11,
+    12,
+    0.95
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "uv": [
+      2,
+      0,
+      4,
+      1
+     ],
+     "texture": "#lamp"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    11,
+    0.95
+   ],
+   "to": [
+    7,
+    12,
+    0.95
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "uv": [
+      4,
+      0,
+      6,
+      1
+     ],
+     "texture": "#lamp"
+    }
+   }
+  }
+ ]
+}

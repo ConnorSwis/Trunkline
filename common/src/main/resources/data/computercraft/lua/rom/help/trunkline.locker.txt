@@ -1,0 +1,5 @@
+require("trunkline.locker")
+
+The codes of a locker, next to the computer or over the network. Slots are 1 to 6.
+
+locker.wrap(side), locker.connect(host, key)

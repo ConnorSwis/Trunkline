@@ -1,0 +1,4 @@
+<title><?= title or "__TITLE__" ?></title>
+<h1>__TITLE__</h1>
+<?raw content ?>
+<?raw require("trunkline.layout").bottom(request.host) ?>

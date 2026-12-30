@@ -1,0 +1,27 @@
+local dns = require("trunkline.dns")
+local http = require("trunkline.http")
+
+local function page()
+  local response, code = http.get("http://move.craft/")
+  return response and response.body or ("error " .. tostring(code))
+end
+
+test("a domain is published with a short TTL and served", function()
+  contains(output("domain", "register", "move.craft"), "Registered")
+  contains(output("domain", "set", "move.craft", "@", "A", OLD, "--ttl", "8"), "Published")
+  eq(truthy(dns.resolveHost("move.craft")), OLD)
+  contains(page(), "SERVER-OLD")
+  contains(output("netadmin", "domain", "move.craft"), OLD)
+end)
+
+test("after moving, caches answer with the old address until the TTL ends", function()
+  dns.flush()
+  eq(truthy(dns.resolveHost("move.craft")), OLD)
+  contains(output("domain", "set", "move.craft", "@", "A", NEW, "--ttl", "8"), "Published")
+  eq(truthy(dns.resolveHost("move.craft")), OLD, "the client cache")
+  dns.flush()
+  eq(truthy(dns.resolveHost("move.craft")), OLD, "the resolver's cache")
+  sleep(10)
+  eq(truthy(dns.resolveHost("move.craft")), NEW)
+  contains(page(), "SERVER-NEW")
+end)

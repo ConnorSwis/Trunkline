@@ -1,0 +1,19 @@
+cert gives your website a padlock (https).
+
+cert acme.craft       make or renew its certificate (the domain key must be on this computer)
+cert list             what is stored and for how long
+cert copy acme.craft disk      carry it to a web server which has no domain key
+cert add disk/acme.craft.cert  on that web server
+cert sign <domain> <host>      for a host elsewhere
+cert signed                    what you signed
+cert unsign <domain>           stop it
+
+A certificate lasts 30 days. With the domain key on the same computer, 'service' and webd renew it. A carried one you carry again.
+
+Then in /etc/webd.cfg give the site secure = true.
+
+A padlock proves the name, not who you are. An authority can vouch for a business name:
+cert request ca.craft "Acme Goods"
+cert status           once they said yes
+
+To be an authority yourself, see 'help certd'.

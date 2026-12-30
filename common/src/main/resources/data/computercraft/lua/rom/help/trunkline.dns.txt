@@ -1,0 +1,5 @@
+require("trunkline.dns")
+
+The name client.
+
+dns.resolve, resolveHost, mx, srv, query

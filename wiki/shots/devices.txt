@@ -1,0 +1,164 @@
+# The screens of the devices. One small network: router, computers, switch, registry node and a server rack.
+wiki place 0 0 0 trunkline:router
+wiki place -1 0 0 trunkline:copper_cable
+wiki place -2 0 0 trunkline:copper_cable
+wiki place -3 0 0 trunkline:network_interface
+wiki cmd setblock ~-4 ~ ~ computercraft:computer_advanced[facing=south]
+wiki place -4 0 -1 trunkline:server_rack
+wiki place 1 0 0 trunkline:copper_cable
+wiki place 2 0 0 trunkline:copper_cable
+wiki place 3 0 0 trunkline:network_switch
+wiki place 3 0 -1 trunkline:copper_cable
+wiki place 3 0 -2 trunkline:network_interface
+wiki cmd setblock ~3 ~ ~-3 computercraft:computer_advanced[facing=south]
+wiki place 4 0 0 trunkline:copper_cable
+wiki place 5 0 0 trunkline:network_interface
+wiki cmd setblock ~6 ~ ~ computercraft:computer_advanced[facing=south]
+wiki place 0 0 1 trunkline:copper_cable
+wiki place 0 0 2 trunkline:registry_node
+# Computers count once they are on.
+wiki camera -3.5 0 2.2 -3.5 0.5 1.0
+wait 20
+wiki use -4 0 0 south
+wait 100
+press escape
+wait 10
+wiki camera 3.5 0 -0.7999999999999998 3.5 0.5 -2.0
+wait 20
+wiki use 3 0 -3 south
+wait 100
+press escape
+wait 10
+wiki camera 6.5 0 2.2 6.5 0.5 1.0
+wait 20
+wiki use 6 0 0 south
+wait 100
+press escape
+wait 10
+wait 200
+wiki camera 0.5 0 -2.0 0.5 0.5 0.5
+wait 30
+wiki use 0 0 0 north
+wait 40
+move 10 10
+wait 5
+wiki shot screen router-overview
+press escape
+wait 10
+wiki camera -2.5 0 -2.0 -2.5 0.5 0.5
+wait 30
+wiki use -3 0 0 north
+wait 40
+move 10 10
+wait 5
+wiki shot screen nic-overview
+press escape
+wait 10
+wiki camera 3.5 0 2.5 3.5 0.5 0.5
+wait 30
+wiki use 3 0 0 south
+wait 40
+move 10 10
+wait 5
+wiki shot screen switch-overview
+press escape
+wait 10
+wiki camera -3.5 0 -3.0 -3.5 0.5 -0.5
+wait 30
+wiki use -4 0 -1 north
+wait 40
+move 10 10
+wait 5
+wiki shot screen rack-overview
+press escape
+wait 10
+wiki camera 0.5 0 4.5 0.5 0.5 2.5
+wait 30
+wiki use 0 0 2 south
+wait 40
+click 478 177
+type acme
+wait 40
+move 10 10
+wait 5
+wiki shot screen registry-find
+press escape
+wait 10
+# A computer on a network with no router: what the analyzer and netadmin say.
+wiki cmd setblock ~ ~ ~40 computercraft:computer_advanced[facing=south]
+wiki place 1 0 40 trunkline:network_interface
+wiki place 2 0 40 trunkline:copper_cable
+wiki place 3 0 40 trunkline:network_switch
+wiki cmd item replace entity @p weapon.mainhand with trunkline:network_analyzer
+wiki camera 1.5 0 38 1.5 0.5 40.5
+wait 40
+wiki use 0 0 40 north
+wait 60
+press escape
+wait 20
+wiki use 1 0 40 north
+wait 60
+wiki shot screen analyzer-path
+press escape
+wait 10
+wiki cmd item replace entity @p weapon.mainhand with air
+wiki use 0 0 40 north
+wait 60
+type netadmin diagnose
+press enter
+wait 100
+wiki shot screen netadmin-diagnose
+press escape
+wait 10
+# Name the router, then the Reset question.
+wiki camera 0.5 0 -2.0 0.5 0.5 0.0
+wait 40
+wiki use 0 0 0 north
+wait 30
+click 244 282
+wait 20
+click 595 184
+wait 20
+click 423 245
+type Farm router
+click 540 265
+wait 120
+click 600 158
+wait 20
+move 10 10
+wiki shot screen device-reset
+press escape
+wait 10
+press escape
+wait 10
+# Break it: an operator's list of kept devices, then the item's tooltip and the creative tab.
+wiki cmd setblock ~ ~ ~ minecraft:air destroy
+wait 60
+wiki cmd gamerule sendCommandFeedback true
+hidegui false
+clearchat
+press slash
+wait 10
+type trunkline devices list
+press enter
+wait 40
+press t
+wait 100
+wiki shot screen operator-devices-list 0 418 334 24
+press escape
+wait 10
+# Walk onto the dropped router to pick it up, then point at it in the inventory.
+wiki cmd tp @p ~0.5 ~ ~0.5
+wait 80
+press e
+wait 30
+move 354 300
+wait 20
+wiki shot screen device-tooltip 336 281 352 83
+click 515 182
+wait 20
+click 342 160
+wait 20
+move 10 10
+wiki shot screen creative-tab 330 144 194 162
+press escape

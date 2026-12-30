@@ -1,0 +1,53 @@
+# The locker: the keypad, a new code, its slots, one used slot and the Network page.
+wiki cmd item replace entity @p hotbar.0 with minecraft:air
+wiki place 0 0 0 trunkline:pickup_locker
+wiki camera 0.5 0 2.5 0.5 0.5 0.5
+wait 40
+wiki use 0 0 0 south
+wait 60
+click 603 158
+wait 30
+move 10 10
+wiki shot screen locker-keypad 363 161 128 158
+click 427 302
+wait 20
+# Eight diamonds into slot 1, with the number key, then close: the locker shows the new code.
+wiki cmd item replace entity @p hotbar.0 with minecraft:diamond 8
+wait 10
+click 389 180
+wait 30
+move 355 200
+wait 5
+press 1
+wait 20
+press escape
+wait 40
+move 10 10
+wiki shot screen locker-new-code
+click 442 243
+wait 20
+move 10 10
+wiki shot screen locker-owner-slots
+click 389 180
+wait 30
+move 10 10
+wiki shot screen locker-slot
+press escape
+wait 10
+# A cable to a router gives it an address; computers next to it are let in and the key is shown.
+wiki place 1 0 0 trunkline:copper_cable
+wiki place 2 0 0 trunkline:router
+wait 200
+wiki use 0 0 0 south
+wait 40
+click 427 302
+wait 30
+click 258 178
+wait 30
+click 582 216
+wait 30
+click 342 195
+wait 130
+move 10 10
+wiki shot screen locker-network
+press escape

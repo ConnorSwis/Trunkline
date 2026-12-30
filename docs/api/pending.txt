@@ -1,0 +1,36 @@
+# What docs/api does not cover yet. A line: list, kind, name, and a note after "#".
+#   pending   others are changing it now; written when they are done. Empty at release.
+#   todo      still to be written. A writer deletes the line with the definition file. Empty at release.
+#   never     leaves the mod (open-platform.md section 3); not documented.
+#   internal  visible but not for programs.
+
+never module approve  # a stub which says where it went
+never module ledger
+never module checkout
+never module pay
+never module billing
+never module trade
+never module agree
+never module staff
+never module holdings
+never module counter
+never module hostshop
+
+
+internal module browserdata  # the browser program's own bookmarks, history and cookies
+internal module signin  # older name of trunkline.portal's accounts, for programs already copied
+internal module mailserver  # the engine of maild; set it up with `maild`, its settings file and the desk
+internal module pbxserver  # the engine of pbxd; use `pbxd`, its settings file and the exchange hook
+internal module pbxhook  # loads the exchange hook inside pbxd; the hook file is in `exchange-hook`
+internal module deskpages  # the desk's web pages, run by `desk web`; add sections with trunkline.desk
+internal module deskremote  # the desk's link to other computers, run by `desk connect`
+internal module desk.*  # the sections the desk ships with
+internal module memberpages  # the members application's pages; mounted with members.page or members.mount
+internal event trunkline_wake  # net.scheduler wakes itself
+internal event trunkline_service  # the service manager wakes itself
+internal event trunkline_members_job  # irc server with members
+internal event trunkline_mail_queue  # mail server
+internal event trunkline_print_wake  # print server
+internal event trunkline_dnsd_reload  # dnsd
+internal event trunkline_eventd  # eventd
+internal event trunkline_irc_wake  # irc client

@@ -1,0 +1,12 @@
+A telephone number comes from an exchange: a program on a computer which hands out numbers and connects calls. The mod brings no exchange. Somebody in the world writes or installs one, and every telephone and cellphone then names it to get a number.
+
+An example is in Trunkline's source, folder examples/exchange. Copy that folder to /pkg/exchange (with a disk, for one), on a computer with a network interface, then:
+
+  /pkg/exchange/pbxd.lua init acme.craft
+  service enable pbxd /pkg/exchange/pbxd.lua
+
+Say yes to sign-up, so that telephones can take numbers by themselves. The computer's address is shown by ip. On a telephone open Number, on a cellphone Get a number, and type that address, or the domain if a registry node knows the exchange's record (the folder's README.md).
+
+To write your own: the messages are in docs/protocols/phone.md of the source.
+
+Without an exchange two telephones which reach each other still call by address: dial ip:192.168.1.20 (each phone's address is on its Facts page).

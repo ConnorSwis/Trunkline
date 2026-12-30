@@ -1,0 +1,73 @@
+---@meta _
+--- Kind: errors
+---
+--- Every error code. A call which fails returns `nil, code, message`; compare the code, not the message.
+
+---@alias trunkline.ErrorCode
+---| "answered"  # It was answered already.
+---| "bad_request"  # A request or message is not in the shape the protocol asks for.
+---| "bad_signature"  # The signature does not fit.
+---| "busy"  # Somebody else is using it now; try again.
+---| "carrier_denied"  # This base does not serve your carrier.
+---| "closed"  # The connection or socket is closed.
+---| "code"  # A set-up code is wrong or used.
+---| "conflict"  # It does not fit what is already there.
+---| "data_unreadable"  # The server's saved data cannot be read.
+---| "denied"  # Not allowed: a right, a password or a switch is missing.
+---| "empty"  # There is nothing to send.
+---| "exists"  # It is there already.
+---| "expired"  # It ran out of time.
+---| "firewall"  # A firewall blocked it.
+---| "free"  # The locker slot has no code.
+---| "full"  # No room is left for more.
+---| "host_down"  # The destination computer is off or not loaded.
+---| "in_use"  # The port is already taken.
+---| "insecure"  # Needs https, or a secure page led to an unprotected one.
+---| "invalid"  # A value is wrong.
+---| "limit"  # Too many of something.
+---| "line_mismatch"  # The subscription is fixed to another line.
+---| "link_down"  # No network interface or no link.
+---| "loop"  # It went round in a circle.
+---| "mail_exists"  # The mail address is taken.
+---| "no_address"  # No interface has a usable address.
+---| "no_credit"  # Not enough address credit for this.
+---| "no_drive"  # There is no disk drive on that side.
+---| "no_exchange"  # This computer runs no phone exchange.
+---| "no_funds"  # Not enough credit with the provider.
+---| "no_line"  # This computer or device is on no line of this provider.
+---| "no_mail"  # This computer runs no mail server.
+---| "no_portal"  # The provider offers no sign-in over the network.
+---| "no_route"  # No route to the destination.
+---| "no_sim"  # There is no SIM card in the drive.
+---| "no_transit"  # No agreement carries this traffic, or it has ended.
+---| "not_empty"  # The locker slot still holds things.
+---| "not_found"  # There is no such thing.
+---| "pending"  # The order is kept and will be done; send it again later.
+---| "queue_full"  # Too much is waiting to be sent.
+---| "quota"  # The space given to it is used up.
+---| "rate_limited"  # Too often; wait and try again.
+---| "refused"  # The other end said no, or nothing listens on the port.
+---| "replay"  # That request was used before.
+---| "reset"  # The other end broke the connection off.
+---| "restricted"  # This network gives no service to this device.
+---| "retired"  # The provider has retired.
+---| "review"  # It waits for somebody to look at it first.
+---| "revoked"  # It was taken back.
+---| "stale_revision"  # It changed since you read it.
+---| "storage_full"  # The server cannot save more.
+---| "suspended"  # Blocked or suspended by an owner.
+---| "taken"  # Another locker slot has that code.
+---| "timeout"  # A wait ran out.
+---| "tls_failed"  # A secure connection could not be made.
+---| "too_large"  # Too long or too big.
+---| "too_long"  # Too many pages or characters.
+---| "ttl_expired"  # The packet passed too many routers.
+---| "unavailable"  # This cannot be done here or now.
+---| "unchanged"  # There was nothing to write.
+---| "unknown_plan"  # The provider sells no such plan.
+---| "unreachable"  # The destination or the service cannot be reached.
+---| "unsupported"  # This way of reaching it cannot do that.
+---| "unsupported_version"  # The other end speaks another version of the protocol.
+---| "untrusted"  # A signature or hash does not fit.
+---| "used_up"  # No uses or tries are left.
+---| "wrong_key"  # Signed with another key.

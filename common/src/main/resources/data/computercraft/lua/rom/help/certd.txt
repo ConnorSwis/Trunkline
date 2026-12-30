@@ -1,0 +1,15 @@
+certd runs an authority: a business which vouches that a domain belongs to someone, so that visitors see its name.
+
+certd init ca.craft     set up (registers the name if needed)
+service enable certd    keep it running
+certd list              requests
+certd approve <id>      your yes, after you have checked who they are
+certd refuse <id>
+certd revoke <id>       take your yes back
+
+An applicant runs: cert request ca.craft "Their name"
+certd checks by itself that they control the domain. It cannot check that the name is true: that is your job.
+
+Visitors see names only after choosing to trust you, on the padlock page of their browser.
+
+The computer can not run webd at the same time.

@@ -1,0 +1,22 @@
+{
+  "runtime.version": "Lua 5.2",
+  "runtime.path": ["?.lua", "?/init.lua"],
+  "runtime.builtin": {
+    "io": "disable",
+    "os": "disable",
+    "ffi": "disable",
+    "jit": "disable",
+    "jit.profile": "disable",
+    "jit.util": "disable",
+    "string.buffer": "disable",
+    "table.clear": "disable",
+    "table.new": "disable"
+  },
+  "workspace.library": ["library"],
+  "completion.showWord": "Disable",
+  "completion.workspaceWord": false,
+  "workspace.checkThirdParty": false,
+  "diagnostics.libraryFiles": "Disable",
+  "diagnostics.disable": ["duplicate-doc-alias"],
+  "diagnostics.severity": { "need-check-nil": "Hint" }
+}

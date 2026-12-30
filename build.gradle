@@ -1,0 +1,68 @@
+// The root only aggregates and holds the conventions every module shares (docs/ARCHITECTURE.md).
+// common/ is compiled against vanilla; fabric/ and neoforge/ compile its sources again with their own loader.
+plugins {
+    id 'net.fabricmc.fabric-loom-remap' version "${loom_version}" apply false
+    id 'net.neoforged.moddev' version "${moddev_version}" apply false
+}
+
+allprojects {
+    version = rootProject.mod_version
+    group = rootProject.maven_group
+
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+        options.release = 21
+    }
+}
+
+subprojects {
+    apply plugin: 'java-library'
+
+    java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
+
+    repositories {
+        exclusiveContent {
+            forRepository { maven { name = 'SquidDev'; url = 'https://maven.squiddev.cc/' } }
+            filter { includeGroup 'cc.tweaked' }
+        }
+        exclusiveContent {
+            forRepository { maven { name = 'Parchment'; url = 'https://maven.parchmentmc.org/' } }
+            filter { includeGroup 'org.parchmentmc.data' }
+        }
+        exclusiveContent {
+            forRepository { maven { name = 'henkelmax'; url = 'https://maven.maxhenkel.de/repository/public' } }
+            filter { includeGroup 'de.maxhenkel.voicechat' }
+        }
+        exclusiveContent {
+            forRepository { maven { name = 'WispForest'; url = 'https://maven.wispforest.io/releases/' } }
+            filter { includeGroupByRegex 'io\\.wispforest.*' }
+        }
+        // owo-lib on NeoForge names one Forgified Fabric API module which is published only here.
+        exclusiveContent {
+            forRepository { maven { name = 'Sinytra'; url = 'https://maven.su5ed.dev/releases/' } }
+            filter { includeGroup 'org.sinytra.forgified-fabric-api' }
+        }
+        exclusiveContent {
+            forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
+            filter { includeGroup 'maven.modrinth' }
+        }
+        mavenCentral()
+    }
+
+    tasks.withType(Test).configureEach {
+        useJUnitPlatform()
+        maxHeapSize = '1g'
+        testLogging {
+            events 'passed', 'failed', 'skipped'
+            exceptionFormat = 'full'
+        }
+    }
+}
+
+// The loader-free tests: they run once, here and in common/, never per loader.
+configure(['core', 'luabridge', 'lua-tests', 'common'].collect { project(":${it}") }) {
+    dependencies {
+        testImplementation "org.junit.jupiter:junit-jupiter:${rootProject.junit_version}"
+        testRuntimeOnly "org.junit.platform:junit-platform-launcher:${rootProject.junit_version}"
+    }
+}

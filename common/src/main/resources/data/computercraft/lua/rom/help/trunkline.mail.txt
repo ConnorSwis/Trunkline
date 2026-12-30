@@ -1,0 +1,5 @@
+require("trunkline.mail")
+
+The mail client and the rules it shares with a mail server. The program 'mail' saves the account.
+
+mail.open, loadAccount, parseAddress, reply, receive

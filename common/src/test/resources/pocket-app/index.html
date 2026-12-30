@@ -1,0 +1,75 @@
+<title>Pocket</title>
+
+<section id="home">
+  <h1>Pocket</h1>
+  <p><a href="#threads">Texts</a> | <a href="#recents">Recent</a> | <a href="#contacts">Contacts</a></p>
+  <form action="tel:">
+    <input name="number" placeholder="Number">
+    <button>Call</button>
+  </form>
+  <h2>Favourites</h2>
+  <phone-list of="store" key="fav">
+    <p>{text} <a href="tel:{text}">Call</a> | <a href="trunkline:delete?store=fav&amp;id={id}">Remove</a></p>
+  </phone-list>
+  <form action="trunkline:store">
+    <input type="hidden" name="key" value="fav">
+    <input type="hidden" name="add" value="1">
+    <input name="value" placeholder="Number to keep">
+    <button>Add favourite</button>
+  </form>
+</section>
+
+<section id="threads">
+  <p><a href="#home">Back</a> | <a href="#new">New text</a></p>
+  <h2>Texts</h2>
+  <phone-list of="threads">
+    <p><a href="#thread?peer={number}">{name}</a> {mark} {unread}</p>
+    <p>{text}</p>
+  </phone-list>
+</section>
+
+<section id="thread">
+  <p><a href="#threads">Back</a> | <a href="tel:{peer}">Call</a></p>
+  <h2>{peer_name}</h2>
+  <form action="sms:{peer}">
+    <input name="body" placeholder="Reply">
+    <button>Send</button>
+  </form>
+  <phone-list of="messages" peer="{peer}">
+    <p><b>{name}</b> {mark} {time} {state}</p>
+    <p>{text}</p>
+  </phone-list>
+</section>
+
+<section id="new">
+  <p><a href="#threads">Back</a></p>
+  <h2>New text</h2>
+  <form action="sms:">
+    <input name="to" placeholder="To (a number)">
+    <input name="body" placeholder="Text">
+    <button>Send</button>
+  </form>
+</section>
+
+<section id="recents">
+  <p><a href="#home">Back</a></p>
+  <h2>Recent</h2>
+  <phone-list of="recents">
+    <p><b>{name}</b> {mark} - {direction}, {time}</p>
+    <p><a href="tel:{number}">Call</a> | <a href="#thread?peer={number}">Text</a></p>
+  </phone-list>
+</section>
+
+<section id="contacts">
+  <p><a href="#home">Back</a></p>
+  <h2>Contacts</h2>
+  <form action="trunkline:contact">
+    <input name="name" placeholder="Name">
+    <input name="number" placeholder="Number">
+    <button>Save</button>
+  </form>
+  <phone-list of="contacts">
+    <p><b>{name}</b> {number}</p>
+    <p><a href="tel:{number}">Call</a> | <a href="#thread?peer={number}">Text</a></p>
+  </phone-list>
+</section>

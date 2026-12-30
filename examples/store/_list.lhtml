@@ -1,0 +1,15 @@
+<?lua layout("_layout.lhtml") ?>
+<?lua if not open then ?><p>Not taking payments yet: the owner names a bank (examples/README.md).</p><?lua end ?>
+<?lua if #goods == 0 then ?><p>Nothing for sale yet.</p><?lua end ?>
+<?lua for _, item in ipairs(goods) do ?>
+<h2><?= item.name ?></h2>
+<p><?= item.price ?> coins, <?= item.stock ?> left</p>
+<?lua if open and item.stock > 0 then ?>
+<form method="post" action="/buy/<?= item.id ?>"><?raw c:token() ?>
+<p>Your name <input name="who"></p>
+<input type="submit" value="Buy"></form>
+<?lua end ?>
+<?lua if c:is("owner") then ?>
+<?raw c:button("/remove/" .. item.id, "Remove") ?>
+<?lua end ?>
+<?lua end ?>

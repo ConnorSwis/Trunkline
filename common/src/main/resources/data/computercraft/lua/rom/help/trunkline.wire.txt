@@ -1,0 +1,10 @@
+require("trunkline.wire")
+
+The framing of the provider protocols: one JSON object a line.
+
+peer = wire.new(conn)
+peer:request(op, fields)     ask and wait for the reply
+peer:receive()               the next message
+peer:reply(request, fields), peer:fail(request, code, message)
+
+Also wire.encode, decode, newId, page, collect.

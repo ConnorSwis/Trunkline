@@ -1,0 +1,34 @@
+---@meta _
+--- Kind: types
+--- On: computer, turtle
+---
+--- What a program can see of the blocks: peripherals, rights, wrenches and redstone.
+---
+--- Peripherals: `trunkline_nic`, `trunkline_switch`, `trunkline_router`, `trunkline_registry`, `trunkline_rack`,
+--- `trunkline_access_point`, `trunkline_tower`, `trunkline_backbone`, `trunkline_phone`, `trunkline_fax` and
+--- `trunkline_locker`. Find one with `peripheral.find`. Cables and tower masts are not peripherals.
+---
+--- Rights: a router, radio, phone or backbone block lets a computer change it after `unlock(password)`. A fax
+--- machine gives each computer the rights its owner ticked. A locker answers once its owner has switched attached
+--- control on. A SIM card is handled by `trunkline_sim`, with a CC disk drive beside the computer.
+---
+--- Redstone: no Trunkline block gives or reads a redstone signal. A program which opens a door or reads a button
+--- uses the computer's own `redstone` functions.
+---
+--- Wrenches (items in the tag `trunkline:wrenches`): using one on a block with a direction turns it, or moves an
+--- access point to another side which can hold it. Sneaking picks a block, cable or mast up with its settings. A
+--- picked up block leaves the computer (CC's `peripheral_detach` event). The names of router ports are world
+--- directions, so turning a router does not rename them.
+
+---@alias trunkline.PeripheralType
+---| "trunkline_nic"  # Network card: a block, or the wireless upgrade of a pocket computer or turtle.
+---| "trunkline_switch"  # Switch.
+---| "trunkline_router"  # Router.
+---| "trunkline_registry"  # Domain registry block.
+---| "trunkline_rack"  # Server rack.
+---| "trunkline_access_point"  # Access point.
+---| "trunkline_tower"  # Radio tower.
+---| "trunkline_backbone"  # Backbone terminal.
+---| "trunkline_phone"  # Phone block.
+---| "trunkline_fax"  # Fax machine.
+---| "trunkline_locker"  # Locker.

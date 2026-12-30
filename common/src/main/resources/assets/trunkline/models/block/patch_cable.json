@@ -1,0 +1,6 @@
+{
+  "textures": {
+    "particle": "trunkline:block/patch_cable",
+    "plug": "trunkline:block/cable_plug"
+  }
+}

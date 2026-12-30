@@ -1,0 +1,5 @@
+require("trunkline.trust")
+
+Which authorities you trust to put a business name on a padlock. None at first.
+
+trust.add, remove, check, inspect

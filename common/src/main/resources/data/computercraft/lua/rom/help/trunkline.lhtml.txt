@@ -1,0 +1,5 @@
+require("trunkline.lhtml")
+
+Pages with Lua run on the server. A visitor's input is only ever a value, never code.
+
+lhtml.new(root), then render, wrap, check

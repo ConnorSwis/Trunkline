@@ -1,0 +1,24 @@
+# Lockers in the town shop, for the website.
+town
+wait 40
+wiki cmd fill ~3 ~0 ~26 ~6 ~3 ~35 minecraft:air
+wiki cmd fill ~8 ~0 ~26 ~13 ~1 ~29 minecraft:air
+wiki place 3 0 29 trunkline:pickup_locker[facing=east]
+wiki place 3 1 29 trunkline:pickup_locker[facing=east]
+wiki place 3 0 30 trunkline:pickup_locker[facing=east]
+wiki place 3 1 30 trunkline:pickup_locker[facing=east]
+wiki place 3 0 31 trunkline:pickup_locker[facing=east]
+wiki place 3 1 31 trunkline:pickup_locker[facing=east]
+wiki cmd fill ~3 ~0 ~28 ~3 ~1 ~28 minecraft:stripped_spruce_log
+wiki cmd fill ~3 ~0 ~32 ~3 ~1 ~32 minecraft:stripped_spruce_log
+wiki cmd fill ~3 ~2 ~28 ~3 ~2 ~32 minecraft:spruce_slab[type=bottom]
+wiki cmd setblock ~3 ~3 ~30 minecraft:lantern[hanging=true]
+wiki cmd setblock ~4 ~0 ~33 minecraft:barrel[facing=up]
+wiki cmd setblock ~4 ~1 ~33 minecraft:potted_azalea_bush
+wiki cmd setblock ~4 ~0 ~27 minecraft:spruce_stairs[facing=north]
+wiki cmd setblock ~5 ~3 ~30 minecraft:light[level=14]
+wiki cmd setblock ~6 ~2 ~28 minecraft:light[level=12]
+wiki cmd time set 12000
+wiki camera 6.8 0.15 31.3 3.6 0.95 29.9
+wait 300
+photo site-locker

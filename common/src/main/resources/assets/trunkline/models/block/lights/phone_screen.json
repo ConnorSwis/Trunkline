@@ -1,0 +1,42 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "trunkline:block/lights/phone_screen",
+  "lamp": "trunkline:block/lights/phone_screen"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    3.01,
+    11.9
+   ],
+   "to": [
+    9,
+    3.01,
+    14.6
+   ],
+   "rotation": {
+    "axis": "x",
+    "angle": -22.5,
+    "origin": [
+     8,
+     2.5,
+     4
+    ]
+   },
+   "shade": false,
+   "faces": {
+    "up": {
+     "texture": "#lamp",
+     "uv": [
+      14,
+      6,
+      0,
+      0
+     ]
+    }
+   }
+  }
+ ]
+}

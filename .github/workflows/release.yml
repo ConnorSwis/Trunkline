@@ -1,0 +1,70 @@
+name: Release
+
+# A tag v<mod_version> builds both jars and publishes a GitHub prerelease with them. If a release for the tag already
+# exists (made by hand with `gh release create`), it is left as it is. Notes: .github/RELEASE_NOTES.md.
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stop here if the release already exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v$(sed -n 's/^mod_version=//p' gradle.properties)"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag already exists; nothing to do."
+            echo "EXISTS=true" >> "$GITHUB_ENV"
+          fi
+      - uses: actions/setup-java@v4
+        if: env.EXISTS != 'true'
+        with:
+          distribution: temurin
+          java-version: |
+            25
+            21
+      - uses: gradle/actions/setup-gradle@v4
+        if: env.EXISTS != 'true'
+      - name: Tell Gradle where the JDKs are
+        if: env.EXISTS != 'true'
+        run: |
+          mkdir -p ~/.gradle
+          echo "org.gradle.java.installations.fromEnv=JAVA_HOME_21_X64,JAVA_HOME_25_X64" >> ~/.gradle/gradle.properties
+      - name: Build both jars
+        if: env.EXISTS != 'true'
+        # The full tests run in CI; here only the jars and their checks.
+        run: ./gradlew --no-daemon :fabric:build :neoforge:build compareJars
+      - name: Collect the files
+        if: env.EXISTS != 'true'
+        run: |
+          version=$(sed -n 's/^mod_version=//p' gradle.properties)
+          game=$(sed -n 's/^minecraft_version=//p' gradle.properties)
+          tag="v$version"
+          if [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" != "$tag" ]]; then
+            echo "tag $GITHUB_REF_NAME does not match mod_version $version" >&2
+            exit 1
+          fi
+          echo "TAG=$tag" >> "$GITHUB_ENV"
+          mkdir -p out
+          cp "fabric/build/libs/trunkline-fabric-$game-$version.jar" "neoforge/build/libs/trunkline-neoforge-$game-$version.jar" out/
+          # The examples and the editor library only where gradle.properties says that they are released (extras).
+          if grep -q '^extras=true' gradle.properties; then
+            zip -qr "out/trunkline-$version-examples.zip" examples LICENSE -x '*.DS_Store'
+            python3 scripts/api_reference.py --check
+            cp docs/api/generated/trunkline-lua-types.zip "out/trunkline-$version-lua-types.zip"
+          fi
+          (cd out && sha256sum trunkline-* > SHA256SUMS)
+      - name: Publish the prerelease
+        if: env.EXISTS != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$TAG" out/* --prerelease --target "$GITHUB_SHA" --title "Trunkline ${TAG#v}" --notes-file .github/RELEASE_NOTES.md

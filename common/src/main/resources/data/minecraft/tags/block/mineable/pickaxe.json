@@ -1,0 +1,20 @@
+{
+  "replace": false,
+  "values": [
+    "trunkline:network_interface",
+    "trunkline:network_switch",
+    "trunkline:router",
+    "trunkline:registry_node",
+    "trunkline:server_rack",
+    "trunkline:access_point",
+    "trunkline:radio_tower",
+    "trunkline:tower_mast",
+    "trunkline:backbone_terminal",
+    "trunkline:phone",
+    "trunkline:fax_machine",
+    "trunkline:pickup_locker",
+    "trunkline:signal_lamp",
+    "trunkline:cable_tap",
+    "trunkline:network_relay"
+  ]
+}

@@ -1,0 +1,7 @@
+<?lua layout("_layout.lhtml") ?>
+<?lua if paid then ?>
+<p>Paid: <?= paid.what ?>. Thank you, <?= paid.who ?>.</p>
+<?lua else ?>
+<p>No payment seen yet. Reload in a moment.</p>
+<?lua end ?>
+<p><a href="/">Back</a></p>

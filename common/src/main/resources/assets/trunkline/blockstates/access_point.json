@@ -1,0 +1,886 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "face": "down",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "trunkline:block/access_point"
+   }
+  },
+  {
+   "when": {
+    "face": "down",
+    "facing": "north",
+    "lights": "off"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_floor_off"
+   }
+  },
+  {
+   "when": {
+    "face": "down",
+    "facing": "north",
+    "lights": "setup"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_floor_setup"
+   }
+  },
+  {
+   "when": {
+    "face": "down",
+    "facing": "north",
+    "lights": "idle"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_floor_idle"
+   }
+  },
+  {
+   "when": {
+    "face": "down",
+    "facing": "north",
+    "lights": "busy"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_floor_busy"
+   }
+  },
+  {
+   "when": {
+    "face": "down",
+    "facing": "north",
+    "lights": "fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_floor_fault"
+   }
+  },
+  {
+   "when": {
+    "face": "down",
+    "facing": "north",
+    "clients": "few",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_floor_clients_few"
+   }
+  },
+  {
+   "when": {
+    "face": "down",
+    "facing": "north",
+    "clients": "many",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_floor_clients_many"
+   }
+  },
+  {
+   "when": {
+    "face": "down",
+    "facing": "north",
+    "secured": "true",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_floor_secured"
+   }
+  },
+  {
+   "when": {
+    "face": "down",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "trunkline:block/access_point",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "face": "down",
+    "facing": "east",
+    "lights": "off"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_floor_off",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "face": "down",
+    "facing": "east",
+    "lights": "setup"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_floor_setup",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "face": "down",
+    "facing": "east",
+    "lights": "idle"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_floor_idle",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "face": "down",
+    "facing": "east",
+    "lights": "busy"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_floor_busy",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "face": "down",
+    "facing": "east",
+    "lights": "fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_floor_fault",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "face": "down",
+    "facing": "east",
+    "clients": "few",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_floor_clients_few",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "face": "down",
+    "facing": "east",
+    "clients": "many",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_floor_clients_many",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "face": "down",
+    "facing": "east",
+    "secured": "true",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_floor_secured",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "face": "down",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "trunkline:block/access_point",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "face": "down",
+    "facing": "south",
+    "lights": "off"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_floor_off",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "face": "down",
+    "facing": "south",
+    "lights": "setup"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_floor_setup",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "face": "down",
+    "facing": "south",
+    "lights": "idle"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_floor_idle",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "face": "down",
+    "facing": "south",
+    "lights": "busy"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_floor_busy",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "face": "down",
+    "facing": "south",
+    "lights": "fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_floor_fault",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "face": "down",
+    "facing": "south",
+    "clients": "few",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_floor_clients_few",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "face": "down",
+    "facing": "south",
+    "clients": "many",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_floor_clients_many",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "face": "down",
+    "facing": "south",
+    "secured": "true",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_floor_secured",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "face": "down",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "trunkline:block/access_point",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "face": "down",
+    "facing": "west",
+    "lights": "off"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_floor_off",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "face": "down",
+    "facing": "west",
+    "lights": "setup"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_floor_setup",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "face": "down",
+    "facing": "west",
+    "lights": "idle"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_floor_idle",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "face": "down",
+    "facing": "west",
+    "lights": "busy"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_floor_busy",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "face": "down",
+    "facing": "west",
+    "lights": "fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_floor_fault",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "face": "down",
+    "facing": "west",
+    "clients": "few",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_floor_clients_few",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "face": "down",
+    "facing": "west",
+    "clients": "many",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_floor_clients_many",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "face": "down",
+    "facing": "west",
+    "secured": "true",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_floor_secured",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "face": "up"
+   },
+   "apply": {
+    "model": "trunkline:block/access_point_mount",
+    "x": 180
+   }
+  },
+  {
+   "when": {
+    "face": "up",
+    "lights": "off"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_mount_off",
+    "x": 180
+   }
+  },
+  {
+   "when": {
+    "face": "up",
+    "lights": "setup"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_mount_setup",
+    "x": 180
+   }
+  },
+  {
+   "when": {
+    "face": "up",
+    "lights": "idle"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_mount_idle",
+    "x": 180
+   }
+  },
+  {
+   "when": {
+    "face": "up",
+    "lights": "busy"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_mount_busy",
+    "x": 180
+   }
+  },
+  {
+   "when": {
+    "face": "up",
+    "lights": "fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_mount_fault",
+    "x": 180
+   }
+  },
+  {
+   "when": {
+    "face": "up",
+    "clients": "few",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_mount_clients_few",
+    "x": 180
+   }
+  },
+  {
+   "when": {
+    "face": "up",
+    "clients": "many",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_mount_clients_many",
+    "x": 180
+   }
+  },
+  {
+   "when": {
+    "face": "up",
+    "secured": "true",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_mount_secured",
+    "x": 180
+   }
+  },
+  {
+   "when": {
+    "face": "south"
+   },
+   "apply": {
+    "model": "trunkline:block/access_point_mount",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "face": "south",
+    "lights": "off"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_mount_off",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "face": "south",
+    "lights": "setup"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_mount_setup",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "face": "south",
+    "lights": "idle"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_mount_idle",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "face": "south",
+    "lights": "busy"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_mount_busy",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "face": "south",
+    "lights": "fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_mount_fault",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "face": "south",
+    "clients": "few",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_mount_clients_few",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "face": "south",
+    "clients": "many",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_mount_clients_many",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "face": "south",
+    "secured": "true",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_mount_secured",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "face": "west"
+   },
+   "apply": {
+    "model": "trunkline:block/access_point_mount",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "face": "west",
+    "lights": "off"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_mount_off",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "face": "west",
+    "lights": "setup"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_mount_setup",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "face": "west",
+    "lights": "idle"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_mount_idle",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "face": "west",
+    "lights": "busy"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_mount_busy",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "face": "west",
+    "lights": "fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_mount_fault",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "face": "west",
+    "clients": "few",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_mount_clients_few",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "face": "west",
+    "clients": "many",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_mount_clients_many",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "face": "west",
+    "secured": "true",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_mount_secured",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "face": "north"
+   },
+   "apply": {
+    "model": "trunkline:block/access_point_mount",
+    "x": 90,
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "face": "north",
+    "lights": "off"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_mount_off",
+    "x": 90,
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "face": "north",
+    "lights": "setup"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_mount_setup",
+    "x": 90,
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "face": "north",
+    "lights": "idle"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_mount_idle",
+    "x": 90,
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "face": "north",
+    "lights": "busy"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_mount_busy",
+    "x": 90,
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "face": "north",
+    "lights": "fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_mount_fault",
+    "x": 90,
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "face": "north",
+    "clients": "few",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_mount_clients_few",
+    "x": 90,
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "face": "north",
+    "clients": "many",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_mount_clients_many",
+    "x": 90,
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "face": "north",
+    "secured": "true",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_mount_secured",
+    "x": 90,
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "face": "east"
+   },
+   "apply": {
+    "model": "trunkline:block/access_point_mount",
+    "x": 90,
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "face": "east",
+    "lights": "off"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_mount_off",
+    "x": 90,
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "face": "east",
+    "lights": "setup"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_mount_setup",
+    "x": 90,
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "face": "east",
+    "lights": "idle"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_mount_idle",
+    "x": 90,
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "face": "east",
+    "lights": "busy"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_mount_busy",
+    "x": 90,
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "face": "east",
+    "lights": "fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_mount_fault",
+    "x": 90,
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "face": "east",
+    "clients": "few",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_mount_clients_few",
+    "x": 90,
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "face": "east",
+    "clients": "many",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_mount_clients_many",
+    "x": 90,
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "face": "east",
+    "secured": "true",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/access_point_mount_secured",
+    "x": 90,
+    "y": 270
+   }
+  }
+ ]
+}

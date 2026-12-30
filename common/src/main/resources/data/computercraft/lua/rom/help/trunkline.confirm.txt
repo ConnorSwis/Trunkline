@@ -1,0 +1,5 @@
+require("trunkline.confirm")
+
+A person confirms an exact text on their phone.
+
+confirm.new(dir), then ask, result, take, mount

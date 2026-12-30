@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "trunkline:copper_cable",
+    "trunkline:patch_cable",
+    "trunkline:fiber_cable"
+  ]
+}

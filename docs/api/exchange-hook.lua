@@ -1,0 +1,70 @@
+---@meta _
+--- Kind: types exchange-hook
+--- On: computer
+---
+--- The exchange's hook: your code decides about calls, texts and faxes, and is told what was used. <!-- extras-only -->
+--- The file is `<pbxd data>/hook.lua` (normally `/srv/pbxd/hook.lua`; the setting `hook` of `pbxd.cfg` names another).
+--- It runs inside `pbxd`, is loaded again when its text changes, and returns a table with `ask` and `used`, both
+--- optional. It has `require` and the usual globals. Without the file nothing is asked and nothing is written.
+---
+--- `ask` may not wait and is ended after 2 s. After such an end, an error or a wrong return value, the setting
+--- `hookFail` decides: "allow" (default) or "refuse". Three runs over 500 ms switch the hook off until the file
+--- changes. `used` may wait, so that it can call a peripheral: one record at a time, at most 10 s. A record stays
+--- until `used` returns without an error, so it may come again: remember `id`. At most 256 records wait; the oldest
+--- are dropped.
+---
+--- The hook decides only about what passes the exchange. It cannot stop phones which call each other directly by
+--- address, calls to another domain made by a phone whose exchange does not answer at all, or a changed client which
+--- ignores `maxSeconds`.
+
+--- What the file returns. A full example: callers may ring for a minute unless they are barred, and every
+--- record is counted once.
+--- ```lua
+--- local barred, seen = { ["205"] = true }, {}
+--- local hook = {
+---   ask = function(q) -- may this happen?
+---     if barred[q.from] then return false, "barred" end
+---     if q.kind == "call" then return { allow = true, maxSeconds = 60 } end
+---   end,
+---   used = function(u) -- what did happen
+---     if not seen[u.id] then seen[u.id] = u.kind end
+---   end }
+--- print(textutils.serialise(hook.ask({ kind = "call", from = "201", to = "300" })))
+--- print(hook.ask({ kind = "text", from = "205", to = "300" }))
+--- return hook
+--- ```
+--- No example: its values are functions.
+---@class trunkline.hook.File
+---@field ask? fun(q: trunkline.hook.Question): boolean|trunkline.hook.Answer?, string?  Missing: everything is allowed. Return nothing or true to allow, `false, "reason"` to refuse, or an Answer.
+---@field used? fun(u: trunkline.hook.Used)  Missing: nothing is told.
+
+--- What `ask` is told.
+--- Example: { kind = "call", from = "201", claimed = "201@acme.craft", to = "300", ["local"] = true, address = "10.0.0.7" }
+---@class trunkline.hook.Question
+---@field kind "call"|"text"|"fax"
+---@field from? string  The number of this exchange which the sender logged in as. Missing for a stranger.
+---@field claimed? string  Who the sender says they are (not proved). Missing for some faxes and relayed texts.
+---@field to string  A number of this exchange, or `number@domain`.
+---@field local boolean  Whether `to` is on this exchange.
+---@field address string  Where the request came from.
+
+--- A full answer of `ask`.
+--- Example: { allow = false, reason = "closed at night" }
+---@class trunkline.hook.Answer
+---@field allow? boolean  Default true.
+---@field reason? string  Shown to the caller, cut to 60 plain characters. Default "refused".
+---@field maxSeconds? number  Longest call, 1 to 86400. Default: no limit.
+
+--- What `used` is told. `call`: a call which ended (only with call records, and from the moment there is a hook).
+--- `text`: a text the exchange took on. `number`: a number given out or released. `online`: a number logged in from
+--- another address.
+--- Example: { id = "3f2a", kind = "call", from = "201", to = "300", seconds = 42 }
+---@class trunkline.hook.Used
+---@field id string  The same when the record is told again.
+---@field kind "call"|"text"|"number"|"online"
+---@field from? string  Caller or sender on this exchange. Missing for `number` and `online`, and for a stranger.
+---@field to? string  Missing for `number` and `online`.
+---@field seconds? number  Talk and hold time of a `call`. Missing otherwise.
+---@field number? string  For `number` and `online`. Missing otherwise.
+---@field state? "assigned"|"released"  For `number`. Missing otherwise.
+---@field address? string  For `online`. Missing otherwise.

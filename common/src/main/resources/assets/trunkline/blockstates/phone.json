@@ -1,0 +1,1044 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "wall": "false"
+      },
+      "apply": {
+        "model": "trunkline:block/phone"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "wall": "false",
+        "call": "idle|ringing"
+      },
+      "apply": {
+        "model": "trunkline:block/phone_handset_on"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "wall": "false",
+        "call": "active"
+      },
+      "apply": {
+        "model": "trunkline:block/phone_handset_off"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "wall": "false",
+        "call": "ringing"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_ringing"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "wall": "false",
+        "call": "idle",
+        "lights": "idle|busy"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_screen"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "wall": "false",
+        "call": "active",
+        "lights": "idle|busy"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_active"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "wall": "false",
+        "notice": "true"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_notice"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "wall": "false",
+        "lights": "off"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_off"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "wall": "false",
+        "lights": "setup"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_setup"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "wall": "false",
+        "lights": "idle"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_idle"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "wall": "false",
+        "lights": "busy"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_busy"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "wall": "false",
+        "lights": "fault"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_fault"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "wall": "true"
+      },
+      "apply": {
+        "model": "trunkline:block/phone_wall"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "wall": "true",
+        "call": "idle|ringing"
+      },
+      "apply": {
+        "model": "trunkline:block/phone_wall_handset_on"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "wall": "true",
+        "call": "active"
+      },
+      "apply": {
+        "model": "trunkline:block/phone_wall_handset_off"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "wall": "true",
+        "call": "ringing"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_wall_ringing"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "wall": "true",
+        "call": "idle",
+        "lights": "idle|busy"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_wall_screen"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "wall": "true",
+        "call": "active",
+        "lights": "idle|busy"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_wall_active"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "wall": "true",
+        "notice": "true"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_wall_notice"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "wall": "true",
+        "lights": "off"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_wall_off"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "wall": "true",
+        "lights": "setup"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_wall_setup"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "wall": "true",
+        "lights": "idle"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_wall_idle"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "wall": "true",
+        "lights": "busy"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_wall_busy"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "wall": "true",
+        "lights": "fault"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_wall_fault"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "wall": "false"
+      },
+      "apply": {
+        "model": "trunkline:block/phone",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "wall": "false",
+        "call": "idle|ringing"
+      },
+      "apply": {
+        "model": "trunkline:block/phone_handset_on",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "wall": "false",
+        "call": "active"
+      },
+      "apply": {
+        "model": "trunkline:block/phone_handset_off",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "wall": "false",
+        "call": "ringing"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_ringing",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "wall": "false",
+        "call": "idle",
+        "lights": "idle|busy"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_screen",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "wall": "false",
+        "call": "active",
+        "lights": "idle|busy"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_active",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "wall": "false",
+        "notice": "true"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_notice",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "wall": "false",
+        "lights": "off"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_off",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "wall": "false",
+        "lights": "setup"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_setup",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "wall": "false",
+        "lights": "idle"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_idle",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "wall": "false",
+        "lights": "busy"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_busy",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "wall": "false",
+        "lights": "fault"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_fault",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "wall": "true"
+      },
+      "apply": {
+        "model": "trunkline:block/phone_wall",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "wall": "true",
+        "call": "idle|ringing"
+      },
+      "apply": {
+        "model": "trunkline:block/phone_wall_handset_on",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "wall": "true",
+        "call": "active"
+      },
+      "apply": {
+        "model": "trunkline:block/phone_wall_handset_off",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "wall": "true",
+        "call": "ringing"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_wall_ringing",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "wall": "true",
+        "call": "idle",
+        "lights": "idle|busy"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_wall_screen",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "wall": "true",
+        "call": "active",
+        "lights": "idle|busy"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_wall_active",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "wall": "true",
+        "notice": "true"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_wall_notice",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "wall": "true",
+        "lights": "off"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_wall_off",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "wall": "true",
+        "lights": "setup"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_wall_setup",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "wall": "true",
+        "lights": "idle"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_wall_idle",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "wall": "true",
+        "lights": "busy"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_wall_busy",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "wall": "true",
+        "lights": "fault"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_wall_fault",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "wall": "false"
+      },
+      "apply": {
+        "model": "trunkline:block/phone",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "wall": "false",
+        "call": "idle|ringing"
+      },
+      "apply": {
+        "model": "trunkline:block/phone_handset_on",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "wall": "false",
+        "call": "active"
+      },
+      "apply": {
+        "model": "trunkline:block/phone_handset_off",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "wall": "false",
+        "call": "ringing"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_ringing",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "wall": "false",
+        "call": "idle",
+        "lights": "idle|busy"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_screen",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "wall": "false",
+        "call": "active",
+        "lights": "idle|busy"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_active",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "wall": "false",
+        "notice": "true"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_notice",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "wall": "false",
+        "lights": "off"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_off",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "wall": "false",
+        "lights": "setup"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_setup",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "wall": "false",
+        "lights": "idle"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_idle",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "wall": "false",
+        "lights": "busy"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_busy",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "wall": "false",
+        "lights": "fault"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_fault",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "wall": "true"
+      },
+      "apply": {
+        "model": "trunkline:block/phone_wall",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "wall": "true",
+        "call": "idle|ringing"
+      },
+      "apply": {
+        "model": "trunkline:block/phone_wall_handset_on",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "wall": "true",
+        "call": "active"
+      },
+      "apply": {
+        "model": "trunkline:block/phone_wall_handset_off",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "wall": "true",
+        "call": "ringing"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_wall_ringing",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "wall": "true",
+        "call": "idle",
+        "lights": "idle|busy"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_wall_screen",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "wall": "true",
+        "call": "active",
+        "lights": "idle|busy"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_wall_active",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "wall": "true",
+        "notice": "true"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_wall_notice",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "wall": "true",
+        "lights": "off"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_wall_off",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "wall": "true",
+        "lights": "setup"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_wall_setup",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "wall": "true",
+        "lights": "idle"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_wall_idle",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "wall": "true",
+        "lights": "busy"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_wall_busy",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "wall": "true",
+        "lights": "fault"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_wall_fault",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "wall": "false"
+      },
+      "apply": {
+        "model": "trunkline:block/phone",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "wall": "false",
+        "call": "idle|ringing"
+      },
+      "apply": {
+        "model": "trunkline:block/phone_handset_on",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "wall": "false",
+        "call": "active"
+      },
+      "apply": {
+        "model": "trunkline:block/phone_handset_off",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "wall": "false",
+        "call": "ringing"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_ringing",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "wall": "false",
+        "call": "idle",
+        "lights": "idle|busy"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_screen",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "wall": "false",
+        "call": "active",
+        "lights": "idle|busy"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_active",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "wall": "false",
+        "notice": "true"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_notice",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "wall": "false",
+        "lights": "off"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_off",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "wall": "false",
+        "lights": "setup"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_setup",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "wall": "false",
+        "lights": "idle"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_idle",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "wall": "false",
+        "lights": "busy"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_busy",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "wall": "false",
+        "lights": "fault"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_fault",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "wall": "true"
+      },
+      "apply": {
+        "model": "trunkline:block/phone_wall",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "wall": "true",
+        "call": "idle|ringing"
+      },
+      "apply": {
+        "model": "trunkline:block/phone_wall_handset_on",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "wall": "true",
+        "call": "active"
+      },
+      "apply": {
+        "model": "trunkline:block/phone_wall_handset_off",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "wall": "true",
+        "call": "ringing"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_wall_ringing",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "wall": "true",
+        "call": "idle",
+        "lights": "idle|busy"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_wall_screen",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "wall": "true",
+        "call": "active",
+        "lights": "idle|busy"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_wall_active",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "wall": "true",
+        "notice": "true"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_wall_notice",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "wall": "true",
+        "lights": "off"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_wall_off",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "wall": "true",
+        "lights": "setup"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_wall_setup",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "wall": "true",
+        "lights": "idle"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_wall_idle",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "wall": "true",
+        "lights": "busy"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_wall_busy",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "wall": "true",
+        "lights": "fault"
+      },
+      "apply": {
+        "model": "trunkline:block/lights/phone_wall_fault",
+        "y": 270
+      }
+    }
+  ]
+}

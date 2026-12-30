@@ -1,0 +1,5 @@
+require("trunkline.hooks")
+
+Tell your other computers that something happened, over the web, signed and repeated until taken.
+
+hooks.key, subscribe, emit, receiver

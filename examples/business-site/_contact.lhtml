@@ -1,0 +1,3 @@
+<?lua layout("_layout.lhtml") ?>
+<h2>Write to us</h2>
+<?raw c:formHtml(form) ?>

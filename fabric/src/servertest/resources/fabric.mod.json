@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "trunkline_servertest",
+  "version": "${version}",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.trunkline.fabric.servertest.ServerTestFabric"
+    ]
+  },
+  "depends": {
+    "trunkline": "*"
+  }
+}

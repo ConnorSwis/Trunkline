@@ -1,0 +1,6 @@
+<?lua layout("_layout.lhtml") ?>
+<?lua if #topics == 0 then ?><p>No topics yet. Start one.</p><?lua end ?>
+<?lua for _, topic in ipairs(topics) do ?>
+<p><a href="/t/<?= topic.id ?>"><?= topic.title ?></a> by <?= topic.by ?></p>
+<?lua end ?>
+<?raw pages.links ?>

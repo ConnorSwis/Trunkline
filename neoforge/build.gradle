@@ -1,0 +1,152 @@
+// The NeoForge build: the shared sources of common/ plus metadata, entry points and bindings in src/.
+// NeoForge runs on Mojang names, so the plain jar is the production jar: nothing is remapped.
+plugins {
+    id 'net.neoforged.moddev'
+}
+
+sourceSets {
+    client {
+        compileClasspath += main.output
+        runtimeClasspath += main.output
+    }
+    example {
+        compileClasspath += main.output
+        runtimeClasspath += main.output
+    }
+    gametest {
+        compileClasspath += main.output + client.output + example.output
+        runtimeClasspath += main.output + example.output
+    }
+    servertest {
+        compileClasspath += main.output
+        runtimeClasspath += main.output
+    }
+    clientshots {
+        compileClasspath += main.output + client.output
+        runtimeClasspath += main.output + client.output
+    }
+}
+
+['client', 'example', 'gametest', 'servertest', 'clientshots'].each { name ->
+    ['Implementation', 'CompileOnly', 'RuntimeOnly'].each { kind ->
+        configurations["${name}${kind}"].extendsFrom configurations[kind.uncapitalize()]
+    }
+}
+configurations.clientshotsImplementation.extendsFrom configurations.clientImplementation
+configurations.clientshotsRuntimeOnly.extendsFrom configurations.clientRuntimeOnly
+
+apply from: rootProject.file('gradle/loader.gradle')
+apply from: rootProject.file('gradle/verify.gradle')
+
+neoForge {
+    version = neoforge_version
+    parchment {
+        minecraftVersion = parchment_mc
+        mappingsVersion = parchment_version
+    }
+    ['client', 'example', 'gametest', 'servertest', 'clientshots'].each {
+        addModdingDependenciesTo sourceSets[it]
+    }
+
+    // A mod is one Java module here, so core and luabridge belong to the mod itself.
+    def shared = [sourceSets.main, sourceSets.client, project(':core').sourceSets.main,
+            project(':luabridge').sourceSets.main]
+    mods {
+        trunkline { shared.each { sourceSet it } }
+        // The GameTests share packages with the mod, so in their run they are part of it. Never in the jar.
+        trunklineWithTests { shared.each { sourceSet it }; sourceSet sourceSets.gametest }
+        trunklineExample { sourceSet sourceSets.example }
+        trunklineShots { sourceSet sourceSets.clientshots }
+    }
+
+    // Every run names its mods: the two "trunkline" groups must never be loaded together.
+    runs {
+        client {
+            client()
+            sourceSet = sourceSets.client
+            gameDirectory = file('run/client')
+            loadedMods = [mods.trunkline]
+        }
+        server {
+            server()
+            gameDirectory = file('run/server')
+            loadedMods = [mods.trunkline]
+            programArgument '--nogui'
+        }
+        gametest {
+            type = 'gameTestServer'
+            sourceSet = sourceSets.gametest
+            gameDirectory = file('run/gametest')
+            loadedMods = [mods.trunklineWithTests, mods.trunklineExample]
+            jvmArgument '-Xmx2G'
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'trunkline,trunkline_test'
+            // Read by the NeoForge gametest entry, which writes the JUnit report there.
+            systemProperty 'trunkline.gametest.report',
+                    layout.buildDirectory.file('test-results/gametest/junit.xml').get().asFile.absolutePath
+            // Read by ManifestGameTests; `compareManifests` compares the two loaders' folders.
+            systemProperty 'trunkline.manifest.dir', layout.buildDirectory.dir('manifest').get().asFile.absolutePath
+        }
+        // Opens a game window. Same switches as in fabric/; screenshots go to reports/neoforge/client.
+        clientShots {
+            client()
+            sourceSet = sourceSets.clientshots
+            gameDirectory = file('run/clientshots')
+            loadedMods = [mods.trunkline, mods.trunklineShots]
+            jvmArgument '-Xmx2G'
+            // The -P switches are read in gradle/loader.gradle.
+            clientShotProperties('reports/neoforge/client').each { name, value -> systemProperty name, value }
+        }
+    }
+}
+
+dependencies {
+    // "forge" is the name of CC: Tweaked's NeoForge artifacts. Never put an API jar on the runtime
+    // classpath beside the mod: the same packages would be there twice.
+    compileOnly "cc.tweaked:cc-tweaked-${minecraft_version}-forge-api:${cc_version}"
+    runtimeOnly "cc.tweaked:cc-tweaked-${minecraft_version}-forge:${cc_version}"
+
+    // Also compile-only in main: owo adds interfaces to vanilla classes, which javac must find. The build checks
+    // keep main from naming it.
+    compileOnly "io.wispforest:owo-lib-neoforge:${owo_neoforge_version}"
+    clientImplementation "io.wispforest:owo-lib-neoforge:${owo_neoforge_version}"
+    interfaceInjectionData "io.wispforest:owo-lib-neoforge:${owo_neoforge_version}"
+    // On NeoForge a server without owo refuses clients which have it, so the development server has it.
+    runtimeOnly "io.wispforest:owo-lib-neoforge:${owo_neoforge_version}"
+
+    // -PwithoutVoicechat proves the mod runs without the optional voice mod.
+    if (!project.hasProperty('withoutVoicechat')) {
+        runtimeOnly "maven.modrinth:simple-voice-chat:${voicechat_neoforge_mod_version}"
+    }
+}
+
+// The file players get: the client classes and the plain Java modules inside it.
+tasks.named('jar', Jar) {
+    archiveFileName = "trunkline-neoforge-${minecraft_version}-${project.version}.jar"
+    from sourceSets.client.output
+}
+
+tasks.register('serverTestJar', Jar) {
+    description = 'The helper mod of scripts/server-test.'
+    from sourceSets.servertest.output
+    destinationDirectory = layout.buildDirectory.dir('servertest')
+    archiveFileName = 'trunkline-servertest.jar'
+}
+
+// For scripts/client-test, as in fabric/.
+tasks.register('clientDriveLaunch') {
+    group = 'verification'
+    description = 'Writes the classpath and arguments of the harness client to build/client-drive/launch.json.'
+    def run = tasks.named('runClientShots')
+    def target = layout.buildDirectory.file('client-drive/launch.json')
+    dependsOn 'clientshotsClasses', 'prepareClientShotsRun'
+    doLast {
+        def task = run.get()
+        def file = target.get().asFile
+        file.parentFile.mkdirs()
+        file.text = groovy.json.JsonOutput.toJson([
+                classpath: (task.classpathProvider.files + task.classpath.files).collect { it.absolutePath },
+                main: task.mainClass.get(),
+                jvmArgs: task.allJvmArgs,
+                args: task.args ?: []])
+    }
+}

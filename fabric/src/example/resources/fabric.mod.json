@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "trunkline_example",
+  "version": "${version}",
+  "name": "Trunkline API example",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.trunkline.fabric.example.ExampleFabric"
+    ]
+  },
+  "depends": {
+    "trunkline": "*"
+  }
+}

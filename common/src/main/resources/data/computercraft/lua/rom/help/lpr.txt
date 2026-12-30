@@ -1,0 +1,16 @@
+lpr prints a file on a print server (examples/print has one).
+
+  lpr status 10.0.1.5
+  lpr 10.0.1.5 notes.txt
+  lpr print.craft notes.txt --copies 2
+  lpr quote <printer> notes.txt
+  lpr job <printer> <id>
+  lpr cancel <printer> <id>
+
+Pages are 25 characters wide and 21 lines long; long lines are wrapped. At most 16 pages and 4 copies.
+
+With an account add --account alice. For a printer which charges, link your phone first: lpr link <printer> --account alice
+
+With --hold the job waits until you say 'lpr release <printer> <id>'. With --ref <word>, sending the same thing twice prints it once.
+
+Without an account, where guests are welcome: 'lpr guest <printer>', link your phone with the code, then add --guest <pass>.

@@ -1,0 +1,56 @@
+{
+ "textures": {
+  "particle": "trunkline:block/lights/network_switch_secured",
+  "lamp": "trunkline:block/lights/network_switch_secured"
+ },
+ "elements": [
+  {
+   "from": [
+    8,
+    5,
+    0.95
+   ],
+   "to": [
+    9,
+    6,
+    0.95
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      1,
+      1
+     ],
+     "texture": "#lamp"
+    }
+   }
+  },
+  {
+   "from": [
+    7,
+    4,
+    0.95
+   ],
+   "to": [
+    9,
+    5,
+    0.95
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "uv": [
+      1,
+      0,
+      3,
+      1
+     ],
+     "texture": "#lamp"
+    }
+   }
+  }
+ ]
+}

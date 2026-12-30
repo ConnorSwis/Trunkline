@@ -1,0 +1,32 @@
+{
+ "textures": {
+  "particle": "trunkline:block/lights/access_point_mount_fault",
+  "lamp": "trunkline:block/lights/access_point_mount_fault"
+ },
+ "elements": [
+  {
+   "from": [
+    5,
+    3.05,
+    3
+   ],
+   "to": [
+    7,
+    3.05,
+    4
+   ],
+   "shade": false,
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      0,
+      2,
+      1
+     ],
+     "texture": "#lamp"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+# File names of the wiki do not change with their content, so browsers ask again each time (Cloudflare's default).
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

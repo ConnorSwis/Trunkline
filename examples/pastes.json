@@ -1,0 +1,56 @@
+{
+  "pastes": {
+    "business": {
+      "code": "K1aD7BX1",
+      "sha256": "1ec45284d99177d72109f477fe3b8bb9efbd4c2ea7177693a4df9c70a7c50252"
+    },
+    "chat": {
+      "code": "2Myz1JCM",
+      "sha256": "05f389f771baf3965d985585e64f66b718794786795fc94bd813ae52114a8ca2"
+    },
+    "desk": {
+      "code": "PV8kvrBQ",
+      "sha256": "1668e3a7a7437d196a4a68599111d1dfda6ff66d5325df12068aac2da88920ff"
+    },
+    "exchange": {
+      "code": "nBJCMvRJ",
+      "sha256": "61e84be0f2ef310f66b0448e746e72eb69c697be8ca1884987f116d829d6a133"
+    },
+    "hosting": {
+      "code": "ufGqzGkj",
+      "sha256": "dab252d8a0e4a8e87cf8b831e024023a0ac39bcb48491a19db39c198bbb13b39"
+    },
+    "index": {
+      "code": "9J8g5YaS",
+      "sha256": "1a6890f62655b15d52ac7686f23eb9e9126f659775013ae2c83337d74562117f"
+    },
+    "mail": {
+      "code": "ds8eFRtP",
+      "sha256": "3cc8953a0e9f527e2196af57f9866c3acf2bf9d4833cb0995ea357268e4e8e35"
+    },
+    "members": {
+      "code": "NTZtN5W7",
+      "sha256": "0b1c692c0fead845b9fd21639fa4a87f5195dd134b883cf5536c82071edeb14c"
+    },
+    "netadmin": {
+      "code": "Sa9Sy5Yj",
+      "sha256": "a9a0afadbfbab545d2ff9c7d0f2c04ed2523d09e182f89bf97446401d8ac9930"
+    },
+    "print": {
+      "code": "6D02iTyY",
+      "sha256": "b41eddd280d128b4ed93641832b091c002cf505e4217c771f53774476663e1b8"
+    },
+    "provider": {
+      "code": "z9zPjK3P",
+      "sha256": "f8f622f882c56bb8348223c8cedc6fcc3510d417992408d51decb2e9d41c5cc9"
+    },
+    "search": {
+      "code": "MXGYrEGw",
+      "sha256": "eb465ce551d0c558d7bb78bcd5c3e0d2dedb78067c7149e4de8709a768dcf716"
+    },
+    "small": {
+      "code": "shZUszww",
+      "sha256": "0bfc142c5b48f17668e9975039559ae62992308a10b9817a69afd698068fb834"
+    }
+  }
+}

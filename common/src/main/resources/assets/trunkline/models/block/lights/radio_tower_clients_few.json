@@ -1,0 +1,33 @@
+{
+ "textures": {
+  "particle": "trunkline:block/lights/radio_tower_clients_few",
+  "lamp": "trunkline:block/lights/radio_tower_clients_few"
+ },
+ "elements": [
+  {
+   "from": [
+    12,
+    3,
+    -0.05
+   ],
+   "to": [
+    14,
+    4,
+    -0.05
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      2,
+      1
+     ],
+     "texture": "#lamp",
+     "cullface": "north"
+    }
+   }
+  }
+ ]
+}

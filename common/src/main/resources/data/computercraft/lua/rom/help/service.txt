@@ -1,0 +1,14 @@
+service keeps programs running and starts them again after a reboot.
+
+  service enable webd
+  service enable eventd     (passes events on)
+  service enable greeter /greeter.lua 7000
+  service status
+  service logs webd
+  service restart webd
+  service stop webd      (until start or reboot)
+  service disable webd
+
+A program which stops is started again after 1, 2, 4 ... up to 60 seconds.
+
+On an advanced computer services run in their own tab, started before your startup files. On a basic computer the file /startup/zz_trunkline_service.lua starts them and gives you a prompt. Your own startup files are never changed.

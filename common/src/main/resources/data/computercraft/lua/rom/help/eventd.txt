@@ -1,0 +1,15 @@
+eventd passes on what happens on this computer: it delivers the events journaled in /srv/events to your other computers, and makes events of what its routers, wireless devices and fax machines report.
+
+  eventd add https://home.craft/events payment.* fax.*
+  eventd list
+  eventd remove https://home.craft/events
+  eventd                  run it (or 'service enable eventd')
+
+'add' asks for the key which the other computer also has: 16 characters or more. The other side receives with e:handler(key), see the handbook page on events.
+
+A router, access point or tower tells only computers which have unlocked it. Give eventd the password once:
+  eventd unlock back
+It is kept in /etc/eventd.cfg, where anybody who can use this computer can read it. 'eventd forget back' removes it.
+A fax machine tells computers which its owner gave the right on its screen.
+
+webd, a print server and a phone company deliver their own events when they run alone. While eventd runs on the same computer they leave that to eventd, so nothing is sent by two programs at once.

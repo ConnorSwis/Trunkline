@@ -1,0 +1,9 @@
+// Used by scripts/server-test/run.py: downloads the NeoForge project's runtime mods (CC: Tweaked, owo-lib,
+// Simple Voice Chat) into the Gradle cache, which a build without a run does not do.
+gradle.projectsEvaluated {
+    def neoforge = gradle.rootProject.project(':neoforge')
+    neoforge.tasks.register('resolveRuntimeMods') {
+        def runtime = neoforge.configurations.runtimeClasspath
+        doLast { runtime.files }
+    }
+}

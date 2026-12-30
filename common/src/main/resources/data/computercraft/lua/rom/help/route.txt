@@ -1,0 +1,9 @@
+route shows and changes where this computer sends things.
+
+  route
+  route add <net>/<len> <gateway> [metric]
+  route del <net>/<len>
+
+<net>/<len>  the addresses the route is for; <len> (the prefix) says how many: 24 is 256.
+gateway      the router to send them to.
+metric       of two routes to the same place, the lower number is used.

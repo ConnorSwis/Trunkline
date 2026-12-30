@@ -1,0 +1,12 @@
+// The website: static files only, built by scripts/site.py. Deploy with scripts/deploy_sites.sh site.
+// The custom domain is not written here: the script passes it from site_url in gradle.properties.
+{
+  "name": "trunkline-site",
+  "compatibility_date": "2026-12-01",
+  "preview_urls": false,
+  "assets": {
+    "directory": "../../build/site",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

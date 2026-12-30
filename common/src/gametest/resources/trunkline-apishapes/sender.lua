@@ -1,0 +1,12 @@
+-- Beside the fax machine F2, which sends to F1.
+run(function()
+  local fax = device("trunkline_fax")
+  ok(fax.unlock("pw"))
+  ok(fax.set({ registration = { number = "301" } }))
+  local v = stage("send")
+  local id = ok(fax.send({ to = "ip:" .. v.to, title = "Harvest", text = "64 wheat ready", ref = "shape-1" }))
+  await("the answer", function() return ok(fax.sendStatus(id)).state ~= "sending" end)
+  ok(fax.sendStatus("shape-1"))
+  ok(fax.sent())
+  stage("end")
+end)

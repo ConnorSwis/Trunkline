@@ -1,0 +1,2 @@
+<?lua layout("_layout.lhtml") ?>
+<p>A few words about the writer.</p>

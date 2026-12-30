@@ -1,0 +1,5 @@
+require("trunkline.content")
+
+The files of a site: drafts, numbered releases and limited access to edit them.
+
+content.open(dir), then put, delete, publish

@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "#c:tools/wrench", "required": false },
+    { "id": "#c:wrenches", "required": false },
+    { "id": "#c:tools/wrenches", "required": false },
+    { "id": "immersiveengineering:hammer", "required": false },
+    { "id": "techreborn:wrench", "required": false }
+  ]
+}

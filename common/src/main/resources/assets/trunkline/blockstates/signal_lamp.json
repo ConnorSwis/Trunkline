@@ -1,0 +1,308 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "face": "down"
+   },
+   "apply": {
+    "model": "trunkline:block/signal_lamp"
+   }
+  },
+  {
+   "when": {
+    "face": "down",
+    "pattern": "steady"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/signal_lamp_steady"
+   }
+  },
+  {
+   "when": {
+    "face": "down",
+    "pattern": "blink"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/signal_lamp_blink"
+   }
+  },
+  {
+   "when": {
+    "face": "down",
+    "pattern": "pulse"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/signal_lamp_pulse"
+   }
+  },
+  {
+   "when": {
+    "face": "down",
+    "pattern": "alarm"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/signal_lamp_alarm"
+   }
+  },
+  {
+   "when": {
+    "face": "up"
+   },
+   "apply": {
+    "model": "trunkline:block/signal_lamp",
+    "x": 180
+   }
+  },
+  {
+   "when": {
+    "face": "up",
+    "pattern": "steady"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/signal_lamp_steady",
+    "x": 180
+   }
+  },
+  {
+   "when": {
+    "face": "up",
+    "pattern": "blink"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/signal_lamp_blink",
+    "x": 180
+   }
+  },
+  {
+   "when": {
+    "face": "up",
+    "pattern": "pulse"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/signal_lamp_pulse",
+    "x": 180
+   }
+  },
+  {
+   "when": {
+    "face": "up",
+    "pattern": "alarm"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/signal_lamp_alarm",
+    "x": 180
+   }
+  },
+  {
+   "when": {
+    "face": "south"
+   },
+   "apply": {
+    "model": "trunkline:block/signal_lamp",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "face": "south",
+    "pattern": "steady"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/signal_lamp_steady",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "face": "south",
+    "pattern": "blink"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/signal_lamp_blink",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "face": "south",
+    "pattern": "pulse"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/signal_lamp_pulse",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "face": "south",
+    "pattern": "alarm"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/signal_lamp_alarm",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "face": "west"
+   },
+   "apply": {
+    "model": "trunkline:block/signal_lamp",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "face": "west",
+    "pattern": "steady"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/signal_lamp_steady",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "face": "west",
+    "pattern": "blink"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/signal_lamp_blink",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "face": "west",
+    "pattern": "pulse"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/signal_lamp_pulse",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "face": "west",
+    "pattern": "alarm"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/signal_lamp_alarm",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "face": "north"
+   },
+   "apply": {
+    "model": "trunkline:block/signal_lamp",
+    "x": 90,
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "face": "north",
+    "pattern": "steady"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/signal_lamp_steady",
+    "x": 90,
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "face": "north",
+    "pattern": "blink"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/signal_lamp_blink",
+    "x": 90,
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "face": "north",
+    "pattern": "pulse"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/signal_lamp_pulse",
+    "x": 90,
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "face": "north",
+    "pattern": "alarm"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/signal_lamp_alarm",
+    "x": 90,
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "face": "east"
+   },
+   "apply": {
+    "model": "trunkline:block/signal_lamp",
+    "x": 90,
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "face": "east",
+    "pattern": "steady"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/signal_lamp_steady",
+    "x": 90,
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "face": "east",
+    "pattern": "blink"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/signal_lamp_blink",
+    "x": 90,
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "face": "east",
+    "pattern": "pulse"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/signal_lamp_pulse",
+    "x": 90,
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "face": "east",
+    "pattern": "alarm"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/signal_lamp_alarm",
+    "x": 90,
+    "y": 270
+   }
+  }
+ ]
+}

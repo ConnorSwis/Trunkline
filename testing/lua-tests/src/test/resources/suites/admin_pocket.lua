@@ -1,0 +1,16 @@
+local http = require("trunkline.http")
+
+test("netsetup on a greyscale pocket screen registered the name, and the web server runs after a reboot", function()
+  local response = truthy(http.get("http://pocket.craft/"))
+  contains(response.body, "It works")
+end)
+
+test("the browser works on a greyscale pocket screen", function()
+  drive({ "browser", "pocket.craft" }, function(screen)
+    screen.waitFor("Edit /www/index.html")
+    screen.char("g")
+    screen.waitFor("enter: go")
+    screen.key("tab")
+    screen.char("q")
+  end, { 26, 20 })
+end)

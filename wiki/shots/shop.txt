@@ -1,0 +1,90 @@
+# The Acme Farm page of town/site, on a computer and on a phone.
+wiki place 0 0 0 trunkline:router
+wiki place -1 0 0 trunkline:copper_cable
+wiki place -2 0 0 trunkline:network_interface
+wiki cmd setblock ~-3 ~ ~0 computercraft:computer_advanced[facing=south]{ComputerId:110}
+wiki place 1 0 0 trunkline:copper_cable
+wiki place 2 0 0 trunkline:network_interface
+wiki cmd setblock ~3 ~ ~0 computercraft:computer_advanced[facing=south]{ComputerId:111}
+wiki place 0 0 1 trunkline:registry_node
+wiki place 0 0 -1 trunkline:copper_cable
+wiki place 0 0 -2 trunkline:access_point
+wait 100
+wiki camera -2.5 0 2.2 -2.5 0.5 1.0
+wait 20
+wiki use -3 0 0 south
+wait 80
+type netsetup
+press enter
+wait 40
+press enter
+wait 30
+type acme.craft
+press enter
+wait 100
+press enter
+wait 100
+type webd init
+press enter
+wait 40
+type service enable webd
+press enter
+wait 40
+type reboot
+press enter
+wait 100
+press escape
+wait 10
+put 110 town/site/index.html /www/index.html
+put 110 town/site/farm-small.nfp /www/farm-small.nfp
+wiki camera -2.5 0 2.2 -2.5 0.5 1.0
+wait 20
+wiki use -3 0 0 south
+wait 80
+type cert acme.craft
+press enter
+wait 100
+type lua
+press enter
+wait 20
+type h=fs.open("/etc/webd.cfg","w") h.write('{port=80,default={root="/www"},sites={["acme.craft"]={root="/www",secure=true}}}') h.close()
+press enter
+wait 20
+type exit()
+press enter
+wait 10
+type service restart webd
+press enter
+wait 80
+press escape
+wait 10
+wiki camera 3.5 0 2.2 3.5 0.5 1.0
+wait 20
+wiki use 3 0 0 south
+wait 80
+type browser https://acme.craft
+press enter
+wait 200
+wiki shot screen browser-https
+type q
+wait 20
+press escape
+wait 10
+wiki cmd item replace entity @p weapon.mainhand with trunkline:cellphone
+wiki camera 0.5 0 -0.5 0.5 1.5 -6
+wait 20
+wiki useitem
+wait 200
+click 461 432
+wait 40
+click 498 146
+wait 60
+click 426 93
+wait 10
+type https://acme.craft
+press enter
+wait 160
+move 100 100
+wait 5
+wiki shot screen phone-web-https 298 26 258 427
+press escape

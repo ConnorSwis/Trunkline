@@ -1,0 +1,8 @@
+<?lua layout("_layout.lhtml") ?>
+<!-- Lua in this file runs on the server. Values written into the page are safely escaped. -->
+<p>Welcome. This is in-game day <?= os.day() ?>.</p>
+<ul>
+<?lua for _, thing in ipairs({ "Edit index.lhtml", "Save", "Reload the page" }) do ?>
+<li><?= thing ?></li>
+<?lua end ?>
+</ul>

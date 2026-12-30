@@ -1,0 +1,3 @@
+<?lua layout("_layout.lhtml") ?>
+<h2>Add goods</h2>
+<?raw c:formHtml(form) ?>

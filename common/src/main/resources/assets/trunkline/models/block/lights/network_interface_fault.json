@@ -1,0 +1,104 @@
+{
+ "textures": {
+  "particle": "trunkline:block/lights/network_interface_fault",
+  "lamp": "trunkline:block/lights/network_interface_fault"
+ },
+ "elements": [
+  {
+   "from": [
+    12,
+    2,
+    0.95
+   ],
+   "to": [
+    14,
+    3,
+    0.95
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      2,
+      1
+     ],
+     "texture": "#lamp"
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    15.05,
+    2
+   ],
+   "to": [
+    4,
+    15.05,
+    4
+   ],
+   "shade": false,
+   "faces": {
+    "up": {
+     "uv": [
+      2,
+      0,
+      4,
+      2
+     ],
+     "texture": "#lamp"
+    }
+   }
+  },
+  {
+   "from": [
+    12,
+    2,
+    0.95
+   ],
+   "to": [
+    14,
+    3,
+    0.95
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "uv": [
+      4,
+      0,
+      6,
+      1
+     ],
+     "texture": "#lamp"
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    15.05,
+    2
+   ],
+   "to": [
+    4,
+    15.05,
+    4
+   ],
+   "shade": false,
+   "faces": {
+    "up": {
+     "uv": [
+      6,
+      0,
+      8,
+      2
+     ],
+     "texture": "#lamp"
+    }
+   }
+  }
+ ]
+}

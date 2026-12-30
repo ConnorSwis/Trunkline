@@ -1,0 +1,11 @@
+name: Idea
+description: Something which would be useful
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What do you want to be able to do?
+      description: Say what you want to build. The mod supplies tools rather than ready-made businesses.
+    validations:
+      required: true

@@ -1,0 +1,34 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "trunkline:block/lights/pickup_locker_used",
+  "lamp": "trunkline:block/lights/pickup_locker_used"
+ },
+ "elements": [
+  {
+   "from": [
+    7,
+    14,
+    -0.06
+   ],
+   "to": [
+    9,
+    15,
+    -0.06
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "texture": "#lamp",
+     "uv": [
+      0,
+      0,
+      2,
+      1
+     ],
+     "cullface": "north"
+    }
+   }
+  }
+ ]
+}

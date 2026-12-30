@@ -1,0 +1,128 @@
+{
+ "textures": {
+  "particle": "trunkline:block/lights/tower_mast_aviation",
+  "lamp": "trunkline:block/lights/tower_mast_aviation"
+ },
+ "elements": [
+  {
+   "from": [
+    7,
+    18,
+    6.95
+   ],
+   "to": [
+    9,
+    20,
+    6.95
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      2,
+      2
+     ],
+     "texture": "#lamp"
+    }
+   }
+  },
+  {
+   "from": [
+    7,
+    18,
+    9.05
+   ],
+   "to": [
+    9,
+    20,
+    9.05
+   ],
+   "shade": false,
+   "faces": {
+    "south": {
+     "uv": [
+      2,
+      0,
+      4,
+      2
+     ],
+     "texture": "#lamp"
+    }
+   }
+  },
+  {
+   "from": [
+    6.95,
+    18,
+    7
+   ],
+   "to": [
+    6.95,
+    20,
+    9
+   ],
+   "shade": false,
+   "faces": {
+    "west": {
+     "uv": [
+      4,
+      0,
+      6,
+      2
+     ],
+     "texture": "#lamp"
+    }
+   }
+  },
+  {
+   "from": [
+    9.05,
+    18,
+    7
+   ],
+   "to": [
+    9.05,
+    20,
+    9
+   ],
+   "shade": false,
+   "faces": {
+    "east": {
+     "uv": [
+      6,
+      0,
+      8,
+      2
+     ],
+     "texture": "#lamp"
+    }
+   }
+  },
+  {
+   "from": [
+    7,
+    20.05,
+    7
+   ],
+   "to": [
+    9,
+    20.05,
+    9
+   ],
+   "shade": false,
+   "faces": {
+    "up": {
+     "uv": [
+      8,
+      0,
+      10,
+      2
+     ],
+     "texture": "#lamp"
+    }
+   }
+  }
+ ]
+}

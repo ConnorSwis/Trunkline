@@ -1,0 +1,4 @@
+nslookup asks a name server about a name.
+
+  nslookup <name> [type] [server]
+Types: A CNAME MX SRV TXT NS

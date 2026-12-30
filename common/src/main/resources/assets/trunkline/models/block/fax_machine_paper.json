@@ -1,0 +1,50 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "trunkline:block/fax_shell",
+  "paper": "trunkline:block/fax_paper"
+ },
+ "elements": [
+  {
+   "from": [
+    4.5,
+    7,
+    13.25
+   ],
+   "to": [
+    11.5,
+    14,
+    13.7
+   ],
+   "rotation": {
+    "axis": "x",
+    "angle": 22.5,
+    "origin": [
+     8,
+     7,
+     13
+    ]
+   },
+   "faces": {
+    "down": {
+     "texture": "#paper"
+    },
+    "up": {
+     "texture": "#paper"
+    },
+    "north": {
+     "texture": "#paper"
+    },
+    "south": {
+     "texture": "#paper"
+    },
+    "west": {
+     "texture": "#paper"
+    },
+    "east": {
+     "texture": "#paper"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+traceroute lists the routers on the way to a host.
+
+  traceroute <host>

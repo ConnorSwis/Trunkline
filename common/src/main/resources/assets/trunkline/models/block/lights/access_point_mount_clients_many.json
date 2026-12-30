@@ -1,0 +1,80 @@
+{
+ "textures": {
+  "particle": "trunkline:block/lights/access_point_mount_clients_many",
+  "lamp": "trunkline:block/lights/access_point_mount_clients_many"
+ },
+ "elements": [
+  {
+   "from": [
+    5,
+    3.05,
+    12
+   ],
+   "to": [
+    6,
+    3.05,
+    13
+   ],
+   "shade": false,
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      0,
+      1,
+      1
+     ],
+     "texture": "#lamp"
+    }
+   }
+  },
+  {
+   "from": [
+    7,
+    3.05,
+    12
+   ],
+   "to": [
+    8,
+    3.05,
+    13
+   ],
+   "shade": false,
+   "faces": {
+    "up": {
+     "uv": [
+      1,
+      0,
+      2,
+      1
+     ],
+     "texture": "#lamp"
+    }
+   }
+  },
+  {
+   "from": [
+    9,
+    3.05,
+    12
+   ],
+   "to": [
+    10,
+    3.05,
+    13
+   ],
+   "shade": false,
+   "faces": {
+    "up": {
+     "uv": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "texture": "#lamp"
+    }
+   }
+  }
+ ]
+}

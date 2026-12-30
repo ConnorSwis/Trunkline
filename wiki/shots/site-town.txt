@@ -1,0 +1,84 @@
+# The town at dusk for the website.
+town
+wait 40
+wait 40
+wiki place -2 0 19 trunkline:copper_cable
+wiki place -1 0 19 trunkline:copper_cable
+wiki place 0 0 19 trunkline:copper_cable
+wiki place 1 0 19 trunkline:copper_cable
+wiki place 2 0 19 trunkline:copper_cable
+wiki place 3 0 19 trunkline:copper_cable
+wiki place 4 0 19 trunkline:copper_cable
+wiki place 5 0 19 trunkline:copper_cable
+wiki place 6 0 19 trunkline:copper_cable
+wiki place 7 0 19 trunkline:copper_cable
+wiki place 8 0 19 trunkline:copper_cable
+wiki place 9 0 19 trunkline:copper_cable
+wiki place 10 0 19 trunkline:copper_cable
+wiki place 11 0 19 trunkline:copper_cable
+wiki place 12 0 19 trunkline:copper_cable
+wiki place 13 0 19 trunkline:copper_cable
+wiki place 14 0 19 trunkline:copper_cable
+wiki place 15 0 19 trunkline:copper_cable
+wiki place 16 0 19 trunkline:copper_cable
+wiki place 17 0 19 trunkline:copper_cable
+wiki place 18 0 19 trunkline:copper_cable
+wiki place 19 0 19 trunkline:copper_cable
+wiki place 20 0 19 trunkline:copper_cable
+wiki place 21 0 19 trunkline:copper_cable
+wiki place 22 0 19 trunkline:copper_cable
+wiki place 23 0 19 trunkline:copper_cable
+wiki place 24 0 19 trunkline:copper_cable
+wiki place 25 0 19 trunkline:copper_cable
+wiki place 26 0 19 trunkline:copper_cable
+wiki place 27 0 19 trunkline:copper_cable
+wiki place 28 0 19 trunkline:copper_cable
+wiki place 29 0 19 trunkline:copper_cable
+wiki place 30 0 19 trunkline:copper_cable
+wiki place 31 0 19 trunkline:copper_cable
+wiki place 32 0 19 trunkline:copper_cable
+wiki place 33 0 19 trunkline:copper_cable
+wiki place 34 0 19 trunkline:copper_cable
+wiki place 35 0 19 trunkline:copper_cable
+wiki place 36 0 19 trunkline:copper_cable
+wiki place 37 0 19 trunkline:copper_cable
+wiki place 38 0 19 trunkline:copper_cable
+wiki place 39 0 19 trunkline:copper_cable
+wiki place 40 0 19 trunkline:copper_cable
+wiki place 41 0 19 trunkline:copper_cable
+wiki place 42 0 19 trunkline:copper_cable
+wiki place 43 0 19 trunkline:copper_cable
+wiki place 44 0 19 trunkline:copper_cable
+wiki place 45 0 19 trunkline:copper_cable
+wiki place 46 0 19 trunkline:copper_cable
+wiki place 47 0 19 trunkline:copper_cable
+wiki place 48 0 19 trunkline:copper_cable
+wiki place 49 0 19 trunkline:copper_cable
+wiki place 50 0 19 trunkline:copper_cable
+wiki place 51 0 19 trunkline:copper_cable
+wiki place 52 0 19 trunkline:copper_cable
+wiki place 53 0 19 trunkline:copper_cable
+wiki place 54 0 19 trunkline:copper_cable
+wiki place 55 0 19 trunkline:copper_cable
+wiki place 28 5 8 trunkline:radio_tower
+wiki place 28 6 8 trunkline:tower_mast
+wiki place 28 7 8 trunkline:tower_mast
+wiki place 28 8 8 trunkline:tower_mast
+wiki place 28 9 8 trunkline:tower_mast
+wiki place 28 10 8 trunkline:tower_mast
+wiki place 28 11 8 trunkline:tower_mast
+wiki place 28 12 8 trunkline:tower_mast
+wiki place 28 13 8 trunkline:tower_mast
+wiki place 28 14 8 trunkline:tower_mast
+wiki place 28 15 8 trunkline:tower_mast
+wiki place 28 16 8 trunkline:tower_mast
+wiki place 28 0 17 trunkline:copper_cable
+wiki place 28 0 18 trunkline:copper_cable
+wiki place 28 1 17 trunkline:copper_cable
+wiki place 28 2 17 trunkline:copper_cable
+wiki place 28 3 17 trunkline:copper_cable
+wiki place 28 4 17 trunkline:copper_cable
+wiki cmd time set 12650
+wiki camera 55.5 11 22 24 7.5 15
+wait 400
+photo site-town-dusk

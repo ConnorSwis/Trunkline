@@ -1,0 +1,56 @@
+{
+ "textures": {
+  "particle": "trunkline:block/lights/server_rack_load1",
+  "lamp": "trunkline:block/lights/server_rack_load1"
+ },
+ "elements": [
+  {
+   "from": [
+    4,
+    1,
+    0.95
+   ],
+   "to": [
+    5,
+    2,
+    0.95
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      1,
+      1
+     ],
+     "texture": "#lamp"
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    1,
+    0.95
+   ],
+   "to": [
+    4,
+    2,
+    0.95
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "uv": [
+      1,
+      0,
+      2,
+      1
+     ],
+     "texture": "#lamp"
+    }
+   }
+  }
+ ]
+}

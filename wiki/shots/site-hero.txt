@@ -1,0 +1,91 @@
+# The website on a monitor in the town shop beside its server, for the website.
+town
+wait 40
+wiki cmd fill ~3 ~0 ~32 ~13 ~3 ~35 minecraft:air
+wiki cmd fill ~9 ~0 ~28 ~13 ~1 ~28 minecraft:air
+wiki cmd setblock ~8 ~0 ~34 computercraft:computer_advanced[facing=north]{ComputerId:200}
+put 200 town/site/monitor.html /www/monitor.html
+put 200 town/site/farm.nfp /www/farm.nfp
+put 200 town/site/show.lua /show.lua
+wiki place 9 0 34 trunkline:network_interface
+wiki place 10 0 34 trunkline:copper_cable
+wiki place 11 0 34 trunkline:router
+wiki place 3 0 34 trunkline:server_rack
+wiki cmd fill ~3 ~0 ~35 ~3 ~1 ~35 minecraft:barrel[facing=north]
+wiki cmd fill ~11 ~0 ~35 ~13 ~1 ~35 minecraft:barrel[facing=north]
+wiki cmd setblock ~12 ~0 ~33 minecraft:hay_block
+wiki cmd setblock ~13 ~0 ~32 minecraft:composter[level=8]
+wiki cmd setblock ~3 ~0 ~31 minecraft:barrel[facing=up]
+wiki cmd setblock ~3 ~1 ~31 minecraft:potted_dandelion
+wiki cmd item replace entity @p weapon.mainhand with computercraft:monitor_advanced 16
+wiki camera 7.5 0 31.5 7.5 -0.0 34.5
+wait 5
+wiki use 7 -1 34 up
+wait 5
+wiki camera 6.5 0 31.5 6.5 -0.0 34.5
+wait 5
+wiki use 6 -1 34 up
+wait 5
+wiki camera 5.5 0 31.5 5.5 -0.0 34.5
+wait 5
+wiki use 5 -1 34 up
+wait 5
+wiki camera 4.5 0 31.5 4.5 -0.0 34.5
+wait 5
+wiki use 4 -1 34 up
+wait 5
+wiki camera 7.5 0 31.5 7.5 1.0 34.5
+wait 5
+wiki use 7 0 34 up
+wait 5
+wiki camera 6.5 0 31.5 6.5 1.0 34.5
+wait 5
+wiki use 6 0 34 up
+wait 5
+wiki camera 5.5 0 31.5 5.5 1.0 34.5
+wait 5
+wiki use 5 0 34 up
+wait 5
+wiki camera 4.5 0 31.5 4.5 1.0 34.5
+wait 5
+wiki use 4 0 34 up
+wait 5
+wiki camera 7.5 0 31.5 7.5 2.0 34.5
+wait 5
+wiki use 7 1 34 up
+wait 5
+wiki camera 6.5 0 31.5 6.5 2.0 34.5
+wait 5
+wiki use 6 1 34 up
+wait 5
+wiki camera 5.5 0 31.5 5.5 2.0 34.5
+wait 5
+wiki use 5 1 34 up
+wait 5
+wiki camera 4.5 0 31.5 4.5 2.0 34.5
+wait 5
+wiki use 4 1 34 up
+wait 5
+wiki cmd item replace entity @p weapon.mainhand with minecraft:air
+wiki camera 8.5 0 31.5 8.5 0.5 34.5
+wait 20
+wiki use 8 0 34 north
+wait 80
+type /show
+press enter
+wait 80
+press escape
+wait 10
+wiki cmd time set 12000
+wiki cmd setblock ~5 ~3 ~28 minecraft:light[level=15]
+wiki cmd setblock ~5 ~3 ~32 minecraft:light[level=15]
+wiki cmd setblock ~8 ~3 ~28 minecraft:light[level=15]
+wiki cmd setblock ~8 ~3 ~32 minecraft:light[level=15]
+wiki cmd setblock ~11 ~3 ~28 minecraft:light[level=15]
+wiki cmd setblock ~11 ~3 ~32 minecraft:light[level=15]
+wiki cmd setblock ~5 ~2 ~31 minecraft:light[level=15]
+wiki cmd setblock ~9 ~2 ~31 minecraft:light[level=15]
+wiki cmd setblock ~7 ~3 ~33 minecraft:light[level=15]
+wiki camera 7.5 0.2 30.3 7.5 1.25 34
+wait 300
+photo site-website-beside-server

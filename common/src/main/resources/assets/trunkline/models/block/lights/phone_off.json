@@ -1,0 +1,66 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "trunkline:block/lights/phone_off",
+  "lamp": "trunkline:block/lights/phone_off"
+ },
+ "elements": [
+  {
+   "from": [
+    2.25,
+    2.76,
+    15
+   ],
+   "to": [
+    4.25,
+    2.76,
+    15.75
+   ],
+   "rotation": {
+    "axis": "x",
+    "angle": -22.5,
+    "origin": [
+     8,
+     2.5,
+     4
+    ]
+   },
+   "shade": false,
+   "faces": {
+    "up": {
+     "texture": "#lamp",
+     "uv": [
+      0,
+      0,
+      2,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    0.75,
+    3.94
+   ],
+   "to": [
+    4,
+    1.75,
+    3.94
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "texture": "#lamp",
+     "uv": [
+      0,
+      0,
+      2,
+      1
+     ]
+    }
+   }
+  }
+ ]
+}

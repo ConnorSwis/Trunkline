@@ -1,0 +1,13 @@
+dnsd answers for your own zones and looks up other names for the computers which use it.
+
+  dnsd init home.mc 10.0.1.2      a zone for this server
+  dnsd add home.mc nas A 10.0.1.3
+  dnsd add home.mc * A 10.0.1.9   any other name
+  dnsd delegate home.mc lab 10.0.1.4
+  dnsd remove home.mc nas
+  dnsd list
+  service enable dnsd
+
+A running dnsd reloads /etc/dnsd.cfg when it changes. A broken file keeps the old zones and is logged.
+
+Optional in the config: rate = { queries = 100, per = 10 } per client, recursive = false, roots = { ... }.

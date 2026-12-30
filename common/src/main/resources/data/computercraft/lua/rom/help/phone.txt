@@ -1,0 +1,17 @@
+phone makes calls and sends text messages from a computer or pocket computer.
+
+No number yet? Numbers come from an exchange, a program on somebody's computer (help exchange). Get one from an exchange which allows sign-up:
+  phone signup acme.craft
+Or, with a number the exchange owner gave you:
+  phone setup
+
+Then run 'phone'. Keys:
+  D dial   C contacts   H history   T texts   P directory
+In texts: N writes a new one, Enter reads, R replies, D deletes.
+
+Without opening it:
+  phone send bob Hello      (a contact name, 201 or 201@acme.craft)
+  phone texts
+  phone texts del 1
+
+A text is 'delivered' when their phone has it, and 'stored' when it waits at the exchange until they are back. Texts arrive while 'phone' is open or when you run 'phone texts'.

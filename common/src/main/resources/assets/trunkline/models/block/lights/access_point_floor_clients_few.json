@@ -1,0 +1,74 @@
+{
+ "textures": {
+  "particle": "trunkline:block/lights/access_point_floor_clients_few",
+  "lamp": "trunkline:block/lights/access_point_floor_clients_few"
+ },
+ "elements": [
+  {
+   "from": [
+    6,
+    2,
+    3.95
+   ],
+   "to": [
+    7,
+    3,
+    3.95
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      1,
+      1
+     ],
+     "texture": "#lamp"
+    }
+   },
+   "rotation": {
+    "axis": "x",
+    "angle": 22.5,
+    "origin": [
+     8,
+     1,
+     4
+    ]
+   }
+  },
+  {
+   "from": [
+    4,
+    2,
+    3.95
+   ],
+   "to": [
+    5,
+    4,
+    3.95
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "uv": [
+      1,
+      0,
+      2,
+      2
+     ],
+     "texture": "#lamp"
+    }
+   },
+   "rotation": {
+    "axis": "x",
+    "angle": 22.5,
+    "origin": [
+     8,
+     1,
+     4
+    ]
+   }
+  }
+ ]
+}

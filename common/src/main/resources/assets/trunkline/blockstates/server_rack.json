@@ -1,0 +1,406 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "facing": "north"
+   },
+   "apply": {
+    "model": "trunkline:block/server_rack"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "lights": "off"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/server_rack_off"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "lights": "setup"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/server_rack_setup"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "lights": "idle"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/server_rack_idle"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "lights": "busy"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/server_rack_busy"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "lights": "fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/server_rack_fault"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "load": "1",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/server_rack_load1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "load": "2",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/server_rack_load2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "load": "3",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/server_rack_load3"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "load": "4",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/server_rack_load4"
+   }
+  },
+  {
+   "when": {
+    "facing": "east"
+   },
+   "apply": {
+    "model": "trunkline:block/server_rack",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "lights": "off"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/server_rack_off",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "lights": "setup"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/server_rack_setup",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "lights": "idle"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/server_rack_idle",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "lights": "busy"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/server_rack_busy",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "lights": "fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/server_rack_fault",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "load": "1",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/server_rack_load1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "load": "2",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/server_rack_load2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "load": "3",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/server_rack_load3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "load": "4",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/server_rack_load4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south"
+   },
+   "apply": {
+    "model": "trunkline:block/server_rack",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "lights": "off"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/server_rack_off",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "lights": "setup"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/server_rack_setup",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "lights": "idle"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/server_rack_idle",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "lights": "busy"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/server_rack_busy",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "lights": "fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/server_rack_fault",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "load": "1",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/server_rack_load1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "load": "2",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/server_rack_load2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "load": "3",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/server_rack_load3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "load": "4",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/server_rack_load4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west"
+   },
+   "apply": {
+    "model": "trunkline:block/server_rack",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "lights": "off"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/server_rack_off",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "lights": "setup"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/server_rack_setup",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "lights": "idle"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/server_rack_idle",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "lights": "busy"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/server_rack_busy",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "lights": "fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/server_rack_fault",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "load": "1",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/server_rack_load1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "load": "2",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/server_rack_load2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "load": "3",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/server_rack_load3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "load": "4",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/server_rack_load4",
+    "y": 270
+   }
+  }
+ ]
+}

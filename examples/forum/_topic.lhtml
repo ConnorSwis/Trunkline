@@ -1,0 +1,15 @@
+<?lua layout("_layout.lhtml") ?>
+<h2><?= topic.title ?></h2>
+<p><b><?= topic.by ?></b>: <?= topic.text ?></p>
+<?lua for _, reply in ipairs(replies) do ?>
+<hr><p><b><?= reply.by ?></b>: <?= reply.text ?></p>
+<?lua end ?>
+<?raw pages.links ?>
+<?lua if c.user then ?>
+<?raw c:formHtml(form) ?>
+<?lua else ?>
+<p><a href="/signin?next=/t/<?= topic.id ?>">Sign in to reply</a></p>
+<?lua end ?>
+<?lua if c:is("owner") then ?>
+<?raw c:button("/t/" .. topic.id .. "/delete", "Delete topic") ?>
+<?lua end ?>

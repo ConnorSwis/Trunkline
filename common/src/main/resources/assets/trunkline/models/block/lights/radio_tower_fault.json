@@ -1,0 +1,58 @@
+{
+ "textures": {
+  "particle": "trunkline:block/lights/radio_tower_fault",
+  "lamp": "trunkline:block/lights/radio_tower_fault"
+ },
+ "elements": [
+  {
+   "from": [
+    9,
+    3,
+    -0.05
+   ],
+   "to": [
+    10,
+    4,
+    -0.05
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      1,
+      1
+     ],
+     "texture": "#lamp",
+     "cullface": "north"
+    }
+   }
+  },
+  {
+   "from": [
+    6,
+    3,
+    -0.05
+   ],
+   "to": [
+    7,
+    4,
+    -0.05
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "uv": [
+      1,
+      0,
+      2,
+      1
+     ],
+     "texture": "#lamp",
+     "cullface": "north"
+    }
+   }
+  }
+ ]
+}

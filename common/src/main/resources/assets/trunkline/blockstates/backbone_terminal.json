@@ -1,0 +1,320 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "facing": "north"
+   },
+   "apply": {
+    "model": "trunkline:block/backbone_terminal"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "lights": "off"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/backbone_terminal_off"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "lights": "setup"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/backbone_terminal_setup"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "lights": "idle"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/backbone_terminal_idle"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "lights": "busy"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/backbone_terminal_busy"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "lights": "fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/backbone_terminal_fault"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "link": "paired",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/backbone_terminal_paired"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "link": "up",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/backbone_terminal_up"
+   }
+  },
+  {
+   "when": {
+    "facing": "east"
+   },
+   "apply": {
+    "model": "trunkline:block/backbone_terminal",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "lights": "off"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/backbone_terminal_off",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "lights": "setup"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/backbone_terminal_setup",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "lights": "idle"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/backbone_terminal_idle",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "lights": "busy"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/backbone_terminal_busy",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "lights": "fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/backbone_terminal_fault",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "link": "paired",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/backbone_terminal_paired",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "link": "up",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/backbone_terminal_up",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south"
+   },
+   "apply": {
+    "model": "trunkline:block/backbone_terminal",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "lights": "off"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/backbone_terminal_off",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "lights": "setup"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/backbone_terminal_setup",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "lights": "idle"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/backbone_terminal_idle",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "lights": "busy"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/backbone_terminal_busy",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "lights": "fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/backbone_terminal_fault",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "link": "paired",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/backbone_terminal_paired",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "link": "up",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/backbone_terminal_up",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west"
+   },
+   "apply": {
+    "model": "trunkline:block/backbone_terminal",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "lights": "off"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/backbone_terminal_off",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "lights": "setup"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/backbone_terminal_setup",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "lights": "idle"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/backbone_terminal_idle",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "lights": "busy"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/backbone_terminal_busy",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "lights": "fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/backbone_terminal_fault",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "link": "paired",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/backbone_terminal_paired",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "link": "up",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/backbone_terminal_up",
+    "y": 270
+   }
+  }
+ ]
+}

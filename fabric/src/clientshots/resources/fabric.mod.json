@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "trunkline_shots",
+  "version": "${version}",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.trunkline.fabric.shots.ShotsFabric"],
+    "voicechat": ["dev.trunkline.shots.VoiceProbe"]
+  },
+  "mixins": ["trunkline_shots.mixins.json"],
+  "depends": { "trunkline": "*" }
+}

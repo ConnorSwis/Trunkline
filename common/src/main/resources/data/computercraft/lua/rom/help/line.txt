@@ -1,0 +1,10 @@
+line shows the line of this home and signs in with its provider.
+
+  line               is there a line, the outside address, the provider
+  line signin        account, password, choose what to buy
+  line status        what is left
+  line release       end service on this line
+
+It needs a computer behind a home router whose outside side is cabled to a provider's access router. The router finds that side by itself. A password is only sent over a padlocked connection.
+
+Programs use require("trunkline.line"). Protocol: docs/protocols/access.md in the mod's source.

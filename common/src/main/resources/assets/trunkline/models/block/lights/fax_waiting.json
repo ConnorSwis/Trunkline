@@ -1,0 +1,33 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "trunkline:block/lights/fax_waiting",
+  "lamp": "trunkline:block/lights/fax_waiting"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    2.25,
+    3.94
+   ],
+   "to": [
+    3,
+    3.25,
+    3.94
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "texture": "#lamp",
+     "uv": [
+      0,
+      0,
+      1,
+      1
+     ]
+    }
+   }
+  }
+ ]
+}

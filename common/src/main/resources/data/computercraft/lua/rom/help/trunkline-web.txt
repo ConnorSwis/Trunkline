@@ -1,0 +1,16 @@
+Web applications are Lua files in <site>/app/. app/hello.lua answers /hello and returns function(request, response).
+
+request: method, path, pathInfo, query, form, cookies, headers, body, remoteAddress.
+response: write(...), send(text), setHeader, setCookie, redirect, status.
+
+local web = require("trunkline.web")
+  web.sessions{ name = "sid" }:get(request, response)  -> {data, token}
+  :renew(session, request, response) after sign in
+  :destroy(request, response)
+  web.users("/srv/myapp/users")  :register(name, pass)  :check(name, pass)
+  web.form(spec, session.token, values, errors)  -> HTML
+  web.validate(spec, request.form)  -> values, or nil, errors
+  web.checkToken(session, request)
+
+Escape anything from visitors with require("trunkline.http").escapeHtml.
+Sign-in: trunkline.web users, or trunkline.app with your own auth function.

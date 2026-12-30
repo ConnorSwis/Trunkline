@@ -1,0 +1,5 @@
+require("trunkline.db")
+
+Small tables on disk. Each is replaced as a whole, so a crash loses nothing.
+
+db.open(dir):table(name), then insert, get, find, update, delete

@@ -1,0 +1,5 @@
+require("trunkline.net")
+
+Sockets which wait: connect, listen, send and receive.
+
+net.connect, serve, udp, resolve, wait

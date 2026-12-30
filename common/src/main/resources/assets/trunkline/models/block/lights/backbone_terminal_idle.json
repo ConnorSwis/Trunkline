@@ -1,0 +1,104 @@
+{
+ "textures": {
+  "particle": "trunkline:block/lights/backbone_terminal_idle",
+  "lamp": "trunkline:block/lights/backbone_terminal_idle"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    1,
+    0.95
+   ],
+   "to": [
+    4,
+    2,
+    0.95
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      2,
+      1
+     ],
+     "texture": "#lamp"
+    }
+   }
+  },
+  {
+   "from": [
+    12,
+    15.05,
+    14
+   ],
+   "to": [
+    14,
+    15.05,
+    15
+   ],
+   "shade": false,
+   "faces": {
+    "up": {
+     "uv": [
+      2,
+      0,
+      4,
+      1
+     ],
+     "texture": "#lamp"
+    }
+   }
+  },
+  {
+   "from": [
+    12,
+    1,
+    0.95
+   ],
+   "to": [
+    14,
+    2,
+    0.95
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "uv": [
+      4,
+      0,
+      6,
+      1
+     ],
+     "texture": "#lamp"
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    15.05,
+    14
+   ],
+   "to": [
+    4,
+    15.05,
+    15
+   ],
+   "shade": false,
+   "faces": {
+    "up": {
+     "uv": [
+      6,
+      0,
+      8,
+      1
+     ],
+     "texture": "#lamp"
+    }
+   }
+  }
+ ]
+}

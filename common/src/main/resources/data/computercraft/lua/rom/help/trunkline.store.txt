@@ -1,0 +1,5 @@
+require("trunkline.store")
+
+Files which are replaced as a whole and checked against the quota.
+
+store.readTable, writeTable, update, open(dir)

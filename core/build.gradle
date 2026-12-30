@@ -1,0 +1,2 @@
+// Pure Java. JDK only: no Minecraft, Fabric, CC or Lua types (docs/ARCHITECTURE.md section 1).
+// Java toolchain, JUnit and test settings come from the root build.

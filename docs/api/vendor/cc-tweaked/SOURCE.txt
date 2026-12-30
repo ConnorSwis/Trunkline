@@ -1,0 +1,4 @@
+CC: Tweaked definitions for the Lua language server, by carsakiller. MIT, see LICENSE.
+https://gitlab.com/carsakiller/cc-tweaked-documentation
+Commit 326198850420345d07524eeb6dbd4ccb191faeb1 (2026-09-04): "library" and "LICENSE", unchanged.
+Corrections go in docs/api/pack/cc-extra.lua, never in these files.

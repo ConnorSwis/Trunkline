@@ -1,0 +1,363 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "facing": "north"
+   },
+   "apply": {
+    "model": "trunkline:block/radio_tower"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "lights": "off"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/radio_tower_off"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "lights": "setup"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/radio_tower_setup"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "lights": "idle"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/radio_tower_idle"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "lights": "busy"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/radio_tower_busy"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "lights": "fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/radio_tower_fault"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "clients": "few",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/radio_tower_clients_few"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "clients": "many",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/radio_tower_clients_many"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "secured": "true",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/radio_tower_secured"
+   }
+  },
+  {
+   "when": {
+    "facing": "east"
+   },
+   "apply": {
+    "model": "trunkline:block/radio_tower",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "lights": "off"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/radio_tower_off",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "lights": "setup"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/radio_tower_setup",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "lights": "idle"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/radio_tower_idle",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "lights": "busy"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/radio_tower_busy",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "lights": "fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/radio_tower_fault",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "clients": "few",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/radio_tower_clients_few",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "clients": "many",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/radio_tower_clients_many",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "secured": "true",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/radio_tower_secured",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south"
+   },
+   "apply": {
+    "model": "trunkline:block/radio_tower",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "lights": "off"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/radio_tower_off",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "lights": "setup"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/radio_tower_setup",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "lights": "idle"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/radio_tower_idle",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "lights": "busy"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/radio_tower_busy",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "lights": "fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/radio_tower_fault",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "clients": "few",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/radio_tower_clients_few",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "clients": "many",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/radio_tower_clients_many",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "secured": "true",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/radio_tower_secured",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west"
+   },
+   "apply": {
+    "model": "trunkline:block/radio_tower",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "lights": "off"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/radio_tower_off",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "lights": "setup"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/radio_tower_setup",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "lights": "idle"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/radio_tower_idle",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "lights": "busy"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/radio_tower_busy",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "lights": "fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/radio_tower_fault",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "clients": "few",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/radio_tower_clients_few",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "clients": "many",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/radio_tower_clients_many",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "secured": "true",
+    "lights": "setup|idle|busy|fault"
+   },
+   "apply": {
+    "model": "trunkline:block/lights/radio_tower_secured",
+    "y": 270
+   }
+  }
+ ]
+}

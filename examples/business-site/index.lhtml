@@ -1,0 +1,6 @@
+<?lua layout("_layout.lhtml") ?>
+<h2>What we do</h2>
+<p>Say it here in two or three lines.</p>
+<h2>Opening hours</h2>
+<p>Every day, sunrise to sunset.</p>
+<p><a href="/contact">Write to us</a></p>

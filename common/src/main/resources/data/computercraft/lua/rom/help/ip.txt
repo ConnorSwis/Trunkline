@@ -1,0 +1,11 @@
+ip shows and sets this computer's addresses.
+
+  ip                       show all
+  ip set <if> dhcp         ask a router
+  ip set <if> static <addr>/<len> [gw] [dns..]
+  ip renew <if>, ip release <if>
+
+<addr>/<len>  an address and its prefix, how big the network is: 10.0.1.20/24 is one of 254.
+gw            the router which leads to other networks.
+dns           the server which turns names such as acme.craft into addresses.
+DHCP          a router gives the address, gateway and dns by itself.

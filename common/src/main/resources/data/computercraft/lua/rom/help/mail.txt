@@ -1,0 +1,8 @@
+mail keeps the mail account this computer sends from.
+
+  mail login [address]    sign in; the password is not kept
+  mail status             which account is saved
+  mail forget             remove it
+
+trunkline.verify sends its codes with this account. To read and write mail, use mailbox
+from examples/mail. Programs use require("trunkline.mail").

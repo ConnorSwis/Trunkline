@@ -1,0 +1,10 @@
+domain registers and changes names such as acme.craft.
+
+  domain check <name>      is it free
+  domain register <name>   make it yours
+  domain add <name> <host> A <address>
+  domain records <name>    what it points at
+'domain --help' lists the rest.
+
+A name is yours: the player who placed this computer's network interface or turtle, or who holds this pocket
+computer, now or last. A wireless computer of nobody cannot register.

@@ -1,0 +1,546 @@
+# The lab: one router, a registry node, two computers and an access point. A website, a mail server and a phone
+# company (the last two are folders of examples/, installed on the computers), a SIM card and a phone.
+install 100 mail exchange
+install 101 mail exchange print
+wiki place 0 0 0 trunkline:router
+wiki place -2 0 0 trunkline:copper_cable
+wiki place -1 0 0 trunkline:copper_cable
+wiki place 1 0 0 trunkline:copper_cable
+wiki place 2 0 0 trunkline:copper_cable
+wiki place 0 0 1 trunkline:copper_cable
+wiki place 0 0 2 trunkline:copper_cable
+wiki place -3 0 0 trunkline:network_interface
+wiki cmd setblock ~-4 ~ ~0 computercraft:computer_advanced[facing=south]{ComputerId:100}
+wiki place 3 0 0 trunkline:network_interface
+wiki cmd setblock ~4 ~ ~0 computercraft:computer_advanced[facing=south]{ComputerId:101}
+wiki place 0 0 3 trunkline:registry_node
+wiki camera 0.5 6 4.5 0.5 0 0.8
+wait 60
+wiki shot scene first-network-layout
+# The website computer.
+wiki camera -3.5 0 2.2 -3.5 0.5 1.0
+wait 20
+wiki use -4 0 0 south
+wait 80
+type clear
+press enter
+wait 10
+type ip
+press enter
+wait 40
+wiki shot screen computer-ip
+type clear
+press enter
+wait 10
+type netsetup
+press enter
+wait 40
+press enter
+wait 30
+type acme.craft
+press enter
+wait 100
+press enter
+wait 100
+type webd init
+press enter
+wait 40
+type service enable webd
+press enter
+wait 40
+type reboot
+press enter
+wait 100
+type cert acme.craft
+press enter
+wait 100
+type lua
+press enter
+wait 20
+type h=fs.open("/etc/webd.cfg","w") h.write('{port=80,default={root="/www"},sites={["acme.craft"]={root="/www",secure=true}}}') h.close()
+press enter
+wait 20
+type h=fs.open("/www/index.html","w") h.write("<title>Acme Farm</title><h1>Acme Farm</h1><p>Fresh wheat and eggs on Fridays.</p><p>Ask for alex at the barn.</p>") h.close()
+press enter
+wait 20
+type exit()
+press enter
+wait 10
+type service restart webd
+press enter
+wait 80
+press escape
+wait 10
+# Another computer visits it.
+wiki camera 4.5 0 2.2 4.5 0.5 1.0
+wait 20
+wiki use 4 0 0 south
+wait 60
+type clear
+press enter
+wait 10
+type browser https://acme.craft
+press enter
+wait 200
+type q
+wait 20
+type clear
+press enter
+wait 10
+# Mail, on the second computer.
+type netsetup
+press enter
+wait 40
+press enter
+wait 30
+type post.craft
+press enter
+wait 100
+press enter
+wait 100
+type domain add post.craft @ MX 10 @
+press enter
+wait 80
+type /pkg/mail/maild.lua init post.craft
+press enter
+wait 60
+type /pkg/mail/maild.lua adduser alex@post.craft
+press enter
+wait 30
+type sunflower
+press enter
+wait 10
+type sunflower
+press enter
+wait 100
+type service enable maild /pkg/mail/maild.lua
+press enter
+wait 80
+type clear
+press enter
+wait 10
+type /pkg/mail/mailbox.lua
+press enter
+wait 80
+type alex@post.craft
+press enter
+wait 5
+type sunflower
+press enter
+wait 5
+press enter
+wait 5
+press enter
+wait 5
+press enter
+wait 100
+type c
+wait 20
+type alex@post.craft
+press enter
+wait 5
+type Wheat is ready
+press enter
+wait 5
+type Come and collect it at the barn.
+press left_control
+wait 10
+press enter
+wait 100
+type r
+wait 80
+wiki shot screen mail-inbox
+# Switched off and on: the mail program is still open.
+click 261 164
+wait 40
+click 261 164
+wait 120
+# The phone company, on the second computer too.
+type clear
+press enter
+wait 10
+type netsetup
+press enter
+wait 40
+press enter
+wait 30
+type call.craft
+press enter
+wait 100
+press enter
+wait 100
+type /pkg/exchange/pbxd.lua init call.craft
+press enter
+wait 40
+press enter
+wait 20
+press enter
+wait 20
+press enter
+wait 20
+press enter
+wait 20
+press enter
+wait 80
+type service enable pbxd /pkg/exchange/pbxd.lua
+press enter
+wait 80
+press escape
+wait 10
+# The access point: a name, a password and the phone company it announces.
+wiki place 0 0 -1 trunkline:copper_cable
+wiki place 0 0 -2 trunkline:copper_cable
+wiki place 0 0 -3 trunkline:access_point
+wait 100
+wiki camera 0.5 0 -5.2 0.5 0.5 -3
+wait 20
+wiki use 0 0 -3 north
+wait 40
+click 261 196
+wait 20
+click 593 188
+wait 20
+click 420 237
+press end
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+press backspace
+type Home
+wait 5
+click 544 274
+wait 40
+click 593 221
+wait 20
+click 492 232
+wait 20
+click 420 223
+type wheatfield
+wait 5
+click 544 310
+wait 130
+move 10 10
+wiki shot screen access-point-network
+click 601 254
+wait 20
+click 427 258
+type call.craft
+wait 5
+click 544 278
+wait 130
+move 10 10
+wiki shot screen access-point-carrier
+press escape
+wait 10
+# A SIM card for the first phone, written in a disk drive behind the second computer.
+wiki cmd setblock ~4 ~ ~-1 computercraft:disk_drive[facing=south]
+wiki cmd item replace block ~4 ~ ~-1 container.0 with trunkline:sim_card
+wait 20
+wiki camera 4.5 0 2.2 4.5 0.5 1.0
+wait 20
+wiki use 4 0 0 south
+wait 60
+type clear
+press enter
+wait 10
+type /pkg/exchange/sim.lua
+press enter
+wait 80
+press enter
+wait 10
+type Alex
+press enter
+wait 30
+type Home
+press enter
+wait 10
+type wheatfield
+press enter
+wait 10
+press enter
+wait 10
+press enter
+wait 30
+type acme.craft
+press enter
+wait 10
+type Farm shop
+press enter
+wait 10
+type 1001
+press enter
+wait 20
+wiki shot screen sim-wizard
+press enter
+wait 30
+press enter
+wait 40
+press enter
+wait 100
+wiki shot screen sim-ready
+press escape
+wait 10
+# Into a phone: the card in the other hand.
+wiki cmd item replace entity @p weapon.mainhand with trunkline:cellphone
+wiki cmd item replace entity @p weapon.offhand from block ~4 ~ ~-1 container.0
+wiki cmd item replace block ~4 ~ ~-1 container.0 with air
+wiki camera 0.5 0 -1.5 0.5 1.5 -7
+wait 20
+wiki useitem
+wait 120
+move 100 100
+wait 5
+wiki shot screen phone-sim-hello 298 26 258 427
+click 426 404
+wait 40
+press escape
+wait 10
+wiki useitem
+wait 40
+click 461 432
+wait 20
+move 100 100
+wait 5
+wiki shot screen cellphone-home 298 26 258 427
+click 498 184
+wait 60
+click 426 93
+wait 10
+type https://acme.craft
+press enter
+wait 160
+move 100 100
+wait 5
+click 461 432
+wait 30
+click 423 251
+wait 40
+click 423 133
+wait 60
+move 100 100
+wait 5
+wiki shot screen phone-networks 298 26 258 427
+press escape
+wait 10
+# The second computer as a second telephone: it texts and then calls the cellphone.
+wiki camera 4.5 0 2.2 4.5 0.5 1.0
+wait 20
+wiki use 4 0 0 south
+wait 60
+type clear
+press enter
+wait 10
+type phone signup call.craft
+press enter
+wait 160
+type phone send 1000 Your eggs are ready
+press enter
+wait 100
+press escape
+wait 10
+wiki camera 0.5 0 -1.5 0.5 1.5 -7
+wait 20
+wiki useitem
+wait 60
+click 461 432
+wait 20
+click 424 184
+wait 40
+click 426 100
+wait 20
+move 100 100
+wait 5
+wiki shot screen phone-messages 298 26 258 427
+press escape
+wait 10
+wiki camera 4.5 0 2.2 4.5 0.5 1.0
+wait 20
+wiki use 4 0 0 south
+wait 60
+type phone call 1000
+press enter
+wait 30
+press escape
+wait 10
+wiki camera 0.5 0 -1.5 0.5 1.5 -7
+wait 20
+wiki useitem
+wait 30
+move 100 100
+wait 5
+wiki shot screen phone-incoming-call 298 26 258 427
+click 426 404
+wait 20
+press escape
+wait 10
+# A second phone without a card: it joins the Wi-Fi and gets a number from the carrier.
+wiki cmd item replace entity @p weapon.offhand with air
+wiki cmd item replace entity @p weapon.mainhand with trunkline:cellphone
+wait 10
+wiki useitem
+wait 40
+click 426 406
+wait 60
+click 426 116
+wait 40
+click 426 126
+type wheatfield
+press enter
+wait 300
+click 461 432
+wait 160
+click 426 404
+wait 60
+click 426 404
+wait 200
+move 100 100
+wait 5
+wiki shot screen phone-got-number 298 26 258 427
+press escape
+wait 10
+wiki camera 0.5 0 -5.2 0.5 0.5 -3
+wait 20
+wiki use 0 0 -3 north
+wait 40
+move 10 10
+wiki shot screen access-point-overview
+press escape
+wait 10
+# A desk telephone and two fax machines on the same cables.
+wiki cmd item replace entity @p weapon.mainhand with minecraft:air
+wiki place -1 0 1 trunkline:fax_machine
+wiki place 1 0 1 trunkline:fax_machine
+wiki place 1 0 2 trunkline:phone
+wait 200
+wiki camera 1.5 0 4.6 1.5 0.3 2.5
+wait 30
+wiki use 1 0 2 south
+wait 60
+click 467 346
+wait 40
+click 446 250
+type call.craft
+wait 10
+click 446 306
+wait 160
+click 382 347
+wait 30
+click 388 194
+wait 4
+click 444 257
+wait 4
+click 444 257
+wait 4
+click 388 194
+wait 10
+move 10 10
+wiki shot screen phone-desk-keypad 313 115 228 250
+press escape
+wait 10
+# Fax: each machine gets a number; the left one sends a written book to the right one.
+wiki camera 1.5 0 3.5 1.5 0.2 1.5
+wait 30
+wiki use 1 0 1 south
+wait 60
+click 552 147
+wait 30
+click 514 230
+type call.craft
+wait 5
+click 502 343
+wait 200
+press escape
+wait 10
+wiki camera -0.5 0 3.5 -0.5 0.2 1.5
+wait 30
+wiki use -1 0 1 south
+wait 40
+click 552 147
+wait 30
+click 514 230
+type call.craft
+wait 5
+click 502 343
+wait 200
+press escape
+wait 10
+wiki cmd item replace block ~1 ~ ~1 container.1 with minecraft:paper 8
+wiki cmd item replace block ~1 ~ ~1 container.2 with minecraft:black_dye 8
+wiki cmd item replace block ~-1 ~ ~1 container.0 with minecraft:written_book[written_book_content={title:"Wheat order",author:"Alex",pages:['"Two stacks of wheat for Friday, please."']}]
+wiki use -1 0 1 south
+wait 40
+click 452 139
+wait 10
+click 514 182
+type 1004
+wait 10
+move 10 10
+wiki shot screen fax-send
+click 514 343
+wait 200
+press escape
+wait 20
+wiki camera 1.5 0 3.5 1.5 0.2 1.5
+wait 30
+wiki use 1 0 1 south
+wait 40
+click 486 139
+wait 30
+move 10 10
+wiki shot screen fax-inbox
+press escape
+wait 10
+# A pocket computer with a wireless card looks for networks.
+wiki cmd item replace entity @p weapon.mainhand with computercraft:pocket_computer_advanced[computercraft:pocket_upgrade={id:"trunkline:wireless_nic"}]
+wiki camera 0.5 0 -1.5 0.5 1.5 -7
+wait 20
+wiki useitem
+wait 100
+type netsetup
+press enter
+wait 120
+wiki shot screen pocket-netsetup
+press escape
+wait 10
+# A monitor of four blocks, placed by hand so that they join, showing the website.
+wiki cmd item replace entity @p weapon.mainhand with computercraft:monitor_advanced 8
+wiki camera 5.5 0 2.6 5.5 0.0 0.5
+wait 30
+wiki use 5 -1 0 up
+wait 20
+wiki use 6 -1 0 up
+wait 20
+wiki camera 5.5 0 2.6 5.5 1.0 0.5
+wait 20
+wiki use 5 0 0 up
+wait 20
+wiki use 6 0 0 up
+wait 60
+wiki cmd item replace entity @p weapon.mainhand with minecraft:air
+wiki camera 4.5 0 2.2 4.5 0.5 1.0
+wait 20
+wiki use 4 0 0 south
+wait 60
+type clear
+press enter
+wait 10
+type browser --monitor right https://acme.craft
+press enter
+wait 200
+press escape
+wait 10
+wiki camera 5.6 0.5 3.4 5.5 0.8 0.5
+wait 40
+wiki shot scene monitor-board

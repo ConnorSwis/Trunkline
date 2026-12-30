@@ -1,0 +1,104 @@
+{
+ "textures": {
+  "particle": "trunkline:block/lights/network_switch_links2",
+  "lamp": "trunkline:block/lights/network_switch_links2"
+ },
+ "elements": [
+  {
+   "from": [
+    12,
+    13,
+    0.95
+   ],
+   "to": [
+    14,
+    14,
+    0.95
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      2,
+      1
+     ],
+     "texture": "#lamp"
+    }
+   }
+  },
+  {
+   "from": [
+    12,
+    7,
+    0.95
+   ],
+   "to": [
+    14,
+    8,
+    0.95
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "uv": [
+      2,
+      0,
+      4,
+      1
+     ],
+     "texture": "#lamp"
+    }
+   }
+  },
+  {
+   "from": [
+    9,
+    13,
+    0.95
+   ],
+   "to": [
+    11,
+    14,
+    0.95
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "uv": [
+      4,
+      0,
+      6,
+      1
+     ],
+     "texture": "#lamp"
+    }
+   }
+  },
+  {
+   "from": [
+    9,
+    7,
+    0.95
+   ],
+   "to": [
+    11,
+    8,
+    0.95
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "uv": [
+      6,
+      0,
+      8,
+      1
+     ],
+     "texture": "#lamp"
+    }
+   }
+  }
+ ]
+}

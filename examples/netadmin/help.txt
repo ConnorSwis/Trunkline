@@ -1,0 +1,9 @@
+netadmin shows interfaces, attached devices, routes, router ports, firewall, DHCP, services, traffic, domain records and a diagnosis.
+
+In the menu press a number; b goes back, q quits. In the router view: u unlock, a add a firewall rule, d delete one, p enable or disable a port, h switch DHCP.
+
+netadmin <view> prints a view and exits, for example:
+  netadmin diagnose acme.craft 80
+  netadmin traffic
+
+A router must be next to this computer (or on its wired peripheral network) for the router views.

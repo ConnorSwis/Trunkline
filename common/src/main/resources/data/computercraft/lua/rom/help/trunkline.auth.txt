@@ -1,0 +1,5 @@
+require("trunkline.auth")
+
+Challenge and response sign-in, so that a password never crosses the network.
+
+auth.register, nonce, respond, check

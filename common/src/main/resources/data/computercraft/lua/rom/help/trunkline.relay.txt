@@ -1,0 +1,8 @@
+require("trunkline.relay")
+
+Redstone through a network relay. Powers are 0 to 15.
+
+relay.wrap(side)          a relay beside this computer
+relay.open(host, key)     a relay over the network
+
+Both give input(side), output(side [, power]), status() and name([new]). Only over the network can the name be read. Failures are nil, code, message.

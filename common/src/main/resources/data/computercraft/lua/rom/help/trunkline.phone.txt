@@ -1,0 +1,5 @@
+require("trunkline.phone")
+
+The computer's telephone. A program can dial, mute, hang up and send texts; only a person can answer.
+
+phone.load, save, sendText, parseTarget

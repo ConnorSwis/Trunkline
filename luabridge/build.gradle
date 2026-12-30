@@ -1,0 +1,7 @@
+// The `trunkline` Lua global, shared by the mod and the multi-computer harness. No Minecraft.
+dependencies {
+    api project(':core')
+    // Provided at runtime by the CC: Tweaked mod (or by CC core in tests).
+    compileOnly "cc.tweaked:cc-tweaked-${rootProject.minecraft_version}-core-api:${rootProject.cc_version}"
+    testImplementation "cc.tweaked:cc-tweaked-${rootProject.minecraft_version}-core-api:${rootProject.cc_version}"
+}

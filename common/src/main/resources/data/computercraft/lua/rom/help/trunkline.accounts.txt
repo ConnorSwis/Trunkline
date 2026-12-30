@@ -1,0 +1,5 @@
+require("trunkline.accounts")
+
+Gives a program the accounts of a domain, from a provider module such as examples/members. Without one everybody is a guest.
+
+accounts.use, provider, site, client, configure

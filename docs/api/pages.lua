@@ -1,0 +1,27 @@
+---@meta _
+--- Kind: types pages
+--- On: computer, turtle, pocket
+---
+--- The tags the browser knows, and `.lhtml`.
+--- Pages are data: `script`, `style`, `template` and `head` contents (except `title`) are dropped and nothing runs.
+--- Unknown tags show their contents. Text in `.lhtml` files is described with the module `trunkline.lhtml`.
+---
+--- Text: `title`, `h1` to `h6`, `p`, `div`, `br`, `hr`, `pre`, `blockquote`, `center`, `b`, `strong`, `i`, `em`, `code`,
+--- `ul`, `ol` (with `start`), `li`, `table`, `tr`, `td`, `th`, `header`, `footer`, `nav`, `section`, `article`, `body`.
+--- Entities: `&amp; &lt; &gt; &quot; &apos; &nbsp; &copy; &middot; &times; &ndash; &mdash; &#n; &#xn;`.
+---
+--- Colour and place: `bgcolor` and `text` on `body`; `color` on `font`; `bgcolor` on any element; `style` with
+--- `color`, `background`, `background-color` and `text-align:center`; `align="center"`.
+--- Colour names: white orange magenta lightblue yellow lime pink gray grey lightgray lightgrey silver cyan purple
+--- blue brown green red black, or `#rgb` / `#rrggbb` (nearest colour).
+---
+--- Links: `<a href>`; `id` or `<a name>` is a target of `#name`. Pictures: `<img src alt>` in `nfp` or `bimg`, at most
+--- 8 per page, 164 by 81 cells; an https page loads only https pictures.
+---
+--- Forms: `<form action method>` (GET unless POST) with `input` types `text`, `password`, `checkbox`, `radio`,
+--- `hidden`, `submit`, `button`, `image`; `name`, `value`, `size` (3 to 40), `maxlength`, `checked`;
+--- `textarea` (`rows` 1 to 8, `cols` 1 to 60); `select` with `option` (`value`, `selected`); `button`.
+--- Text is sent as `application/x-www-form-urlencoded`. A secure page does not send a form to a plain address.
+---
+--- Refresh: `<meta http-equiv="refresh" content="seconds; url=address">`, 5 to 3600 seconds; a secure page is never
+--- refreshed to a plain one. Content types shown: HTML, `text/*`, `application/json`, `image/nfp`, `image/bimg`.

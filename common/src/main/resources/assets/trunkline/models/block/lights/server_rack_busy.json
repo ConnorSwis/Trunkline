@@ -1,0 +1,104 @@
+{
+ "textures": {
+  "particle": "trunkline:block/lights/server_rack_busy",
+  "lamp": "trunkline:block/lights/server_rack_busy"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    11,
+    0.95
+   ],
+   "to": [
+    4,
+    12,
+    0.95
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      2,
+      1
+     ],
+     "texture": "#lamp"
+    }
+   }
+  },
+  {
+   "from": [
+    12,
+    15.05,
+    2
+   ],
+   "to": [
+    14,
+    15.05,
+    3
+   ],
+   "shade": false,
+   "faces": {
+    "up": {
+     "uv": [
+      2,
+      0,
+      4,
+      1
+     ],
+     "texture": "#lamp"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    11,
+    0.95
+   ],
+   "to": [
+    7,
+    12,
+    0.95
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "uv": [
+      4,
+      0,
+      6,
+      1
+     ],
+     "texture": "#lamp"
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    15.05,
+    2
+   ],
+   "to": [
+    4,
+    15.05,
+    3
+   ],
+   "shade": false,
+   "faces": {
+    "up": {
+     "uv": [
+      6,
+      0,
+      8,
+      1
+     ],
+     "texture": "#lamp"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+# Low along the street: copper and fibre to a router and a server rack, for the website.
+town
+wait 40
+wait 40
+wiki place 31 0 19 trunkline:copper_cable
+wiki place 32 0 19 trunkline:copper_cable
+wiki place 33 0 19 trunkline:copper_cable
+wiki place 34 0 19 trunkline:copper_cable
+wiki place 35 0 19 trunkline:copper_cable
+wiki place 36 0 19 trunkline:copper_cable
+wiki place 37 0 19 trunkline:copper_cable
+wiki place 38 0 19 trunkline:copper_cable
+wiki place 39 0 19 trunkline:copper_cable
+wiki place 40 0 19 trunkline:copper_cable
+wiki place 41 0 19 trunkline:copper_cable
+wiki place 42 0 19 trunkline:copper_cable
+wiki place 43 0 19 trunkline:copper_cable
+wiki place 44 0 19 trunkline:copper_cable
+wiki place 45 0 19 trunkline:copper_cable
+wiki place 46 0 19 trunkline:copper_cable
+wiki place 47 0 19 trunkline:copper_cable
+wiki place 48 0 19 trunkline:copper_cable
+wiki place 49 0 19 trunkline:copper_cable
+wiki place 50 0 19 trunkline:copper_cable
+wiki place 51 0 19 trunkline:copper_cable
+wiki place 31 0 21 trunkline:fiber_cable
+wiki place 32 0 21 trunkline:fiber_cable
+wiki place 33 0 21 trunkline:fiber_cable
+wiki place 34 0 21 trunkline:fiber_cable
+wiki place 35 0 21 trunkline:fiber_cable
+wiki place 36 0 21 trunkline:fiber_cable
+wiki place 37 0 21 trunkline:fiber_cable
+wiki place 38 0 21 trunkline:fiber_cable
+wiki place 39 0 21 trunkline:fiber_cable
+wiki place 40 0 21 trunkline:fiber_cable
+wiki place 41 0 21 trunkline:fiber_cable
+wiki place 42 0 21 trunkline:fiber_cable
+wiki place 43 0 21 trunkline:fiber_cable
+wiki place 44 0 21 trunkline:fiber_cable
+wiki place 45 0 21 trunkline:fiber_cable
+wiki place 46 0 21 trunkline:fiber_cable
+wiki place 47 0 21 trunkline:fiber_cable
+wiki place 48 0 21 trunkline:fiber_cable
+wiki place 49 0 21 trunkline:fiber_cable
+wiki place 50 0 21 trunkline:fiber_cable
+wiki place 51 0 21 trunkline:fiber_cable
+wiki place 30 0 19 trunkline:router
+wiki place 30 0 21 trunkline:server_rack
+wiki cmd time set 12300
+wiki camera 38 -0.2 20.5 20 1.8 20.5
+wait 400
+photo site-street-cable

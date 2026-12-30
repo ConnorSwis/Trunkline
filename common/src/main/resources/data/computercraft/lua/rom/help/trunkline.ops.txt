@@ -1,0 +1,5 @@
+require("trunkline.ops")
+
+An operation which happens once, even across restarts.
+
+ops.open, then run, get, review, resolve

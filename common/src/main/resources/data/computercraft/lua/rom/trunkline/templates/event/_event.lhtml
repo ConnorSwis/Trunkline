@@ -1,0 +1,6 @@
+<?lua layout("_layout.lhtml") ?>
+<h2>You are invited</h2>
+<p>Say what happens, where and when.</p>
+<p><?= count ?> coming.</p>
+<h3>Put your name down</h3>
+<?raw c:formHtml(form) ?>

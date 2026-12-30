@@ -1,0 +1,5 @@
+require("trunkline.authority")
+
+Running an authority which vouches for other domains. certd uses it.
+
+authority.new(host, dir), then start, check, approve, refuse, list

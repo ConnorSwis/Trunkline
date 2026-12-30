@@ -1,0 +1,5 @@
+require("trunkline.pkg")
+
+Sharing programs, templates and themes between computers, checked by signature.
+
+pkg.publish, list, serve, check

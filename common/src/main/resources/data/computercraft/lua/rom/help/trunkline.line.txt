@@ -1,0 +1,11 @@
+require("trunkline.line")
+
+The customer's side of an internet provider's protocol.
+
+line.state(), line.provider()    this line, its provider's host
+session = line.open()            a secure stream to the provider
+session:login(account, password)  or session:register(...)
+session:offer(), activate(plan), renew(), status(), release()
+session:close()
+
+Failures are nil, code, message.

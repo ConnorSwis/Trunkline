@@ -1,0 +1,5 @@
+require("trunkline.app")
+
+The skeleton of a web application: routes, sign-in, roles, forms and messages. Use it from app/_site.lua.
+
+app.new(options), then return app:handler()

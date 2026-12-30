@@ -1,0 +1,3 @@
+<?lua layout("_layout.lhtml") ?>
+<h2>About</h2>
+<p>Who I am and where to find me.</p>

@@ -1,0 +1,5 @@
+require("trunkline.access")
+
+Grants: who may use what, for how long or how often. It runs nothing by itself.
+
+access.open(dir), then grant, check, use, revoke, list, tick

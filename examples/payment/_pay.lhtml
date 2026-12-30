@@ -1,0 +1,11 @@
+<?lua layout("_layout.lhtml") ?>
+<?lua if not item then ?>
+<p>Nothing to pay for yet.</p>
+<?lua elseif not open then ?>
+<p><?= item.what ?>: <?= item.price ?> coins</p>
+<p>Payments are not set up yet.</p>
+<?lua else ?>
+<p><?= item.what ?>: <?= item.price ?> coins</p>
+<?raw c:formHtml(form) ?>
+<?lua end ?>
+<?lua if c:is("owner") then ?><p><a href="/set">Set the price</a></p><?lua end ?>

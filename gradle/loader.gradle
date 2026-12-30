@@ -1,0 +1,161 @@
+// What fabric/ and neoforge/ have in common. Apply after the source sets client, example, gametest,
+// servertest and clientshots exist. Each loader keeps only its plugin, dependencies, runs and remapping.
+def common = project(':common').projectDir
+
+// Their source sets are merged into the mod in development runs.
+evaluationDependsOn(':core')
+evaluationDependsOn(':luabridge')
+
+// The shared sources are compiled, processed and packaged by each loader itself: no copies, no sync.
+['main', 'client', 'gametest', 'example', 'servertest', 'clientshots'].each { name ->
+    sourceSets[name].java.srcDir(new File(common, "src/${name}/java"))
+    sourceSets[name].resources.srcDir(new File(common, "src/${name}/resources"))
+}
+// The demonstration town is test-only code, of the GameTests and of the server-test mod.
+['gametest', 'servertest'].each { name ->
+    sourceSets[name].java.srcDir(new File(common, 'src/demo/java'))
+    sourceSets[name].resources.srcDir(new File(common, 'src/demo/resources'))
+}
+// The test-only commands of the gameplay journeys and the frame timer live with the scripts which use them.
+sourceSets.servertest.java.srcDir(rootProject.file('scripts/server-test/helper'))
+sourceSets.clientshots.java.srcDir(rootProject.file('scripts/perf/client'))
+
+// The plain Java modules whose classes are merged into the production jar.
+configurations {
+    bundled {
+        canBeConsumed = false
+        transitive = false
+    }
+}
+
+dependencies {
+    implementation project(':core')
+    implementation project(':luabridge')
+    bundled project(':core')
+    bundled project(':luabridge')
+
+    // Simple Voice Chat: optional. The harness's voice probe talks to it, through the API only.
+    compileOnly "de.maxhenkel.voicechat:voicechat-api:${voicechat_api_version}"
+    clientshotsCompileOnly "de.maxhenkel.voicechat:voicechat-api:${voicechat_api_version}"
+}
+
+// The screenshot run's system properties from the -P switches, the same ones for both loaders.
+// -PuiShots: the screen tests; -PcellShots (with -PcellOnly=groups): the phone checks; -PtourShots (with
+// -PtourSizes, -PtourOnly, -PtourPictures, -PtourSites): every screen measured and pictured (see ScreenTour);
+// -PfaxShots: the fax screen and a printed page; -PplansOnly with -PuiShots: only the router's Plans page;
+// -PblockShots (with -PblockOnly=family,states,mounted,accents,cables,close,items,live): every block, state and
+// item photographed (see BlockShots); -PdemoLook=WORLDFOLDER: a copy of a world, photographed (see DemoLook); -Pdev2Shots (with -Pdev2Only=sim,locker): the SIM card and the locker, played through (see Dev2Shots).
+ext.clientShotProperties = { String reportFolder ->
+    def reports = { String sub -> rootProject.file("${reportFolder}${sub}").absolutePath }
+    def properties = [:]
+    if (project.hasProperty('blockShots')) {
+        properties['trunkline.blocks'] = reports('/blocks')
+        if (project.hasProperty('blockOnly')) properties['trunkline.blocks.only'] = "${project.property('blockOnly')}".toString()
+    }
+    else if (project.hasProperty('dev2Shots')) {
+        properties['trunkline.dev2'] = reports('/dev2')
+        if (project.hasProperty('dev2Only')) properties['trunkline.dev2.only'] = "${project.property('dev2Only')}".toString()
+    }
+    else if (project.hasProperty('demoLook')) {
+        properties['trunkline.demolook'] = reports('/demolook')
+        properties['trunkline.demolook.world'] = "${project.property('demoLook')}".toString()
+    }
+    else if (project.hasProperty('lockShots')) {
+        properties['trunkline.lockcheck'] = reports('/lock')
+        if (project.hasProperty('lockOnly')) properties['trunkline.lockcheck.only'] = "${project.property('lockOnly')}".toString()
+    }
+    else if (project.hasProperty('uiShots')) properties['trunkline.ui'] = reports('/ui2')
+    else if (project.hasProperty('cellShots')) properties['trunkline.cell'] = reports('/cell')
+    else if (project.hasProperty('tourShots')) {
+        properties['trunkline.tour'] = reports('/tour')
+        ['sizes', 'only', 'pictures', 'sites'].each { name ->
+            def key = 'tour' + name.capitalize()
+            if (project.hasProperty(key)) properties["trunkline.tour.${name}".toString()] = "${project.property(key)}".toString()
+        }
+    }
+    else if (project.hasProperty('guiShots')) {
+        properties['trunkline.gui'] = reports('/gui')
+        if (project.hasProperty('guiOnly')) properties['trunkline.gui.only'] = "${project.property('guiOnly')}".toString()
+        if (project.hasProperty('guiSize')) properties['trunkline.gui.size'] = "${project.property('guiSize')}".toString()
+    }
+    else if (project.hasProperty('faxShots')) properties['trunkline.fax'] = reports('/fax')
+    else properties['trunkline.shots'] = reports('')
+    if (project.hasProperty('plansOnly')) properties['trunkline.plansOnly'] = 'true'
+    if (project.hasProperty('cellOnly')) properties['trunkline.cell.only'] = "${project.property('cellOnly')}".toString()
+    return properties
+}
+
+tasks.withType(ProcessResources).configureEach {
+    // A resource which both common/ and the loader provide is a build error.
+    duplicatesStrategy = DuplicatesStrategy.FAIL
+    def modVersion = project.version
+    inputs.property 'version', modVersion
+    filesMatching(['fabric.mod.json', 'META-INF/neoforge.mods.toml']) { expand 'version': modVersion }
+    // Project links, from repo_url in gradle.properties; none while it is empty.
+    def repo = (findProperty('repo_url') ?: '').toString().trim().replaceAll('/+$', '')
+    inputs.property 'repoUrl', repo
+    filesMatching('fabric.mod.json') {
+        filter { String line ->
+            repo && line.trim().startsWith('"license"')
+                    ? "  \"contact\": {\"homepage\": \"${repo}\", \"issues\": \"${repo}/issues\", \"sources\": \"${repo}\"},\n${line}".toString()
+                    : line
+        }
+    }
+    filesMatching('META-INF/neoforge.mods.toml') {
+        filter { String line ->
+            if (repo && line.startsWith('license')) return "${line}\nissueTrackerURL = \"${repo}/issues\"".toString()
+            if (repo && line == 'modId = "trunkline"') return "${line}\ndisplayURL = \"${repo}\"".toString()
+            line
+        }
+    }
+}
+
+tasks.named('jar', Jar) {
+    // A class provided twice is a build error, not a silent overwrite.
+    duplicatesStrategy = DuplicatesStrategy.FAIL
+    from(configurations.bundled.elements.map { jars -> jars.collect { zipTree(it.asFile) } }) {
+        exclude 'META-INF/MANIFEST.MF'
+    }
+    from rootProject.file('LICENSE')
+}
+
+// The GameTests use examples/business: its modules on every computer's rom, and the whole package there too,
+// from where a test copies it to a computer's disk as a player would.
+tasks.matching { it.name == 'processGametestResources' }.configureEach {
+    from(rootProject.file('examples/business/biz')) { into 'data/computercraft/lua/rom/modules/main/biz' }
+    from(rootProject.file('examples/business')) { into 'data/computercraft/lua/rom/trunkline-test/business' }
+    // Server programs which are not in the jar: a test copies the folder it needs to /pkg, as their READMEs say.
+    ['desk', 'exchange', 'mail', 'members', 'netadmin', 'print', 'provider', 'hosting', 'search'].each { name ->
+        from(rootProject.file("examples/$name")) {
+            into "data/computercraft/lua/rom/trunkline-test/$name"
+            exclude 'tests/**'
+        }
+    }
+}
+
+// The screen tests' computers are a telephone exchange too: the example program, on their rom.
+tasks.matching { it.name == 'processClientshotsResources' }.configureEach {
+    from(rootProject.file('examples/exchange')) { into 'data/computercraft/lua/rom/trunkline-test/exchange' }
+}
+
+// Keep the voice chat UDP socket on loopback during tests.
+tasks.matching { it.name == 'runGametest' }.configureEach {
+    def config = file('run/gametest/config/voicechat/voicechat-server.properties')
+    doFirst {
+        if (!config.exists()) {
+            config.parentFile.mkdirs()
+            config.text = 'bind_address=127.0.0.1\n'
+        }
+    }
+}
+
+tasks.named('assemble') { dependsOn 'serverTestJar' }
+
+tasks.named('check') {
+    dependsOn 'compileExampleJava', 'compileGametestJava', 'compileClientshotsJava', 'verifyJar'
+}
+
+// ApiShapesGameTests compares what computers get with the API reference's data.
+tasks.named('processGametestResources') {
+    from(rootProject.file('docs/api/generated/api.json')) { into 'trunkline-api' }
+}

@@ -1,0 +1,198 @@
+# The views of blocks, each on the grass south of the town of town/, which stands behind it (the camera looks north).
+wiki origin 41984 0
+wait 60
+town
+wait 40
+wiki cmd fill ~40 ~0 ~49 ~66 ~0 ~66 minecraft:air
+wiki camera 54.52 0.25 58.28 53.20 0.40 56.50
+wait 20
+wiki cmd setblock ~52 ~0 ~56 computercraft:computer_advanced[facing=south]
+wiki place 53 0 56 trunkline:network_interface
+wiki place 54 0 56 trunkline:copper_cable
+wiki place 55 0 56 trunkline:copper_cable
+wait 120
+wiki shot scene interface-beside-computer
+wiki camera 52.15 0.08 58.15 53.60 0.30 56.50
+wait 20
+wait 120
+wiki shot scene nic-beside-computer
+wiki origin 43008 0
+wait 60
+town
+wait 40
+wiki cmd fill ~40 ~0 ~49 ~66 ~0 ~66 minecraft:air
+wiki camera 55.00 0.61 59.47 55.00 0.30 56.50
+wait 20
+wiki place 52 0 56 trunkline:router
+wiki place 53 0 56 trunkline:copper_cable
+wiki place 54 0 56 trunkline:copper_cable
+wiki place 55 0 56 trunkline:copper_cable
+wiki place 56 0 56 trunkline:copper_cable
+wiki place 57 0 56 trunkline:network_interface
+wiki cmd setblock ~58 ~0 ~56 computercraft:computer_advanced[facing=south]
+wait 120
+wiki shot scene copper-run
+wiki origin 44032 0
+wait 60
+town
+wait 40
+wiki cmd fill ~40 ~0 ~49 ~66 ~0 ~66 minecraft:air
+wiki camera 52.50 2.75 59.79 52.50 0.00 55.50
+wait 20
+wiki place 52 0 56 trunkline:network_switch
+wiki place 51 0 56 trunkline:copper_cable
+wiki place 50 0 56 trunkline:copper_cable
+wiki place 49 0 56 trunkline:network_interface
+wiki cmd setblock ~48 ~0 ~56 computercraft:computer_advanced[facing=south]
+wiki place 53 0 56 trunkline:copper_cable
+wiki place 54 0 56 trunkline:copper_cable
+wiki place 55 0 56 trunkline:network_interface
+wiki cmd setblock ~56 ~0 ~56 computercraft:computer_advanced[facing=south]
+wiki place 52 0 55 trunkline:copper_cable
+wiki place 52 0 54 trunkline:copper_cable
+wiki place 52 0 53 trunkline:network_interface
+wiki cmd setblock ~52 ~0 ~52 computercraft:computer_advanced[facing=south]
+wait 120
+wiki shot scene switch-branch
+wiki origin 45056 0
+wait 60
+town
+wait 40
+wiki cmd fill ~40 ~0 ~49 ~66 ~0 ~66 minecraft:air
+wiki camera 53.32 0.54 58.64 52.00 0.30 56.00
+wait 20
+wiki cmd setblock ~52 ~0 ~56 computercraft:computer_advanced[facing=south]
+wiki place 53 0 56 trunkline:network_interface
+wiki place 54 0 56 trunkline:copper_cable
+wiki place 55 0 56 trunkline:copper_cable
+wiki place 51 0 56 trunkline:server_rack
+wait 120
+wiki shot scene server-with-rack
+wiki origin 46080 0
+wait 60
+town
+wait 40
+wiki cmd fill ~40 ~0 ~49 ~66 ~0 ~66 minecraft:air
+wiki camera 58.03 2.43 62.67 52.50 3.00 56.50
+wait 20
+wiki place 52 0 56 trunkline:radio_tower
+wiki place 52 1 56 trunkline:tower_mast
+wiki place 52 2 56 trunkline:tower_mast
+wiki place 52 3 56 trunkline:tower_mast
+wiki place 52 4 56 trunkline:tower_mast
+wiki place 52 5 56 trunkline:tower_mast
+wiki place 53 0 56 trunkline:copper_cable
+wiki place 54 0 56 trunkline:copper_cable
+wait 120
+wiki shot scene radio-tower-masts
+wiki shot scene tower-with-masts
+wiki origin 47104 0
+wait 60
+town
+wait 40
+wiki cmd fill ~40 ~0 ~49 ~66 ~0 ~66 minecraft:air
+wiki camera 62.00 6.00 66.00 62.00 1.50 52.00
+wait 20
+wiki place 52 0 56 trunkline:radio_tower
+wiki place 52 1 56 trunkline:tower_mast
+wiki place 52 2 56 trunkline:tower_mast
+wiki place 52 3 56 trunkline:tower_mast
+wiki place 52 4 56 trunkline:tower_mast
+wiki place 66 0 50 trunkline:radio_tower
+wiki place 66 1 50 trunkline:tower_mast
+wiki place 66 2 50 trunkline:tower_mast
+wiki place 66 3 50 trunkline:tower_mast
+wiki place 66 4 50 trunkline:tower_mast
+wait 120
+wiki shot scene two-towers
+wiki origin 48128 0
+wait 60
+town
+wait 40
+wiki cmd fill ~40 ~0 ~49 ~66 ~0 ~66 minecraft:air
+wiki camera 53.44 0.19 57.68 52.00 0.90 56.00
+wait 20
+wiki cmd setblock ~52 ~0 ~56 minecraft:spruce_slab[type=top]
+wiki cmd setblock ~53 ~0 ~56 minecraft:spruce_slab[type=top]
+wiki place 52 1 56 trunkline:phone[facing=south]
+wiki place 52 1 55 trunkline:copper_cable
+wiki place 52 0 55 trunkline:copper_cable
+wiki place 52 0 54 trunkline:copper_cable
+wiki cmd summon armor_stand ~51 ~0 ~56 {ShowArms:1b,NoBasePlate:1b,Rotation:[-60f,0f]}
+wait 120
+wiki shot scene desk-phone
+wiki origin 49152 0
+wait 60
+town
+wait 40
+wiki cmd fill ~40 ~0 ~49 ~66 ~0 ~66 minecraft:air
+wiki camera 53.94 0.64 59.60 51.70 0.80 56.00
+wait 20
+wiki cmd fill ~48 ~0 ~54 ~55 ~3 ~54 minecraft:spruce_planks
+wiki cmd fill ~48 ~0 ~55 ~48 ~3 ~59 minecraft:spruce_planks
+wiki cmd setblock ~53 ~0 ~55 minecraft:spruce_slab[type=top]
+wiki place 53 1 55 trunkline:phone[facing=south]
+wiki place 52 1 55 trunkline:patch_cable[sides=north]
+wiki place 52 0 55 trunkline:patch_cable[sides=down_north]
+wiki place 51 0 55 trunkline:patch_cable[sides=down]
+wiki place 50 0 55 trunkline:patch_cable[sides=down]
+wiki place 49 0 55 trunkline:patch_cable[sides=down]
+wiki place 49 0 56 trunkline:patch_cable[sides=down]
+wiki place 49 0 57 trunkline:patch_cable[sides=down_west]
+wiki place 49 1 57 trunkline:patch_cable[sides=west]
+wiki place 49 2 57 trunkline:patch_cable[sides=west]
+wiki cmd setblock ~52 ~2 ~58 minecraft:light[level=12]
+wait 120
+wiki shot scene patch-room
+wiki origin 50176 0
+wait 60
+town
+wait 40
+wiki cmd fill ~40 ~0 ~49 ~66 ~0 ~66 minecraft:air
+wiki camera 48.50 2.36 59.60 52.50 1.40 56.00
+wait 20
+wiki cmd fill ~46 ~0 ~55 ~58 ~0 ~57 minecraft:spruce_planks
+wiki cmd fill ~46 ~1 ~54 ~58 ~1 ~54 minecraft:spruce_fence
+wiki cmd fill ~46 ~1 ~58 ~58 ~1 ~58 minecraft:spruce_fence
+wiki cmd fill ~46 ~0 ~54 ~46 ~0 ~58 minecraft:spruce_log[axis=z]
+wiki cmd fill ~49 ~0 ~54 ~49 ~0 ~58 minecraft:spruce_log[axis=z]
+wiki cmd fill ~55 ~0 ~54 ~55 ~0 ~58 minecraft:spruce_log[axis=z]
+wiki cmd fill ~58 ~0 ~54 ~58 ~0 ~58 minecraft:spruce_log[axis=z]
+wiki cmd setblock ~52 ~1 ~58 computercraft:computer_advanced[facing=west]
+wiki cmd setblock ~52 ~1 ~55 minecraft:iron_door[half=lower,facing=east]
+wiki cmd setblock ~52 ~2 ~55 minecraft:iron_door[half=upper,facing=east]
+wiki cmd setblock ~52 ~1 ~56 minecraft:iron_door[half=lower,facing=east]
+wiki cmd setblock ~52 ~2 ~56 minecraft:iron_door[half=upper,facing=east]
+wiki cmd setblock ~52 ~1 ~57 minecraft:iron_door[half=lower,facing=east]
+wiki cmd setblock ~52 ~2 ~57 minecraft:iron_door[half=upper,facing=east]
+wait 120
+wiki shot scene toll-bridge
+wiki origin 51200 0
+wait 60
+town
+wait 40
+wiki cmd fill ~40 ~0 ~49 ~66 ~0 ~66 minecraft:air
+wiki camera 55.35 1.22 59.30 52.80 0.50 56.60
+wait 20
+wiki cmd fill ~50 ~0 ~56 ~55 ~2 ~56 minecraft:stone_bricks
+wiki cmd setblock ~52 ~0 ~56 minecraft:iron_door[half=lower,facing=north]
+wiki cmd setblock ~52 ~1 ~56 minecraft:iron_door[half=upper,facing=north]
+wiki cmd setblock ~52 ~0 ~57 minecraft:redstone_wire
+wiki cmd setblock ~53 ~0 ~57 minecraft:redstone_wire
+wiki cmd setblock ~54 ~0 ~57 computercraft:computer_advanced[facing=east]
+wait 120
+wiki shot scene ticket-door
+wiki origin 52224 0
+wait 60
+town
+wait 40
+wiki cmd fill ~40 ~0 ~49 ~66 ~0 ~66 minecraft:air
+wiki camera 56.50 1.64 60.10 56.50 0.40 56.50
+wait 80
+wiki place 52 0 56 trunkline:network_switch[facing=south,lights=off]
+wiki cmd setblock ~54 ~0 ~56 trunkline:network_switch[facing=south,lights=setup]
+wiki place 56 0 56 trunkline:network_switch[facing=south,lights=idle]
+wiki place 58 0 56 trunkline:network_switch[facing=south,lights=busy]
+wiki place 60 0 56 trunkline:network_switch[facing=south,lights=fault]
+wait 3
+wiki shot scene status-lights

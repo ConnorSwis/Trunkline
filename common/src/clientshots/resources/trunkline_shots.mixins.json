@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "package": "dev.trunkline.shots.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["NoMicrophoneMixin", "NoSendMixin", "NoPermissionPromptMixin", "FrameTimeMixin", "DrawCountMixin",
+    "ScreenDrawsMixin", "TextMeasureMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

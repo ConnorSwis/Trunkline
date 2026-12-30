@@ -1,0 +1,74 @@
+<title>Dialler</title>
+
+<section id="pad">
+  <h1>Dialler</h1>
+  <p><a href="#recents">Recent calls</a> | <a href="#contacts">Contacts</a> | <a href="#quiet">Quiet</a></p>
+  <form action="tel:">
+    <input name="number" placeholder="Number">
+    <button>Call</button>
+  </form>
+</section>
+
+<section id="recents">
+  <p><a href="#pad">Back</a></p>
+  <h2>Recent calls</h2>
+  <phone-list of="recents">
+    <p><b>{name}</b> {mark} - {direction}, {time}</p>
+    <p><a href="tel:{number}">Call</a> | <a href="#one?peer={number}">More</a>
+      | <a href="trunkline:delete?recent={id}">Remove</a></p>
+  </phone-list>
+  <p><a href="#recents?page={next}">Older</a></p>
+</section>
+
+<section id="one">
+  <p><a href="#recents">Back</a></p>
+  <h2>{peer_name}</h2>
+  <p>{peer}</p>
+  <p><a href="tel:{peer}">Call</a> | <a href="sms:{peer}">Text</a></p>
+  <p><a href="trunkline:block?number={peer}">Block</a> |
+    <a href="trunkline:block?number={peer}&amp;on=0">Unblock</a></p>
+  <form action="trunkline:contact">
+    <input type="hidden" name="number" value="{peer}">
+    <input name="name" placeholder="Name">
+    <button>Save as contact</button>
+  </form>
+</section>
+
+<section id="contacts">
+  <p><a href="#pad">Back</a> | <a href="#edit">New contact</a></p>
+  <h2>Contacts</h2>
+  <phone-list of="contacts">
+    <p><b>{name}</b> {number}</p>
+    <p><a href="tel:{number}">Call</a> |
+      <a href="#edit?id={id}&amp;name={name}&amp;number={number}&amp;note={note}">Edit</a></p>
+  </phone-list>
+  <p><a href="#contacts?page={next}">More</a></p>
+</section>
+
+<section id="edit">
+  <p><a href="#contacts">Back</a></p>
+  <form action="trunkline:contact">
+    <input type="hidden" name="id" value="{id}">
+    <input name="name" placeholder="Name" value="{name}">
+    <input name="number" placeholder="Number" value="{number}">
+    <input name="note" placeholder="Note" value="{note}">
+    <button>Save</button>
+  </form>
+  <p><a href="trunkline:delete?contact={id}">Delete this contact</a></p>
+</section>
+
+<section id="quiet">
+  <p><a href="#pad">Back</a></p>
+  <h2>Quiet</h2>
+  <p><a href="trunkline:quiet?on=1">Do not disturb</a> | <a href="trunkline:quiet?on=0">Ring again</a></p>
+  <form action="trunkline:forward">
+    <input name="to" placeholder="Forward calls to">
+    <p>When</p>
+    <select name="mode">
+      <option value="always">always</option>
+      <option value="fallback">when not answered</option>
+      <option value="off">off</option>
+    </select>
+    <button>Set forwarding</button>
+  </form>
+</section>

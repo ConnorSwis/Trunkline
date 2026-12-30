@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " H ",
+    "BRB",
+    "ICI"
+  ],
+  "key": {
+    "H": {
+      "item": "trunkline:handset"
+    },
+    "B": {
+      "item": "minecraft:stone_button"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "C": {
+      "item": "trunkline:copper_cable"
+    }
+  },
+  "result": {
+    "id": "trunkline:phone",
+    "count": 1
+  }
+}

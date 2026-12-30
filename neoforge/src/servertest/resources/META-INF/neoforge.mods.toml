@@ -1,0 +1,15 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "trunkline_servertest"
+version = "${version}"
+displayName = "Trunkline server test helper"
+
+[[dependencies.trunkline_servertest]]
+modId = "trunkline"
+type = "required"
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "BOTH"

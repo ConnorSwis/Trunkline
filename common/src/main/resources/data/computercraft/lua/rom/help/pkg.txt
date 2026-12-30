@@ -1,0 +1,22 @@
+pkg shares programs, site templates and themes between computers.
+
+Get something:
+ pkg list shop.craft
+ pkg install shop.craft/till
+ pkg update
+ pkg remove till
+
+Examples come with the mod:
+ pkg list examples
+ pkg install examples/bank
+
+A program can do everything your computer can. Install only from someone you trust. pkg never updates by itself and asks before touching a file you changed.
+
+Share your own:
+ 1 run a website with https
+   (help webd, help cert)
+ 2 pkg publish till.lua
+   or a folder of files
+ 3 tell others the command
+
+A new release needs a new version number.

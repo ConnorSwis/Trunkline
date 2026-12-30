@@ -1,0 +1,14 @@
+# A fax machine on an office desk in the town hall, for the website.
+town
+wait 40
+wiki cmd fill ~56 ~0 ~7 ~58 ~0 ~7 minecraft:spruce_slab[type=top]
+wiki cmd setblock ~56 ~1 ~7 minecraft:lantern
+wiki cmd setblock ~58 ~1 ~7 minecraft:potted_fern
+wiki cmd setblock ~58 ~0 ~8 minecraft:spruce_stairs[facing=south]
+wiki place 57 1 7 trunkline:fax_machine[facing=south]
+wiki place 57 1 6 trunkline:copper_cable
+wiki cmd setblock ~57 ~3 ~8 minecraft:light[level=15]
+wiki cmd time set 6000
+wiki camera 58.3 0.35 8.9 56.9 1.15 7.2
+wait 300
+photo site-fax

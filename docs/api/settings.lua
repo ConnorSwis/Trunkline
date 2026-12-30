@@ -1,0 +1,220 @@
+---@meta _
+--- Kind: types
+--- On: computer, turtle
+---
+--- Settings files in `/etc`. Each is a Lua table as `textutils.serialise` writes it. A daemon reads its file when
+--- it starts unless said otherwise. Also: `/etc/service.cfg` (see `trunkline.service`), `/etc/hooks.cfg` (a list of
+--- `trunkline.hooks.Subscriber`), `/etc/pkg.cfg` (see `trunkline.pkg.Record`), `/etc/sim.cfg` (networks written to SIM
+--- cards). The files of the mail, phone, print, hosting, member and desk servers follow below.
+
+--- `/etc/webd.cfg`, the web server. Without a `default` and `sites`, `/www` is served.
+--- Example: { port = 80, log = "/srv/webd/access.log", default = { root = "/www" } }
+---@class trunkline.cfg.Webd
+---@field port? integer  Default 80.
+---@field securePort? integer  Default 443.
+---@field log? string  Default `/srv/webd/access.log`.
+---@field default? trunkline.cfg.Site|string  The site for any other name; a string is its folder. Default: `/www` when there are no `sites`.
+---@field sites? table<string, trunkline.cfg.Site|string>  By host name. Default: none.
+---@field rate? table|boolean  `{requests, per}` for each client; false switches it off. Default 60 in 10 s.
+---@field maxClients? integer  Default: the server's own.
+---@field maxBody? integer  Bytes. Default: the server's own.
+
+--- One site of `webd.cfg`.
+--- Example: { root = "/www", secure = true, redirect = true }
+---@class trunkline.cfg.Site
+---@field root? string  Default `/www`.
+---@field secure? boolean  Also serve over https with the name's certificate. Default false.
+---@field redirect? boolean  Send plain visitors to https. Default false.
+---@field host? string  Default site only: the certificate's name. Default: the only stored one.
+---@field content? string  Folder of releases (`site content`). Default: none.
+---@field errors? table<integer, string>  Status to error page. Default `errors/<status>.html`.
+---@field log? string  A file for this site's lines. Default: the server's log.
+
+--- `/etc/dnsd.cfg`, the name server. Read again within 2 s of a change.
+--- Example: { port = 53, recursive = true, roots = { "10.255.0.53" }, zones = {}, log = "/srv/dnsd/dnsd.log" }
+---@class trunkline.cfg.Dnsd
+---@field port? integer  Default 53.
+---@field recursive? boolean  Also answer for other zones. Default true.
+---@field roots? string[]  Default `{ "10.255.0.53" }`.
+---@field zones? table<string, table>  Zone name to its records, as `dnsd add` writes them. Default: none.
+---@field log? string  Default `/srv/dnsd/dnsd.log`.
+---@field rate? table|boolean  `{queries, per}` for each client; false switches it off. Default 100 in 10 s.
+
+--- `/etc/ircd.cfg`, the chat server.
+--- Example: { name = "chat.mc", port = 6667, motd = "Welcome." }
+---@class trunkline.cfg.Ircd
+---@field name? string  Server name. Default: from this computer.
+---@field port? integer  Default 6667.
+---@field motd? string  Default: none.
+---@field data? string  Folder. Default `/srv/ircd`.
+---@field password? table  Password record (`ircd password`). Default: none.
+---@field opers? table<string, table>  Operator records (`ircd oper`). Default: none.
+---@field quota? integer  Bytes the folder may take. Default 196608.
+---@field maxClients? integer  Default 40.
+---@field maxPerAddress? integer  Connections. Default 4.
+---@field maxChannels? integer  Default 64.
+---@field maxChannelsPerUser? integer  Default 10.
+---@field maxAccounts? integer  Default 200.
+---@field maxRegisteredChannels? integer  Default 48.
+---@field maxChannelsPerFounder? integer  Default 5.
+---@field maxBans? integer  Of one channel. Default 32.
+---@field maxAccess? integer  Entries of one channel's access list. Default 32.
+---@field maxSendQueue? integer  Bytes waiting for one client. Default 49152.
+---@field maxInputLines? integer  Lines waiting from one client. Default 30.
+---@field floodBurst? integer  Lines at once. Default 12.
+---@field floodRate? integer  Lines a second. Default 3.
+---@field pingInterval? integer  Seconds. Default 45.
+---@field pingTimeout? integer  Seconds. Default 100.
+---@field registrationTimeout? integer  Seconds to sign on. Default 40.
+---@field authAttempts? integer  Failed sign-ins for each address a minute. Default 6.
+---@field registrationsPerHour? integer  New accounts for each address. Default 5.
+
+--- `/etc/certd.cfg`, a certificate authority.
+--- Example: { host = "ca.mc" }
+---@class trunkline.cfg.Certd
+---@field host string  The authority's name.
+
+--- `/etc/certsign.cfg`: certificates this computer keeps renewed for other computers. At most 32.
+--- Example: { entries = { { host = "shop.mc", provider = "host.mc", tenant = "ann", pub = "00ff", expires = 1798342923, life = 86400 } } }
+---@class trunkline.cfg.CertSign
+---@field entries trunkline.cfg.Delegation[]
+
+--- One name signed for elsewhere.
+--- Example: { host = "shop.mc", provider = "host.mc", tenant = "ann", pub = "00ff", expires = 1798342923, life = 86400 }
+---@class trunkline.cfg.Delegation
+---@field host string
+---@field provider? string  Missing when not through a host.
+---@field tenant? string  Missing when not for a tenant.
+---@field pub string  The other computer's public key.
+---@field expires integer
+---@field life integer  Seconds.
+
+--- `/etc/trunkline.cfg`.
+--- Example: { autoRenew = { domains = true, certificates = false } }
+---@class trunkline.cfg.Trunkline
+---@field autoRenew? trunkline.cfg.AutoRenew  Default: both on.
+
+--- What is renewed by itself. Each is on unless false.
+--- Example: { domains = true, certificates = false }
+---@class trunkline.cfg.AutoRenew
+---@field domains? boolean  Default true.
+---@field certificates? boolean  Default true.
+
+--- `/etc/links.cfg`: links shown at the foot of pages of `trunkline.layout`, at most 8, as `{text, url}` pairs.
+--- Example: { { "Map", "https://map.mc/" } }
+---@alias trunkline.cfg.Links string[][]
+
+--- `/etc/eventd.cfg`.
+--- Example: { unlock = { back = "admin password" } }
+---@class trunkline.cfg.Eventd
+---@field unlock? table<string, string>  Peripheral name to the password which unlocks it. Default: none.
+
+--- `/etc/sim.cfg`.
+--- Example: { wifi = { { name = "Town", password = "open sesame" } } }
+---@class trunkline.cfg.Sim
+---@field wifi trunkline.sim.Wifi[]  At most 16 networks written to cards before.
+
+--- `/etc/site.cfg`, written by the `site` program.
+--- Example: { current = "/www", folders = { ["/www"] = { name = "www", template = "home", domain = "ann.mc" } } }
+---@class trunkline.cfg.SiteTool
+---@field current? string  The folder being worked on. Missing before `site new`.
+---@field folders table<string, trunkline.cfg.SiteEntry>
+---@field remotes? table<string, string>  Access tokens for sites elsewhere. Missing before `site join`.
+
+--- One site the `site` program knows.
+--- Example: { name = "www", template = "home", domain = "ann.mc" }
+---@class trunkline.cfg.SiteEntry
+---@field name string  Names its data folder `/srv/sites/<name>`.
+---@field template? string  Missing on a folder which `site use` took up.
+---@field domain? string  Missing when none was given.
+---@field content? string  Folder of releases. Missing unless `site content`.
+
+--- `/etc/membersd.cfg`, the members server. `membersd init` writes it. <!-- extras-only -->
+--- Example: { domain = "acme.mc", host = "members.acme.mc", data = "/srv/members", port = 4433, open = false, numbers = { first = 600, last = 999 }, iterations = 4000, secondStep = "off", confirm = false }
+---@class trunkline.cfg.Membersd
+---@field domain string  Default "", until `membersd init`.
+---@field host string  The name services connect to. Default "".
+---@field data string  Folder. Default `/srv/members`.
+---@field port integer  Default 4433.
+---@field open boolean  Sign-up without an invitation. Default false.
+---@field numbers table  `{first, last}` phone numbers. Default 600 to 999.
+---@field iterations integer  Of password hashing. Default: that of `trunkline.auth`.
+---@field secondStep "off"|"mail"|"phone"  A code at web sign-in. Default "off".
+---@field confirm boolean  Members may confirm their address and number. Default false.
+
+--- `/etc/maild.cfg`, the mail server. <!-- extras-only -->
+--- Example: { port = 25, domains = { "farm.mc" } }
+---@class trunkline.cfg.Maild
+---@field port? integer  Default 25.
+---@field domains? string[]  Default none.
+---@field aliases? table<string, string[]>  Address to addresses. Default none.
+---@field data? string  Default `/srv/maild`.
+---@field log? string  Default `/srv/maild/maild.log`.
+---@field quota? integer  Bytes per mailbox. Default 131072.
+---@field maxMessages? integer  Per mailbox. Default 200.
+---@field submitLimit? integer  Messages per account in `submitWindow`. Default 30.
+---@field submitWindow? integer  Seconds. Default 600.
+---@field deliverLimit? integer  Deliveries per source address per minute. Default 60.
+---@field queueLimit? integer  Waiting messages. Default 48.
+---@field queuePerAccount? integer  Default 12.
+---@field reserve? integer  Free bytes new mail must leave. Default 16384.
+---@field retry? integer[]  Seconds. Default `{ 60, 300, 900, 3600 }`.
+---@field expire? integer  Seconds. Default 86400.
+---@field timeout? integer  Seconds per step with another server. Default 10.
+---@field iterations? integer  Of password hashing. Default: that of `trunkline.auth`.
+
+--- `/etc/pbxd.cfg`, the phone exchange. Set it with `pbxd` commands. <!-- extras-only -->
+--- Example: { domain = "acme.mc", port = 5060, hookFail = "allow", signup = { enabled = true, first = 1000, last = 1999, perAddress = 2 } }
+---@class trunkline.cfg.Pbxd
+---@field domain? string  Default "".
+---@field port? integer  Default 5060.
+---@field expires? integer  Seconds of a registration, 10 to 3600. Default 120.
+---@field ringSeconds? integer  5 to 45. Default 20.
+---@field accounts? table<string, table>  Login records. Default none.
+---@field numbers? table<string, table>  Number to `{account}`. Default none.
+---@field groups? table<string, table>  Number to `{members}`. Default none.
+---@field forwards? table<string, table>  Number to `{to, when = "always"|"fallback"}`. Default none.
+---@field trunks? table<string, table>  Prefix to `{domain}`. Default none.
+---@field aliases? table<string, string>  Default none.
+---@field suspended? table<string, boolean>  Default none.
+---@field queues? table<string, table>  Default none.
+---@field menus? table<string, table>  Default none.
+---@field hook? string  File name in the data folder. Default `hook.lua` (see `trunkline.hook.File`).
+---@field hookFail? "allow"|"refuse"  Default "allow".
+---@field pickup? boolean  `*8` takes a ringing call. Default false.
+---@field phoneForwards? boolean  Phones may forward. Default true.
+---@field signup? table  `{enabled, first, last, perAddress}`. Default off, 1000 to 1999, 2.
+---@field records? boolean  Keep call records. Default true.
+
+--- `/etc/printd.cfg`, the print server. <!-- extras-only -->
+--- Example: { name = "Desk", port = 631, access = "networks", networks = {}, accounts = {}, price = 0, domain = "" }
+---@class trunkline.cfg.Printd
+---@field name? string  1 to 32 plain characters. Default "Printer".
+---@field port? integer  Default 631.
+---@field access? "open"|"networks"|"accounts"  Default "networks".
+---@field networks? string[]  `a.b.c.d/n`, at most 16. Default: this computer's own.
+---@field accounts? table<string, table>  At most 64 login records. Default none.
+---@field price? integer  Per page; above 0 jobs wait for release. Default 0.
+---@field domain? string  Default "".
+
+--- `/etc/hostd.cfg`, rented web space. <!-- extras-only -->
+--- Example: { domain = "web.mc", quota = 24576, maxCustomers = 20, price = 0, days = 30, open = true }
+---@class trunkline.cfg.Hostd
+---@field domain? string  Without it the host cannot be reached.
+---@field port? integer  Of the web server. Default: that of `webd`.
+---@field quota? integer  Bytes per customer. Default 24576.
+---@field maxCustomers? integer  Default 20.
+---@field price? integer  Above 0: a site is open only while it has time. Default 0.
+---@field days? integer  What one payment gives, with `biz.hostshop`. Default 30.
+---@field open? boolean  New accounts. Default true.
+---@field members? boolean  false switches the domain's members off. Default: on.
+---@field signInWith? string  Members host of another domain. Default none.
+
+--- `/etc/desk.cfg`, the desk. <!-- extras-only -->
+--- Example: { remote = false, approvals = false, data = "/srv/desk" }
+---@class trunkline.cfg.Desk
+---@field remote? boolean  Pages from afar. Default false.
+---@field approvals? boolean  Dangerous actions from afar are confirmed on the phone. Default false.
+---@field data? string  Folder. Default `/srv/desk`.
+---@field title? string  Default none.
+---@field routerPassword? string  Default none.

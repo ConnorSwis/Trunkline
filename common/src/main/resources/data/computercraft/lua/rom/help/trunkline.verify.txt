@@ -1,0 +1,5 @@
+require("trunkline.verify")
+
+Sends a code to an e-mail address or phone number and checks what was typed back. By mail, run 'mail login' first.
+
+verify.start(target), verify.check(id, typed)

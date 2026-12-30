@@ -1,0 +1,9 @@
+<?lua layout("_layout.lhtml") ?>
+<h2>Messages</h2>
+<?lua if #list == 0 then ?><p>None yet.</p><?lua end ?>
+<?lua for i, m in ipairs(list) do ?>
+<?lua if i > 1 then ?><hr><?lua end ?>
+<p><b><?= m.from ?></b></p>
+<p><?= m.text ?></p>
+<?lua end ?>
+<?raw pages.links ?>

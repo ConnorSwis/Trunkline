@@ -1,0 +1,24 @@
+membersd: one account for a whole domain. A member signs in to mail, the phone exchange, chat, printing and web sites with the same name and password.
+
+Set it up:  membersd init acme.craft
+Keep it running:  service enable membersd /pkg/members/membersd.lua
+
+People:
+  membersd add              add someone now
+  membersd invite [name]    a code they use themselves, once, within 7 days
+  membersd people           the full-screen list
+  membersd suspend <name>   signed out within a minute
+  membersd remove <name>    asks what happens to their mail
+  membersd roles <name> owner|staff|member|..
+
+Services join with a code from here:  membersd code mail
+then on their computer:  maild members join acme.craft <code>
+(likewise ircd, printd, webd and a phone company program). On this computer itself:  membersd local mail
+
+Codes (off unless you switch them on):
+  membersd secondstep mail  ask for a code too at web sign-in (or phone, or off)
+  membersd confirm on       members can confirm their mail and number
+This computer sends them: run 'mail login' here, or set up 'phone'.
+
+Pages: https://members.acme.craft/account. Beside webd run  membersd mount <site dir>.
+Guide: docs/MEMBERS.md

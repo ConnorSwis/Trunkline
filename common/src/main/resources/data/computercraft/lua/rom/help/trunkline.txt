@@ -1,0 +1,14 @@
+Trunkline is a computer network for CC: Tweaked: addresses, routers, names, web, mail and phones.
+
+Start here:
+  help trunkline-start    which blocks to place and how
+  netsetup     join the network and name this computer
+  diagnose <name>    what is wrong, step by step
+  help exchange      telephone numbers: who gives them
+  trunkline    the main programs
+  trunkline all    every program
+  webd         a web server
+
+More help: trunkline-start, netsetup, line, diagnose, mail, service, browser, webd, dnsd, phone, sim, printd, lpr, trunkline-web, cert, certd, domain, ip, ping, route, traceroute, nslookup, netstat. Libraries: help trunkline.net (and so on for each module).
+
+The mod brings the tools, not finished servers. Mail, chat, printing, shared accounts, hosting, a desk and search are example packages in examples/ of Trunkline's source.

@@ -1,0 +1,5 @@
+require("trunkline.layout")
+
+One look for your sites: title, messages and links. Links are in /etc/links.cfg.
+
+layout.top, note, links, bottom
