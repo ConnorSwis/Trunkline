@@ -157,7 +157,8 @@ summary { cursor: pointer; font-weight: 700; margin-bottom: .5rem; }
 .trunk .wrap { position: relative; padding-left: var(--gutter); }
 .trunk section > .wrap::before { content: ""; position: absolute; top: 0; bottom: 0;
   left: calc(var(--gutter) / 2 - 8px); width: 16px; background: var(--cable) repeat-y 0 0 / 16px 16px;
-  image-rendering: pixelated; box-shadow: inset 3px 0 0 #ffffff1f, inset -3px 0 0 #0006; }
+  image-rendering: pixelated; box-shadow: inset 3px 0 0 #ffffff1f, inset -3px 0 0 #0006;
+  clip-path: inset(0 0 calc((1 - var(--grow, 1)) * 100%) 0); }
 .trunk section:last-child > .wrap:last-child::before { bottom: 2.5rem; }
 .trunk section:last-child > .wrap:last-child::after { content: ""; position: absolute; bottom: 1.25rem;
   left: calc(var(--gutter) / 2 - 12px); width: 24px; height: 24px; background: #8a8fa3;
@@ -238,6 +239,40 @@ table { font-size: .9rem; }
 table { border-collapse: collapse; width: 100%; margin-bottom: 1rem; }
 th, td { border: 1px solid var(--line); padding: .5rem .75rem; text-align: left; vertical-align: top; }
 thead th { color: var(--teal); }
+/* The same way in three dimensions (scene/). The script adds these; the list stays for screen readers, and is what
+   shows until the first frame is drawn. */
+.stage.live { position: relative; height: 280vh; }
+.live .pin { height: 100%; }
+.live .view { position: absolute; inset: 0 0 auto; height: 60vh; visibility: hidden; }
+.live .caption { display: none; }
+.live.on .pin { position: sticky; top: 0; display: flex; flex-direction: column; height: 100vh; height: 100svh;
+  padding-block: 0 1.5rem; justify-content: center; }
+.live.on .view { position: relative; flex: 1; min-height: 0; height: auto; visibility: visible; }
+.view canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* From edge to edge of the window, fading into the panel: no frame. The trunk cable stays on top. */
+.live.on .view { --side: max(0px, (100vw - 76rem) / 2);
+  margin-left: calc(-1 * (var(--gutter) + var(--side)));
+  margin-right: calc(-1 * (clamp(1rem, 4vw, 2.5rem) + var(--side))); }
+.live.on canvas { mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent),
+    linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-composite: intersect; }
+section:has(.stage.on) { overflow-x: clip; }
+.trunk section > .wrap::before { z-index: 1; }
+.live.on .caption { display: block; flex: none; width: 100%; max-width: 34rem; min-height: 8rem;
+  border-top: 4px solid var(--copper); padding-top: .75rem; }
+.caption small { display: block; height: 1.5rem; color: var(--teal); font-weight: 700; }
+.caption small.locked { position: relative; font-size: 0; }
+.caption small.locked::before, .caption small.locked::after { content: ""; position: absolute; left: 0; }
+.caption small.locked::before { bottom: 4px; width: 16px; height: 11px; background: #ffc247; }
+.caption small.locked::after { bottom: 15px; left: 3px; width: 10px; height: 7px; border: 2px solid #dfe3ee;
+  border-bottom: 0; border-radius: 6px 6px 0 0; }
+.caption b { display: block; font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); line-height: 1.2; }
+.caption span { display: block; color: var(--soft); line-height: 1.45; margin-top: .25rem; }
+.live.on .route { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 40rem) {
+  .stage.live { height: 240vh; }
+  .live.on .view { flex: 0 1 70svh; }
+}
+
 @media (max-width: 34rem) { table { font-size: .82rem; } th, td { padding: .35rem .4rem; } }
 footer { border-top: 2px solid var(--line); padding-block: 1.75rem 3rem; color: var(--soft); font-size: .92rem; }
 footer p { max-width: none; }

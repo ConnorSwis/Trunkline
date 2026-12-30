@@ -54,6 +54,16 @@ class SiteTest(unittest.TestCase):
             self.assertEqual(2, listed.count('<a href="https://curse.example/trunkline"><b>Download on CurseForge</b>'))
             self.assertEqual(2, listed.count(jar))
 
+            # the motion and the 3D route: our own hashed files, cached for ever, under a policy without loopholes
+            self.assertRegex(page, r'<script type="module" src="page\.[0-9a-f]{8}\.js">')
+            self.assertRegex(page, r'data-scene="scene\.[0-9a-f]{8}\.js" data-atlas="img/atlas\.[0-9a-f]{8}\.png"')
+            headers = (out / "_headers").read_text(encoding="utf-8")
+            for rule in ("/page.*", "/scene.*"):
+                self.assertIn(rule + "\n  Cache-Control: public, max-age=31536000, immutable", headers)
+            self.assertIn("script-src 'self';", headers)
+            self.assertNotIn("unsafe-", headers)
+            self.assertIn('<ol class="route">', page)
+
             (out / "index.html").write_text(page + '<a href="gone.html">x</a>{{left}}', encoding="utf-8")
             found = website.check(ROOT, out, "https://wiki.example.com/")
             self.assertEqual(2, len([f for f in found if "gone" in f or "{{left}}" in f]), found)

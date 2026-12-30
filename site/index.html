@@ -98,7 +98,7 @@ end</code></pre>
   </div>
 </section>
 
-<section class="band alt" aria-labelledby="route">
+<section class="band alt" aria-labelledby="route" data-scene="{{scene}}" data-atlas="{{atlas}}">
   <div class="wrap">
     <h2 id="route">How a page gets to your phone</h2>
     <p>Every step is a block somebody placed.</p>
@@ -201,11 +201,6 @@ end</code></pre>
     "url": "{{mcp}}" } } }</code></pre>
         <button type="button" data-copy="mcp-vscode" hidden>Copy</button>
       </div>
-      <div>
-        <h3>ChatGPT</h3>
-        <p>On the web: Plugins, +, Add custom MCP server. Paste the address and choose no
-          authentication.</p>
-      </div>
     </div>
     <p><a class="more" href="{{wiki}}guides/programs.html#coding-assistants">In the wiki</a></p>
   </div>
@@ -249,5 +244,6 @@ end</code></pre>
   <p>Trunkline is not affiliated with Mojang or Microsoft.</p>
 </div></footer>
 <!--if mcp--><script src="{{js}}" defer></script><!--end-->
+<script type="module" src="{{page}}"></script>
 </body>
 </html>

@@ -53,6 +53,9 @@ for _name, _item in (("b-router", "router"), ("b-switch", "network_switch"), ("b
 # The world pictures are the ones taken for the website ("scene:site-*"). A picture which does not exist yet is left
 # out together with its figure: no stand-ins.
 OPTIONAL = {"hero-scene", "town", "street", "telephone", "locker", "fax"}
+# The page's motion and the 3D route, built beforehand (site/scene/build.mjs) so that no node is needed here.
+# name in the page: (file under site/scene, folder it goes to)
+BUNDLES = {"page": ("out/page.js", ""), "scene": ("out/scene.js", ""), "atlas": ("atlas.png", "img")}
 CABLE = "common/src/main/resources/assets/trunkline/textures/block/copper_cable.png"
 # The logo, in this one place. Each file is used once it exists; until then the router render stands in (and the
 # first picture for the sharing picture). "wordmark" replaces mark and name in the header; the page is dark.
@@ -205,7 +208,7 @@ def check(root: Path, out: Path, wiki: str) -> list[str]:
         text = (out / name).read_text(encoding="utf-8")
         errors += [f"{name}: unfilled placeholder {p}" for p in re.findall(r"\{\{\w*\}\}|data-pic|<!--(?:if|end)", text)]
         ids = set(re.findall(r'\sid="([^"]+)"', text))
-        links = re.findall(r'\s(?:href|src)="([^"]*)"', text)
+        links = re.findall(r'\s(?:href|src|data-scene|data-atlas)="([^"]*)"', text)
         for srcset in re.findall(r'\ssrcset="([^"]*)"', text):
             links += [part.split()[0] for part in srcset.split(",")]
         for link in links:
@@ -249,6 +252,14 @@ def build(root: Path, out: Path, urls: dict[str, str], images: Path | None = Non
     if "cable" in other:  # relative to the stylesheet, which is at the top of the site
         css = css.replace("var(--cable)", f"url({other['cable']})")
     (out / "style.css").write_text(css, encoding="utf-8")
+    for name, (path, folder) in BUNDLES.items():
+        source = root / "site/scene" / path
+        if source.is_file():
+            copy = out / folder / source.name
+            shutil.copyfile(source, copy)
+            other[name] = hashed(out, copy)
+        else:
+            errors.append(f"missing file: site/scene/{path}")
     mcp = urls.get("mcp", "").rstrip("/")
     if mcp:
         mcp += "/mcp"

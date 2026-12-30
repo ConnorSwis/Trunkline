@@ -12,3 +12,9 @@
 
 /copy.*
   Cache-Control: public, max-age=31536000, immutable
+
+/page.*
+  Cache-Control: public, max-age=31536000, immutable
+
+/scene.*
+  Cache-Control: public, max-age=31536000, immutable
