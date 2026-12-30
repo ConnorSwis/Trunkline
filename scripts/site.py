@@ -187,14 +187,12 @@ def download_block(release: dict, wiki: str) -> str:
     """The download, shown in the first view and again at the end."""
     e = lambda text: html.escape(text, quote=True)
     fabric, neoforge = (e(release["jars"][k]) for k in ("Fabric", "NeoForge"))
-    if release["curseforge"]:
-        button = (f'<p class="halves one"><a href="{e(release["curseforge"])}"><b>Download on CurseForge</b></a></p>')
-        direct = f' Or the jar from GitHub: <a href="{fabric}">Fabric</a> <a href="{neoforge}">NeoForge</a>.'
-    else:
-        button = "".join(f'<a href="{url}"><span>Download for</span> <b>{loader}</b></a>'
-                         for loader, url in (("Fabric", fabric), ("NeoForge", neoforge)))
-        button, direct = f'<p class="halves">{button}</p>', ""
-    return (f'<div class="get">{button}\n'
+    pages = release["curseforge"]
+    where = " <span>on CurseForge</span>" if pages else ""
+    button = "".join(f'<a href="{e(url)}"><span>Download for</span> <b>{loader}</b>{where}</a>'
+                     for loader, url in (pages or release["jars"]).items())
+    direct = f' Or the jar from GitHub: <a href="{fabric}">Fabric</a> <a href="{neoforge}">NeoForge</a>.' if pages else ""
+    return (f'<div class="get"><p class="halves">{button}</p>\n'
             f'<p class="for"><b>{e(release["version"])}</b> for Minecraft {e(release["minecraft"])}</p>\n'
             f'<p class="small">{release["stage"]}: back up your world. Also needed: CC: Tweaked and owo-lib, and Fabric API '
             f'on Fabric (<a href="{e(wiki)}guides/install.html">how to install</a>).{direct} '

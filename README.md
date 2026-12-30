@@ -10,7 +10,10 @@ provider exists only when a player builds and runs it.
 ![A first network: two computers, a router and a registry node](wiki/images/scene/first-network-layout.png)
 
 **Alpha** (0.4.0-alpha.1): tested by very few people, and worlds and programs may need changes between versions.
-Back up your world. Download it from the [releases page](https://github.com/ConnorSwis/Trunkline/releases).
+Back up your world. Download from CurseForge:
+[Fabric](https://www.curseforge.com/minecraft/mc-mods/trunkline/files/10730081) or
+[NeoForge](https://www.curseforge.com/minecraft/mc-mods/trunkline/files/10730113).
+The jars are also on the [GitHub releases page](https://github.com/ConnorSwis/Trunkline/releases).
 
 ## What you can build
 

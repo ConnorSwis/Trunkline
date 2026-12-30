@@ -26,8 +26,8 @@
   </a>
   <nav aria-label="Main">
     <a href="{{wiki}}index.html">Wiki</a>
-    <!--if repo--><a href="{{repo}}/releases">Download</a>
-    <a href="{{repo}}">GitHub</a><!--end-->
+    <!--if released--><a href="#download">Download</a><!--end-->
+    <!--if repo--><a href="{{repo}}">GitHub</a><!--end-->
   </nav>
 </div></header>
 <main id="main">
@@ -37,7 +37,7 @@
   <div class="wrap">
     <div class="hero-text">
       <h1>{{headline}}</h1>
-      <!--if released-->{{download}}<!--end-->
+      <!--if released--><div id="download">{{download}}</div><!--end-->
       <p class="lead">Register a domain. Put up a website. Open it from another player's computer or phone, with https.</p>
       <p class="inside">It is an internet inside the game world, made by its players. It does not connect to the real
         internet and opens no network ports.</p>

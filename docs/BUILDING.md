@@ -70,7 +70,8 @@ another folder). The wiki pages it may link to are listed in `GUIDES` there.
 
 While `released=false` the website shows no download, source or bug-report links. With `released=true` the website
 and the wiki link to the jars of the GitHub release `v<mod_version>` (names in `scripts/downloads.py`), or first to
-CurseForge once `curseforge_url` is set.
+CurseForge once `curseforge_url`, `curseforge_fabric_file` and
+`curseforge_neoforge_file` are all set. The two file ids are new for every release (also in the links in `README.md`).
 
 The two are separate Cloudflare Workers with static assets only (`deploy/`). Deploying needs Node 22.19+ and one
 `npx wrangler@4.177.0 login`. The domain must be a zone of that account, and its host names must have no CNAME

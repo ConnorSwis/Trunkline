@@ -231,8 +231,16 @@ class Project(unittest.TestCase):
         front = self.build().pages["index.html"]
         self.assertIn("releases/download/v1.0-alpha.1/trunkline-fabric-1.21.1-1.0-alpha.1.jar", front)
         self.assertNotIn("CurseForge", front)
-        self.put("gradle.properties", base + "released=true\ncurseforge_url=https://curse.example/t\n")
-        self.assertIn("Download on CurseForge", self.build().pages["index.html"])
+        curse = base + "released=true\ncurseforge_url=https://curse.example/t\ncurseforge_fabric_file=11\n"
+        self.put("gradle.properties", curse)  # one file id is missing: GitHub only
+        self.assertNotIn("CurseForge", self.build().pages["index.html"])
+        self.put("gradle.properties", curse + "curseforge_neoforge_file=22\n")
+        front = self.build().pages["index.html"]
+        for loader, file in (("Fabric", 11), ("NeoForge", 22)):
+            self.assertIn(f'href="https://curse.example/t/files/{file}" rel="noreferrer">'
+                          f"Download for {loader} on CurseForge</a>", front)
+        self.assertNotIn('href="https://curse.example/t"', front)
+        self.assertLess(front.index("curse.example/t/files/22"), front.index("releases/download/"))
 
     def test_logo_is_in_the_header_and_the_head(self):
         self.assertNotIn('rel="icon"', self.build().pages["index.html"])

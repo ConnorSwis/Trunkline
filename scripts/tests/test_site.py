@@ -48,10 +48,16 @@ class SiteTest(unittest.TestCase):
             self.assertNotIn("CurseForge", page)
             self.assertNotIn("Not released yet", page)
 
+            props = website.properties(ROOT)
             curse = full | {"curseforge": "https://curse.example/trunkline"}
             self.assertEqual([], website.build(ROOT, out, curse))
             listed = (out / "index.html").read_text(encoding="utf-8")
-            self.assertEqual(2, listed.count('<a href="https://curse.example/trunkline"><b>Download on CurseForge</b>'))
+            for loader in ("Fabric", "NeoForge"):
+                file = props[f"curseforge_{loader.lower()}_file"]
+                self.assertEqual(2, listed.count(
+                    f'<a href="https://curse.example/trunkline/files/{file}"><span>Download for</span> '
+                    f"<b>{loader}</b> <span>on CurseForge</span></a>"))
+            self.assertNotIn('href="https://curse.example/trunkline"', listed)
             self.assertEqual(2, listed.count(jar))
 
             # the motion and the 3D route: our own hashed files, cached for ever, under a policy without loopholes
@@ -67,6 +73,25 @@ class SiteTest(unittest.TestCase):
             (out / "index.html").write_text(page + '<a href="gone.html">x</a>{{left}}', encoding="utf-8")
             found = website.check(ROOT, out, "https://wiki.example.com/")
             self.assertEqual(2, len([f for f in found if "gone" in f or "{{left}}" in f]), found)
+
+    def test_curseforge_needs_the_page_and_both_files(self):
+        props = {"released": "true", "repo_url": "https://git.example/x/y", "mod_version": "1.0",
+                 "minecraft_version": "1.21.1", "curseforge_url": "https://curse.example/t/",
+                 "curseforge_fabric_file": "11", "curseforge_neoforge_file": "22"}
+        self.assertEqual({"Fabric": "https://curse.example/t/files/11", "NeoForge": "https://curse.example/t/files/22"},
+                         website.downloads(props)["curseforge"])
+        for name in ("curseforge_url", "curseforge_fabric_file", "curseforge_neoforge_file"):
+            release = website.downloads(props | {name: ""})
+            self.assertEqual({}, release["curseforge"], name)
+            block = website.download_block(release, "../wiki/")
+            self.assertNotIn("CurseForge", block, name)
+            self.assertIn(f'<a href="{release["jars"]["Fabric"]}"><span>Download for</span> <b>Fabric</b></a>', block)
+
+    def test_readme_links_this_versions_files(self):
+        release = website.downloads(website.properties(ROOT))
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        for url in (release or {}).get("curseforge", {}).values():
+            self.assertIn(f"]({url})", readme)
 
 
 if __name__ == "__main__":

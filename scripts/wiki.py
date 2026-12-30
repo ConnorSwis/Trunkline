@@ -1108,12 +1108,14 @@ class Site:
         def out(url, label):
             return f'<a class="out" href="{esc(url)}" rel="noreferrer">{label}</a>'
 
-        jars = [out(url, f"Download for {loader}") for loader, url in release["jars"].items()]
         if release["curseforge"]:
-            main = out(release["curseforge"], "Download on CurseForge")
-            rest = " Or the jar from GitHub: " + ", ".join(jars) + "."
+            main = " ".join(out(url, f"Download for {loader} on CurseForge")
+                            for loader, url in release["curseforge"].items())
+            rest = " Or the jar from GitHub: " + ", ".join(
+                out(url, loader) for loader, url in release["jars"].items()) + "."
         else:
-            main, rest = " ".join(jars), ""
+            main, rest = " ".join(out(url, f"Download for {loader}")
+                                  for loader, url in release["jars"].items()), ""
         block = (f'<div class="get"><p class="ways">{main}</p><p>{esc(release["version"])} for Minecraft '
                  f'{esc(release["minecraft"])}. {release["stage"]}: back up your world.{rest} '
                  f'{out(release["releases"], "All releases")}, {out(release["source"], "source")}.</p></div>')
