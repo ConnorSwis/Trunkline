@@ -176,12 +176,11 @@ def part_damaged(password):
 
 def part_trailer(password, run):
     """Only the 8 byte gzip trailer lost: every byte of data is still there."""
-    base = h.SERVER / "world"
     good = lib.dat().read_bytes()
     lib.dat().write_bytes(good[:-8])
     run += 1
     server = boot(password, run)
-    bench = lib.Bench(server)
+    lib.Bench(server)
     lib.forceload(server, -4, -4, 20, 8)
     status = server.rcon.command("trunkline status")
     check("gzip trailer cut off: the data is complete and loads", status.startswith("Packets"), status)
@@ -203,6 +202,7 @@ def part_worlds(password, run):
         properties.write_text(re.sub(r"level-name=\S+", f"level-name={world}", properties.read_text()))
 
     keys, states = {}, {}
+    bench = keep = None
     for step, world in enumerate(("world", "world2", "world"), 1):
         use(world)
         run += 1

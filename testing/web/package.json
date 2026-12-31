@@ -1,0 +1,9 @@
+{
+  "name": "trunkline-web-tests",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.19" },
+  "devDependencies": {
+    "playwright-core": "1.66.0"
+  }
+}

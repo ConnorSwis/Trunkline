@@ -113,6 +113,9 @@ public final class GameTestsNeoForge {
                         test.attempts(), test.skyAccess(), helper -> invoke(method, helper)));
             }
         }
+        // -PgameTests=name,name keeps the tests whose name contains one of them, as on Fabric.
+        var wanted = System.getProperty("trunkline.gametest.only", "").toLowerCase(Locale.ROOT).split(",");
+        tests.removeIf(test -> Arrays.stream(wanted).noneMatch(name -> test.testName().contains(name.strip())));
         if (tests.isEmpty()) throw new IllegalStateException("no GameTest found");
         return tests;
     }

@@ -8,6 +8,7 @@ run/
 # written by unit tests which start the Minecraft logger
 logs/
 __pycache__/
+.ruff_cache/
 
 # written by the benchmark, load and release scripts
 reports/

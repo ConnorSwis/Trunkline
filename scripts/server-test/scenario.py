@@ -462,7 +462,7 @@ class Cellphones:
 
         answer = self.test(f"router {self.router_south} computer {ids['bob']} block")
         check("router 4a: a computer is blocked", answer == "blocked", answer)
-        screen = self.computer_browse("bob", s.north, "Code: ")
+        screen = self.computer_browse("bob", s.north, "blocked this computer")
         check("router 4b: the blocked computer cannot reach the other network", "Welcome to" not in screen, screen)
 
         self.page("vera", f"http://{s.north}/", "loading=false.*Welcome to")
@@ -485,7 +485,7 @@ class Cellphones:
               "router='Front desk'" in devices and "name=Workbench" in devices
               and f"reserved={self.reserved}" in devices and "blocked" in devices, devices)
         check("router 6b: the reserved address is still in use", self.computer_address("diag") == self.reserved)
-        screen = self.computer_browse("bob", s.north, "Code: ")
+        screen = self.computer_browse("bob", s.north, "blocked this computer")
         check("router 6c: the blocked computer is still blocked", "Welcome to" not in screen, screen)
         answer = self.test(f"router {self.router_south} computer {s.ids['bob']} unblock")
         check("router 6d: and is unblocked", answer == "unblocked", answer)
@@ -581,7 +581,7 @@ class Provider:
         self.saved = self.device()
 
     def after_restart(self):
-        s, check = self.s, self.s.h.check
+        check = self.s.h.check
         device = self.device()
         # The whole answer goes through textutils.serialiseJSON, which refuses a table used twice.
         rules = json.loads(self.router("return json(assert(router.rules()))", "rules-serialised"))

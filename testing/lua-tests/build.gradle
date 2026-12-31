@@ -65,7 +65,11 @@ tasks.named('test', Test) {
     systemProperty 'trunkline.rom', modRom.absolutePath
     systemProperty 'trunkline.bridgeRom', bridgeRom.absolutePath
     inputs.files(rootProject.fileTree('docs')).withPropertyName('docs').withPathSensitivity(PathSensitivity.RELATIVE)
+    // Their programs are run by WikiGuideTest, WikiNetTest and TutorialTest.
+    inputs.files(rootProject.fileTree('wiki/guides')).withPropertyName('guides').withPathSensitivity(PathSensitivity.RELATIVE)
     maxHeapSize = '1g'
+    // The computers mostly wait for real time to pass and share nothing between classes, so classes run side by side.
+    maxParallelForks = Math.max(1, Math.min(4, Runtime.runtime.availableProcessors().intdiv(2)))
     addTestOutputListener { _, event ->
         if (event.message.startsWith('lua case: ')) logger.lifecycle(event.message.trim())
     }

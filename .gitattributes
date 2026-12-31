@@ -1,0 +1,5 @@
+# Folded in diffs on GitHub and left out of its language numbers.
+docs/api/generated/** linguist-generated
+docs/api/vendor/** linguist-vendored
+site/scene/out/** linguist-generated
+package-lock.json linguist-generated

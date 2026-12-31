@@ -56,6 +56,32 @@ test("a page is fetched by domain name", function()
   eq(truthy(http.get("http://www.acme.craft/about.html")).body, "<title>About</title><p>We make anvils.</p>")
 end)
 
+-- What http.get says about a server which sends exactly this and then closes, or keeps the connection open.
+local function answered(text, open)
+  local result
+  local scheduler = net.scheduler(function(err) error(err, 0) end)
+  local server = truthy(net.serve(91, function(conn)
+    conn:receive(8192, 5)
+    conn:send(text)
+    if open then sleep(20) end
+  end, { scheduler = scheduler }))
+  scheduler:spawn(function()
+    result = table.pack(http.get("http://" .. net.localAddress() .. ":91/", { timeout = 8 }))
+    server:close()
+    scheduler:stop()
+  end)
+  scheduler:run()
+  return table.unpack(result, 1, result.n)
+end
+
+test("the length a server gives decides where its answer ends", function()
+  local head = "HTTP/1.1 200 OK\r\nContent-Length: 10\r\n\r\n"
+  local cut, code = answered(head .. "12345")
+  eq(cut, nil, "an answer which was cut off is no answer"); eq(code, "closed")
+  eq(truthy(answered(head .. "1234567890", true)).body, "1234567890")
+  eq(truthy(answered("HTTP/1.1 200 OK\r\n\r\nall of it")).body, "all of it")
+end)
+
 test("sites are chosen by Host", function()
   truthy(truthy(http.get("http://shop.corp.net/")).body:find("corp shop", 1, true))
   truthy(truthy(http.get("http://" .. WEB .. "/")).body:find("default site", 1, true))

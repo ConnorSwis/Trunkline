@@ -1,6 +1,5 @@
 """A small network built by command: one router, a copper run, two computers on interfaces and a registry node."""
 import lib
-from lib import h
 
 Y = lib.Y
 

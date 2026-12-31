@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Telephone calls in progress when the path is cut, the exchange stops or the server is killed; and firewall
 rules in effect, on the demonstration network."""
-import json
 import re
 import time
 

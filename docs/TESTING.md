@@ -1,5 +1,7 @@
 # Testing
 
+`scripts/verify.py` runs all of this and explains failures: see [VERIFYING.md](VERIFYING.md). The commands below are what it calls.
+
 Set `JAVA_HOME` to JDK 21.
 
 | Level | Command |
@@ -76,7 +78,7 @@ The API reference (`docs/api/`, style in `docs/api/STYLE.md`) is checked by `pyt
 These start a real Minecraft server under `.work/`, bound to loopback, and write `eula=true`. They run only with
 `TRUNKLINE_ACCEPT_EULA=true`: set it if you accept the Minecraft EULA (https://aka.ms/MinecraftEULA). Build first.
 
-The scenario and phone benchmark scripts predate the move of the mail, chat, phone and business programs to
+The phone benchmarks in `scripts/perf/` predate the move of the mail, chat, phone and business programs to
 `examples/`: expect parts of them to fail.
 
 - `python3 scripts/server-test/run.py`: end-to-end scenario on both loaders from the built jars.

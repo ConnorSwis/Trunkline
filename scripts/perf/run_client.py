@@ -14,7 +14,6 @@ files the client wrote. Results: reports/client/measure/<loader>/<version>/clien
 """
 import argparse
 import json
-import os
 import pathlib
 import random
 import re
@@ -33,7 +32,6 @@ import fsnap  # noqa: E402
 import loader as lib  # noqa: E402
 import netproxy  # noqa: E402
 import phones  # noqa: E402
-import scenario  # noqa: E402
 import session  # noqa: E402
 
 base = session.base

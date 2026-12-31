@@ -1,0 +1,2 @@
+# Ignored files which are copied into worktrees made by the coding assistant. In others: scripts/worktree.sh fill
+.gradle/loom-cache/

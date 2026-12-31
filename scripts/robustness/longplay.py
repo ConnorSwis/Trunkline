@@ -150,7 +150,7 @@ def main():
         north, south = re.search(r"with (\S+) and (\S+)\. ", built).groups()
 
         bench = lib.Bench(server)
-        far = net.Small(server, bench, x=FAR, z=FAR, first_id=400).build(files={})
+        net.Small(server, bench, x=FAR, z=FAR, first_id=400).build(files={})
         for name in ("a", "b"):
             (h.disk(bench.ids[name]) / "startup.lua").write_text(PROGRAM)
             command(f"computercraft turn-on #{bench.ids[name]}")

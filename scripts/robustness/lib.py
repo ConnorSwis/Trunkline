@@ -11,7 +11,6 @@ import shutil
 import socket
 import struct
 import sys
-import time
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]

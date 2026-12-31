@@ -11,7 +11,7 @@ the sloped deck to the right, and the strip in front (z below 4) is where the re
 import json
 import random
 
-from gen_end_lib import (ASSETS, DARK, RED, STATES, art, box, facing_states, lamp_model, on_face, paint, rgb,
+from gen_end_lib import (ASSETS, RED, STATES, box, facing_states, lamp_model, on_face, paint, rgb,
                          save, solid, status_textures, write_model)
 
 LIFT = 0.06

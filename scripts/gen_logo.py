@@ -9,7 +9,6 @@ Usage: gen_logo.py [--sheet FILE]    --sheet also writes a picture of it at its 
 import pathlib
 import struct
 import sys
-import zlib
 
 from gen_icons import png
 

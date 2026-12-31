@@ -44,7 +44,7 @@ def set_address(bench, name):
 
 
 def towers(server, bench):
-    x0, z = 0, 0
+    z = 0
     lib.forceload(server, -4, -4, 12, 4)
     lib.put(server, 0, Y, z, "trunkline:router")
     for i in (1, 2, 3):

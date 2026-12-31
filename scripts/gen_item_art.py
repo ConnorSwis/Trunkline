@@ -3,7 +3,6 @@
 
 The block items and the telephone receiver are 3D models (gen_phone_art.py, gen_cellphone_art.py and friends). Usage: gen_item_art.py
 """
-import json
 import pathlib
 
 from gen_icons import png

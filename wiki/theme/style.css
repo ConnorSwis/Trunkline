@@ -60,6 +60,7 @@ pre code { background: none; padding: 0; }
 .scroll { overflow-x: auto; }
 table { border-collapse: collapse; }
 .scroll table, .facts { background: var(--card); }
+.facts td { overflow-wrap: anywhere; }
 .scroll th, .scroll td, .facts th, .facts td { border: 1px solid var(--line); padding: .35rem .6rem;
   text-align: left; vertical-align: top; }
 .note { background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--accent);

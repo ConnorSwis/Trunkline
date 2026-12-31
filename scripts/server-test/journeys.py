@@ -571,7 +571,7 @@ def rented_coverage(h, jar, helper):
     stage = Stage(h, "3b-coverage", jar, helper)
     try:
         stage.demo()
-        origin, north, south = scenario.ORIGIN, stage.s.north, stage.s.south
+        origin, south = scenario.ORIGIN, stage.s.south
         tower = find_block(stage, origin, "trunkline:radio_tower", (range(12, 15), range(0, 8), range(0, 5)))
         stage.computer("mast", at(origin, free_side(stage, origin, tower)))
         stage.test(f"password {at(origin, tower)} journey-password")  # what the owner types on its screen

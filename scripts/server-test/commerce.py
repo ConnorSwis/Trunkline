@@ -290,7 +290,7 @@ class Commerce:
         self.test("player cora leave")
 
     def after_restart(self):
-        bank, shop = self.domains["bank"], self.domains["shop"]
+        bank = self.domains["bank"]
         journal, vault, pickup = self.saved
         self.check("after a restart the ledger is as it was and matches the vault",
                    self.journal() == journal and self.chest("vault") == vault and vault.get(EMERALD) == 18

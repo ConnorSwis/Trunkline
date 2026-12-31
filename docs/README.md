@@ -35,5 +35,6 @@ In the game, `help trunkline-start` and `help <name>` on a computer are the manu
 - [Security](SECURITY.md), [Backup and restore](ADMIN.md#backup-and-restore), [Known limitations](KNOWN_LIMITATIONS.md)
 
 ## Work on the mod
+- [Status](STATUS.md), [Map](AGENT_MAP.md), [Decisions](DECISIONS.md), [Verifying](VERIFYING.md): `scripts/verify.py` checks everything
 - [Where do I change what](CHANGING.md), [Architecture](ARCHITECTURE.md), [Building](BUILDING.md), [Testing](TESTING.md)
 - [Screen kit](UI_KIT.md), [Java API](JAVA_API.md), [Cellphone API](CELL_API.md), [Wire protocols](protocols/README.md)

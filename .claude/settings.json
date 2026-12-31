@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(scripts/verify.py:*)",
+      "Bash(python3 scripts/verify.py:*)",
+      "Bash(scripts/lint.py:*)",
+      "Bash(scripts/doctor.py)",
+      "Bash(python3 scripts/doctor.py)",
+      "Bash(scripts/services.py status)",
+      "Bash(scripts/services.py up:*)",
+      "Bash(scripts/services.py down)",
+      "Bash(python3 scripts/wiki.py:*)",
+      "Bash(python3 scripts/site.py:*)",
+      "Bash(python3 scripts/api_reference.py:*)",
+      "Bash(./gradlew :core:test:*)",
+      "Bash(./gradlew :luabridge:test:*)",
+      "Bash(./gradlew :common:test:*)",
+      "Bash(./gradlew :lua-tests:test:*)"
+    ],
+    "ask": [
+      "Bash(scripts/verify.py:*screens*)",
+      "Bash(python3 scripts/verify.py:*screens*)",
+      "Bash(git push:*)",
+      "Bash(gh release:*)",
+      "Bash(scripts/deploy_sites.sh:*)",
+      "Bash(python3 scripts/pastebin.py upload:*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit",
+        "hooks": [{ "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/check_edit.py\"", "timeout": 10 }]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit",
+        "hooks": [{ "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/check_edit.py\"", "timeout": 60 }]
+      }
+    ]
+  }
+}

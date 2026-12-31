@@ -162,7 +162,7 @@ class Load:
 
         try:
             self.wait(lambda: count() == len(self.town.computers), seconds, "every computer to get an address")
-        except AssertionError as error:
+        except AssertionError:
             if self.server.process.poll() is not None:
                 raise
             self.records["notes"].append(f"only {count()} of {len(self.town.computers)} computers got an address")

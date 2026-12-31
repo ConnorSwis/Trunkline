@@ -19,7 +19,6 @@ import json
 import os
 import pathlib
 import random
-import shutil
 import subprocess
 import sys
 import time

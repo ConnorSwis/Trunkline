@@ -1,6 +1,5 @@
 import contextlib
 import io
-import shutil
 import sys
 import tempfile
 import unittest

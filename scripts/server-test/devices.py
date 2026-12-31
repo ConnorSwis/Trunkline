@@ -4,7 +4,6 @@ from one machine to another, the turtle upgrade, /reload, chunks which unload an
 
 run.py imports this file and passes itself in (--only devices); the two server runs are numbers 5 and 6.
 """
-import pathlib
 import shutil
 import sys
 import time
@@ -148,7 +147,7 @@ def run(h, server):
             "{title:\"Hello\",author:\"someone\",pages:['\"Across the wire\"']}]")
     command(f"item replace block {FAX_B} container.1 with minecraft:paper 4")
     command(f"item replace block {FAX_B} container.2 with minecraft:black_dye 4")
-    command(f"trunklinetest player fred join 1 -60 2")
+    command("trunklinetest player fred join 1 -60 2")
 
     def fax_address():
         found = command(f"trunklinetest fax {FAX_B} address")

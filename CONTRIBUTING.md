@@ -5,6 +5,8 @@
 You need JDK 21 and JDK 25 installed. See [Building](docs/BUILDING.md) and [Testing](docs/TESTING.md).
 
 ```sh
+scripts/doctor.py                                 # what your machine lacks
+scripts/verify.py --changed                       # checks what your changes can break (docs/VERIFYING.md)
 scripts/build.sh                                  # both jars
 ./gradlew :core:check :luabridge:check :lua-tests:check :common:check   # tests without a game
 scripts/test.sh                                   # everything, GameTests included

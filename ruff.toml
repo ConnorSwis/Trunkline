@@ -1,0 +1,8 @@
+# Only faults, no style: undefined and unused names, syntax. The scripts are written in one style by hand; no formatter.
+target-version = "py311"
+line-length = 130
+exclude = ["docs/api/vendor", ".work", "build", "reports", "node_modules"]
+
+[lint]
+select = ["F", "E9", "PLE"]
+ignore = ["F402"] # `ramp` is the plainest name both for the function and for a ramp

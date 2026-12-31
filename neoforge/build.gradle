@@ -83,6 +83,8 @@ neoForge {
             // Read by the NeoForge gametest entry, which writes the JUnit report there.
             systemProperty 'trunkline.gametest.report',
                     layout.buildDirectory.file('test-results/gametest/junit.xml').get().asFile.absolutePath
+            // -PgameTests=screengametests,plangametests.a runs only the tests whose names contain one of these.
+            if (project.hasProperty('gameTests')) systemProperty 'trunkline.gametest.only', project.property('gameTests')
             // Read by ManifestGameTests; `compareManifests` compares the two loaders' folders.
             systemProperty 'trunkline.manifest.dir', layout.buildDirectory.dir('manifest').get().asFile.absolutePath
         }

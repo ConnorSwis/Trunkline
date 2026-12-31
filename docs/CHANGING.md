@@ -114,4 +114,5 @@ The loader classes are in `fabric/src/{main,client}/java/dev/trunkline/fabric/` 
 
 ## After a change
 
-`scripts/test.sh` tests both loaders. A change in `common/` is not done until both pass.
+`scripts/verify.py --changed` runs what the change can break ([VERIFYING.md](VERIFYING.md)). A change in `common/` is not done until
+both loaders pass.

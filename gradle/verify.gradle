@@ -290,11 +290,12 @@ if (project.name == 'common') {
         group = 'verification'
         description = 'Checks that the GameTest run reported every written test.'
         def loaderName = project.name
+        boolean filtered = project.hasProperty('gameTests') // then fewer than written are right, but not none
         doLast {
             def written = gameTestSources.files.sum(0) { (it.getText('UTF-8') =~ /(?m)^\s*@GameTest\b/).count }
             def file = report.get().asFile
             def ran = file.isFile() ? (file.getText('UTF-8') =~ /<testcase[\s>]/).count : 0
-            if (ran == 0 || ran != written) {
+            if (ran == 0 || !filtered && ran != written) {
                 throw new GradleException("GameTests (${loaderName}): ${ran} reported, ${written} written (${file})")
             }
             logger.lifecycle("verifyGametestReport (${loaderName}): ${ran} tests")

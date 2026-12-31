@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
 """Network blocks removed and moved by commands, pistons and explosions, and a graph which disagrees with the
 world when a chunk is loaded."""
-import re
-import shutil
 import time
 
 import lib
@@ -48,7 +46,7 @@ def removals(server, small):
         ("fill destroy", f"fill 4 {Y} 0 4 {Y} 0 minecraft:air destroy"),
     ]
     for label, command in cases:
-        answer = server.rcon.command(command)
+        server.rcon.command(command)
         cables = [(i, Y, 0, "copper_cable") for i in range(1, 8)]
         removed = (3, 4, 5) if label == "fill replace" else (4,)
         expected = [(i, y, z, None if i in removed else block) for i, y, z, block in cables]

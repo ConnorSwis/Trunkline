@@ -35,6 +35,13 @@ jobs:
           echo "org.gradle.java.installations.fromEnv=JAVA_HOME_21_X64,JAVA_HOME_25_X64" >> ~/.gradle/gradle.properties
       - name: Unit, harness and documentation tests
         run: ./gradlew --no-daemon clean :core:check :luabridge:check :lua-tests:check :common:check
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Files parse, guides for coding agents are sound
+        run: pipx install ruff && python3 scripts/verify.py lint
+      - name: Every Lua require resolves
+        run: python3 testing/lua-tests/check_requires.py
       - name: Tests of the scripts
         run: python3 -m unittest discover -s scripts/tests -p 'test_*.py'
       - name: Wiki pages, pictures and links
@@ -46,6 +53,35 @@ jobs:
         with:
           name: shared-reports
           path: "**/build/test-results/**/*.xml"
+
+  # The website, the wiki and the documentation server as deployed, in a real browser.
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: ImageMagick and Chromium
+        run: |
+          sudo apt-get update && sudo apt-get install -y imagemagick
+          # Ubuntu has ImageMagick 6, whose commands are separate programs.
+          if ! command -v magick; then
+            printf '#!/bin/sh\ncase "$1" in identify) shift; exec identify "$@" ;; *) exec convert "$@" ;; esac\n' > magick
+            sudo install -m 755 magick /usr/local/bin/magick && rm magick
+          fi
+          npm --prefix testing/web ci --ignore-scripts
+          npx --prefix testing/web playwright-core install --with-deps chromium
+      - run: python3 scripts/verify.py mcp web
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: web-pictures
+          path: |
+            reports/web/
+            reports/verify/
+            reports/services/*.log
 
   # Every change runs both, so that common code is exercised by both builds.
   loader:

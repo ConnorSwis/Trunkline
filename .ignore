@@ -1,0 +1,5 @@
+# Read by rg and by coding assistants' searches: tracked files which only bury the real hits. `rg --no-ignore` finds them.
+docs/api/vendor/
+docs/api/generated/
+site/scene/out/
+package-lock.json

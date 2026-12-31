@@ -95,6 +95,10 @@ tasks.named('test', Test) {
     inputs.files(rootProject.fileTree('fabric/src/main/java'), rootProject.fileTree('neoforge/src/main/java'),
             rootProject.fileTree('fabric/src/gametest/resources'))
             .withPropertyName('loaderFiles').withPathSensitivity(PathSensitivity.RELATIVE)
+    // What DocsRecipeTest and PhoneToolsTest read.
+    inputs.files(rootProject.file('docs/GAMEPLAY.md'), rootProject.fileTree('examples') { include '**/index.html', '**/README.md' },
+            rootProject.file('testing/lua-tests/src/test/resources/notify-manifest.json'))
+            .withPropertyName('documents').withPathSensitivity(PathSensitivity.RELATIVE)
     // The API reference's data and the sources it is compared with (ApiPeripheralTest).
     def api = rootProject.file('docs/api/generated/api.json')
     inputs.file(api).withPropertyName('apiJson').withPathSensitivity(PathSensitivity.RELATIVE)

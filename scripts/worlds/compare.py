@@ -13,12 +13,10 @@ with the reason; status lamps (the block property "lights") are not read.
 import argparse
 import gzip
 import hashlib
-import io
 import json
 import math
 import pathlib
 import re
-import struct
 import sys
 import tempfile
 import zipfile

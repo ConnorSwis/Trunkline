@@ -9,12 +9,12 @@ Usage: gen_devices.py [device ...]
 import json
 import sys
 
-from devkit_casing import (Casing, GOLD_RAMP, SOCKET, crop, emblem, flat, metal, ramp, rectangles, seam, vent)
-from devkit import (AMBER, ASSETS, Atlas, BLACK, DARK, FACT, FACT_D, GLASS, GOLD, GREEN, Model, ON,
-                    ONTO, PINK, Pix, RADIO, RADIO_D, RED, SLATE, SLATE_D, STATES, STEEL_D, STEEL, TRIM, TURN, VIOLET,
-                    WHITE, black, blink, add, blockstate, c, custom, dump, faced, gold, item, lamp,
-                    lamp_model, painted, part, plain, radio, radio_d, slate, slate_d, status, status_parts,
-                    steady, steel, steel_d, trim, vents)
+from devkit_casing import (Casing, GOLD_RAMP, SOCKET, crop, emblem, flat, metal, ramp, rectangles, seam)
+from devkit import (AMBER, ASSETS, Atlas, DARK, FACT, FACT_D, GOLD, GREEN, Model, ON,
+                    ONTO, Pix, RADIO, RADIO_D, RED, SLATE, STATES, TURN, VIOLET,
+                    WHITE, black, blink, blockstate, c, dump, faced, item, lamp,
+                    lamp_model, painted, part, plain, radio, radio_d, status, status_parts,
+                    steady, steel_d, trim, vents)
 
 
 # ---- shared details ----
@@ -98,7 +98,6 @@ def access_point():
     def on_slope(x0, y0, x1, y1, colour):
         return lamp("north", x0, y0, 4, x1, y1, 4, colour, rot=slope)
 
-    dark = steady(DARK)
     status_name = f"{name}_floor"
     status(status_name, [("north", 11, 3, 4, 13, 4, 4)], [("north", 8, 3, 4, 10, 4, 4)])
     # lamps on the slope have to turn with it
@@ -138,7 +137,7 @@ def access_point():
                 for x0, z0, x1, z1 in ((9, 3, 12, 5), (9, 5, 10, 6), (11, 5, 12, 6), (9, 6, 12, 7))])
     save(atlas, floor, mount)
 
-    parts = faced_floor = []
+    parts = []
     for facing, turn in TURN.items():
         when = {"face": "down", "facing": facing}
         items = [(name, {}), *[(f"lights/{name}_floor_{s}", {"lights": s}) for s in STATES],
