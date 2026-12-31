@@ -55,7 +55,12 @@ sourceSets.clientshots.java.srcDir(rootProject.file('scripts/perf/client'))
 
 neoForge {
     // Vanilla mode: Mojang names and Parchment, no loader code at all.
-    neoFormVersion = neoform_version
+    enable {
+        neoFormVersion = neoform_version
+        // Where CI is set the plugin patches the class files instead of compiling Minecraft again, and then names an
+        // injected generic interface "Name<T>", which no class loader finds. The same way everywhere.
+        disableRecompilation = false
+    }
     parchment {
         minecraftVersion = parchment_mc
         mappingsVersion = parchment_version
