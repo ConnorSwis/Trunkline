@@ -1,8 +1,8 @@
 # <picture><source media="(prefers-color-scheme: dark)" srcset="art/logo/wordmark-dark.svg"><img src="art/logo/wordmark-light.svg" alt="Trunkline" width="420"></picture>
 
-**Trunkline adds the internet to Minecraft.** Domains, websites, https, internet providers and phones, all made and
-run by players on [CC: Tweaked](https://tweaked.cc/) computers, on Minecraft 1.21.1 for Fabric and NeoForge. It is an
-internet inside the game world: it does not connect to the real one.
+**Trunkline is a [CC: Tweaked](https://tweaked.cc/) add-on which adds the internet to Minecraft.** Domains, websites,
+https, internet providers and phones, all made and run by players on their computers, on Minecraft 1.21.1 for Fabric and
+NeoForge. It is an internet inside the game world: it does not connect to the real one.
 
 The mod supplies the tools: cables, routers, Wi-Fi, names, telephones. A website, a mail server, a phone company or a
 provider exists only when a player builds and runs it.

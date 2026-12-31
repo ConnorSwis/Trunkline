@@ -193,7 +193,7 @@ def pack(jar, mods, loader, directory):
     index = {
         "formatVersion": 1, "game": "minecraft", "versionId": version,
         "name": "Trunkline (NeoForge)" if loader == "neoforge" else "Trunkline",
-        "summary": "Adds the internet to Minecraft: domains, websites, https, providers and phones, run by players on CC: Tweaked computers. Inside the game world only.",
+        "summary": "A CC: Tweaked add-on which adds the internet to Minecraft: domains, websites, https, providers and phones, run by players. Inside the game world only.",
         "files": [mod["entry"] for mod in mods],
         "dependencies": pack_dependencies(loader),
     }

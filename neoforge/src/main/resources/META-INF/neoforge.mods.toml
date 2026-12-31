@@ -9,7 +9,7 @@ displayName = "Trunkline"
 # At the root of the jar; pixel art, so not blurred.
 logoFile = "trunkline_icon.png"
 logoBlur = false
-description = "Adds the internet to Minecraft: domains, websites, https, providers and phones, run by players on CC: Tweaked computers. Inside the game world only."
+description = "A CC: Tweaked add-on which adds the internet to Minecraft: domains, websites, https, providers and phones, run by players. Inside the game world only."
 authors = "Trunkline contributors"
 
 [[mixins]]

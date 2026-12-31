@@ -1,7 +1,7 @@
 # Documentation
 
-Trunkline adds the internet to Minecraft: domains, websites, https, providers and phones, made and run by players on
-ComputerCraft computers. It is inside the game world, not a connection to the real internet.
+Trunkline is a CC: Tweaked add-on which adds the internet to Minecraft: domains, websites, https, providers and phones,
+made and run by players on their computers. It is inside the game world, not a connection to the real internet.
 
 New here? Read this page, then follow the three steps.
 

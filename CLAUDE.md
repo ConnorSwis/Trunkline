@@ -1,7 +1,7 @@
 # Trunkline
 
-A Minecraft 1.21.1 mod for Fabric and NeoForge: an internet inside the game (cables, routers, domains, https, websites,
-phones) which players build and program on ComputerCraft (CC: Tweaked) computers. Java 21, Lua, plus a website, a wiki
+A CC: Tweaked add-on for Minecraft 1.21.1, on Fabric and NeoForge: an internet inside the game (cables, routers, domains,
+https, websites, phones) which players build and program on ComputerCraft computers. Java 21, Lua, plus a website, a wiki
 and a documentation server. The mod gives tools; it never ships a finished business.
 
 Start with `docs/STATUS.md` (what is true now) and `docs/AGENT_MAP.md` (where things are). Read more only when the task

@@ -21,6 +21,9 @@ needs new file ids in `gradle.properties`.
 Forty-one were too many to be read. Each mechanism is explained once, in full detail, and in few words; reference facts are
 generated. Nothing is on a page only to fill it.
 
+## 2026-12-31: It is a CC: Tweaked add-on
+Introduce it as "a CC: Tweaked add-on which adds the internet to Minecraft". The headline below stays.
+
 ## 2026-12-29: "It adds the internet to Minecraft"
 This is the headline everywhere. Said beside it: inside the game world, not a connection to the real internet.
 

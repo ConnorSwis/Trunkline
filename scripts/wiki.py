@@ -963,8 +963,8 @@ class Site:
 
     def front_page(self) -> str:
         page = "index.html"
-        out = ['<div class="front"><h1>Trunkline wiki</h1><p class="lead">Trunkline adds the internet to Minecraft: '
-               "domains, websites, https, providers and phones, all run by players with CC: Tweaked computers. "
+        out = ['<div class="front"><h1>Trunkline wiki</h1><p class="lead">Trunkline is a CC: Tweaked add-on which adds the internet to '
+               "Minecraft: domains, websites, https, providers and phones, all run by players on their computers. "
                "It is an internet inside the game world, not a connection to the real one.</p>"]
         # The town at dusk once it is taken, until then the first network seen from above.
         scene = "site-town-dusk"

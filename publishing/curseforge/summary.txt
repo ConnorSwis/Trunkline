@@ -1,1 +1,1 @@
-Adds the internet to Minecraft: domains, websites, https, providers and phones, built and run by players on CC: Tweaked computers.
+A CC: Tweaked add-on which adds the internet to Minecraft: domains, websites, https, providers and phones, built and run by players.
